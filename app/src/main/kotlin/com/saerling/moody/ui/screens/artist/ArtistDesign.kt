@@ -716,7 +716,7 @@ internal fun ArtistShelfTitle(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_see_all),
+                        contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_see_more),
                         tint = Color.White.copy(alpha = 0.6f),
                         modifier = Modifier.size(18.dp),
                     )

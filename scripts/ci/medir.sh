@@ -115,10 +115,26 @@ for par in "$@"; do
   nota servicios "$(adb shell dumpsys activity services $PKG | grep -c 'ServiceRecord{')"
   nota trabajos "$(adb shell dumpsys jobscheduler | grep -c "JOB #.*$PKG")"
   nota alarmas "$(adb shell dumpsys alarm | grep -c "^ *[A-Z_]* #.*$PKG")"
+  # recorrido: abre cada página de la biblioteca y de los ajustes y toca al azar un rato, buscando cierres
+  vive() { [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] || { nota se_cerro_en "$1"; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8; }; }
+  adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8
+  for par2 in "Tu biblioteca|Biblioteca|Your Library|Library=Artistas;Álbumes;Canciones;Canciones que me gustan|Tus \"me gusta\";Descargados?;Añadido hace poco;En caché;Música de este celular;Importar" \
+              "Ajustes|Configuración|Settings=Personalizar;Gestos;Laboratorio de audio;Calidad en streaming;Ecualizador;Transición entre canciones;Reproducción;Módulos;Last.fm, Discord y Spotify;Importar;Proxy;Reproduciendo|Sonando ahora;Actualizaciones;Almacenamiento y copias;General;Experimental;Todos los ajustes"; do
+    pest=${par2%%=*}; IFS=';' read -ra sitios <<< "${par2#*=}"
+    for x in "${sitios[@]}"; do
+      ui; T=1 tap "$pest" || { adb shell input keyevent 4; sleep 2; ui; T=1 tap "$pest"; }; sleep 2; ui
+      tap "$x" || { adb shell input swipe 540 1700 540 700 300; sleep 1; ui; tap "$x"; } || { adb shell input swipe 540 1700 540 500 300; sleep 1; ui; tap "$x"; } || { echo "sin $x"; continue; }
+      sleep 4; adb exec-out screencap -p > "$OUT/$TAG-sitio-$(echo "$x" | tr -cd 'A-Za-z' | head -c 18).png"; vive "$x"; adb shell input keyevent 4; sleep 1; vive "atrás de $x"
+    done
+  done
+  timeout 100 "$ADB" shell monkey -p $PKG -s 11 --throttle 120 --pct-syskeys 0 --pct-anyevent 0 --ignore-timeouts 700 2>&1 | grep -E "CRASH|Events injected|aborted" | head -5
+  vive "toques al azar"
   adb shell dumpsys jobscheduler $PKG > "$OUT/$TAG-trabajos.txt" 2>&1
   adb logcat -d > "$OUT/$TAG-registro.txt"
-  nota cierres "$(grep -c 'FATAL EXCEPTION' "$OUT/$TAG-registro.txt")"
-  grep -A25 'FATAL EXCEPTION' "$OUT/$TAG-registro.txt" | head -60
+  nota cierres "$(grep -c 'MoodyCrash: Moody Crash Report' "$OUT/$TAG-registro.txt")"
+  grep -A3 'MoodyCrash: Stacktrace' "$OUT/$TAG-registro.txt" | grep -oE '(java|android|kotlin|androidx)[a-zA-Z.]*(Exception|Error).*' | sort | uniq -c | tee "$OUT/$TAG-cierres.txt"
+  grep 'MoodyCrash' "$OUT/$TAG-registro.txt" | cut -c1-300 | head -400 > "$OUT/$TAG-cierre-detalle.txt"
+  gzip -f "$OUT/$TAG-registro.txt"
 done
 rm -rf "$OUT/ui.xml" "$OUT/arr.txt" "$OUT/muestra"
 echo; cat "$OUT/medidas.txt"

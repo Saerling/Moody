@@ -207,7 +207,7 @@ fun LibrarySongsScreen(
     Box(modifier = modifier.fillMaxSize()) {
         LibraryScaffold(
             title = songsTitle,
-            subtitle = stringResource(R.plurals.n_song, sortedSongs.size, sortedSongs.size),
+            subtitle = androidx.compose.ui.res.pluralStringResource(R.plurals.n_song, sortedSongs.size, sortedSongs.size),
             searchPlaceholder = stringResource(R.string.lib_songs_search),
             query = query,
             onQueryChange = { query = it },
