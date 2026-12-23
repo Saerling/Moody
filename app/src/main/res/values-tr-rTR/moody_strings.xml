@@ -94,7 +94,6 @@
     <string name="thumbnail_corner_radius_desc">Albüm kapağının köşe yuvarlaklığını değiştir</string>
     <string name="crop_album_art">Albüm kapağını kırp</string>
     <string name="crop_album_art_desc">Video kapaklarını kırparak kare oranı zorlar</string>
-    <string name="moody_canvas">Canvas</string>
     <string name="moody_canvas_desc">Varsa hareketli albüm kapaklarını gösterir</string>
     <string name="show_album_canvas">Albüm canvas\'ını göster</string>
     <string name="show_album_canvas_desc">Albümde hareketli canvas gösterir</string>
@@ -170,8 +169,6 @@
     <string name="skip_silence_desc">Şarkıların sessiz kısımlarını hızlı geçer</string>
     <string name="skip_silence_instant">Sessizliği anında atla</string>
     <string name="skip_silence_instant_desc">Sessiz anlarda çalmayı hızlandırmak yerine direkt ileri atlar</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Token ile giriş</string>
     <string name="token_hidden">Token\'ı göstermek için dokun</string>
     <string name="token_shown">Kopyalamak ya da düzenlemek için tekrar dokun</string>
@@ -185,7 +182,6 @@
     <string name="choose_from_library">Kütüphaneden seç</string>
     <string name="remove_custom_image">Özel görseli kaldır</string>
     <string name="general">Genel</string>
-    <string name="proxy">Proxy</string>
     <string name="default_lib_chips">Varsayılan kütüphane çipini değiştir</string>
     <string name="set_quick_picks">En çok çalınanları ayarla</string>
     <string name="home_most_played">En çok çalınanlar</string>
@@ -310,14 +306,12 @@
     <string name="audio_offload">Offload\'u aç</string>
     <string name="audio_offload_description">Ses çalmak için offload ses yolunu kullanır. Bunu kapatmak güç tüketimini artırabilir ama ses çalmada ya da işlemede sorun yaşıyorsan işe yarayabilir</string>
     <string name="audio_offload_disabled_by_crossfade">Çapraz geçiş aktif olduğu için kapalı</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Sesi Chromecast\'e ve diğer Cast destekli cihazlara yayınlamayı açar</string>
     <string name="lyrics_romanize_macedonian">Makedonca sözleri romanize et</string>
     <string name="lyrics_romanize_as_main">Romanize sözleri ana söz olarak göster</string>
     <string name="integrations">Entegrasyonlar</string>
     <string name="username">Kullanıcı adı</string>
     <string name="password">Şifre</string>
-    <string name="integration_discord_desc">Rich Presence</string>
     <string name="integration_scrobbling_desc">%1$s scrobble</string>
     <string name="scrobble_page_subtitle">Scrobble</string>
     <string name="scrobble_account">Hesap</string>
@@ -392,14 +386,11 @@
     <string name="fade">Solma</string>
     <string name="glow">Parlama</string>
     <string name="slide">Kayma</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="apple_music_style_letter">Apple Music V2 (Harf harf)</string>
     <string name="moody_1">Moody (Akışkan)</string>
     <string name="apple_music_lyrics_blur">Apple Music söz bulanıklığı</string>
     <string name="apple_music_lyrics_blur_desc">Aktif olmayan söz satırlarını bulanıklaştırıp odağı öne çıkarır</string>
     <string name="lyrics_v2_fluid">Söz V2 (Akışkan)</string>
-    <string name="lyrics_animation_metro">MetroLyrics</string>
     <string name="lyrics_text_size">Söz yazı boyutu</string>
     <string name="lyrics_line_spacing">Söz satır aralığı</string>
     <string name="album_art_for">%s için albüm kapağı</string>
@@ -425,7 +416,6 @@
     <string name="wrapped_total_artists_subtitle">farklı sanatçı</string>
     <string name="wrapped_total_songs_title">Dinlediğin</string>
     <string name="wrapped_total_songs_subtitle">farklı şarkı</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">neler dinlediğine bakma vakti</string>
     <string name="wrapped_intro_button">hadi başlayalım!</string>
     <string name="wrapped_end_thanks">Moody ile dinlediğin için sağ ol!</string>
@@ -433,11 +423,9 @@
     <string name="wrapped_end_creating_playlist">Oluşturuluyor...</string>
     <string name="wrapped_end_playlist_saved">Liste kaydedildi</string>
     <string name="wrapped_logo_content_description">Moody logosu</string>
-    <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">WRAPPED\'İN HAZIR!</string>
     <string name="wrapped_ready_subtitle">Bu yıl nelere aşık olduğuna bakma zamanı.</string>
     <string name="wrapped_thank_you">Dinlediğin için sağ ol</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Wrapped\'i kapat</string>
     <string name="wrapped_playlist_title">%s Wrapped\'in</string>
     <string name="wrapped_create_playlist">Liste oluştur</string>
@@ -464,7 +452,6 @@
     <string name="import_error_title">İçe aktarma hatası</string>
     <string name="error_title">Hata</string>
     <string name="error_eq_apply_failed">EQ profili uygulanamadı: %1$s</string>
-    <string name="moody_equalizer">MoodyEqualizer</string>
     <string name="moody_equalizer_desc">Profesyonel akustik ayar &amp; efektler</string>
     <string name="eq_simple">Basit</string>
     <string name="eq_advanced">Gelişmiş</string>
@@ -479,8 +466,6 @@
     <string name="eq_preset_pure_clarity">Saf netlik</string>
     <string name="eq_preset_soft_bass">Yumuşak bas</string>
     <string name="eq_preset_electronic">Elektronik</string>
-    <string name="eq_preset_rock">Rock</string>
-    <string name="eq_preset_pop">Pop</string>
     <string name="eq_preset_jazz">Caz</string>
     <string name="eq_preset_voice">Ses</string>
     <string name="eq_preset_dolby_open">Dolby Açık</string>
@@ -489,11 +474,8 @@
     <string name="eq_preset_dirac_music">Dirac Müzik</string>
     <string name="eq_preset_dirac_movie">Dirac Film</string>
     <string name="eq_preset_dirac_game">Dirac Oyun</string>
-    <string name="eq_enable_title">MoodyEqualizer</string>
     <string name="eq_enable_summary">Profesyonel ses işlemeyi aç/kapat</string>
     <string name="eq_label_moody">Moody imzası</string>
-    <string name="eq_label_dolby">Dolby Atmos</string>
-    <string name="eq_label_dirac">Dirac Audio</string>
     <string name="eq_reset">Sıfırla</string>
     <string name="eq_label_custom">Özel</string>
     <string name="eq_save">Kaydet</string>
@@ -535,14 +517,11 @@
     <string name="widget_music_player">Müzik çalar</string>
     <string name="widget_turntable">Pikap</string>
     <string name="player_client">Oynatıcı istemcisi</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="player_client_android_vr_desc">En hızlı seçenek. İmza çözmeden direkt yayın URL\'leri. Çoğu kişi için önerilir.</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="player_client_web_remix_desc">Daha yavaş ama premium formatları destekler. JavaScript imza çözme kullanır, bu da çalmanın başlamasına ~5-10 saniye ekler.</string>
     <string name="decryption_library">Çözme kütüphanesi</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (Resmi)</string>
     <string name="decryption_library_newpipe_desc">Resmi TeamNewPipe kütüphanesi. YouTube değişikliklerine en hızlı ayak uyduran. Varsayılan olarak önerilir. Başarısız olursa otomatik olarak PipePipe API\'ye geçer.</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="decryption_library_pipepipe_api_desc">MetroExtractor kullanan API tabanlı çözme. Daha hızlı ama harici bir API\'ye bağlı. Başarısız olursa otomatik olarak NewPipe\'a geçer.</string>
     <string name="together">Birlikte</string>
     <string name="listen_together">Birlikte dinle</string>
@@ -643,7 +622,6 @@
     <string name="ai_provider">Sağlayıcı</string>
     <string name="ai_base_url">Temel URL</string>
     <string name="ai_api_key">API anahtarı</string>
-    <string name="ai_model">Model</string>
     <string name="ai_translation_mode">Çeviri modu</string>
     <string name="ai_target_language">Hedef dil</string>
     <string name="ai_setup_guide">API bilgileri</string>
@@ -784,9 +762,7 @@
     <string name="lock_queue">Sırayı kilitle</string>
     <string name="song_info">Şarkı bilgisi</string>
     <string name="song_info_title_label">Başlık</string>
-    <string name="song_info_format_label">Format</string>
     <string name="song_info_duration_label">Süre</string>
-    <string name="song_info_itag_label">Itag</string>
     <string name="song_info_standard">Standart</string>
     <string name="song_info_views_count">%s görüntülenme</string>
     <string name="song_info_likes_count">%s beğeni</string>
@@ -801,8 +777,6 @@
     <string name="old_releases">Eski sürümler</string>
     <string name="changelog_section">Değişiklik günlüğü</string>
     <string name="version_code">Sürüm kodu</string>
-    <string name="namespace">Namespace</string>
-    <string name="telegram_channel">Telegram</string>
     <string name="welcome_to">Hoş geldin</string>
     <string name="welcome_preparing_subtitle">Her şeyi senin için hazırlayalım.</string>
     <string name="get_started">Başla</string>
@@ -826,7 +800,6 @@
     <string name="feat_update_desc">Dahili güncelleyicimizle hep güncel kal.</string>
     <string name="feat_license_title">Lisans</string>
     <string name="feat_license_desc">Genel Kamu Lisansı v3.0</string>
-    <string name="feat_github_title">GitHub</string>
     <string name="feat_github_desc">Açık kaynak proje</string>
     <string name="join_telegram">Telegram kanalımıza katıl</string>
     <string name="welcome_update_check">Hep</string>
@@ -858,7 +831,6 @@
     <string name="show_comment_button">Yorum butonunu göster</string>
     <string name="show_comment_button_description">Oynatıcı sırasında yorumlara bakmak için bir buton gösterir</string>
     <string name="build_stable">KARARLI</string>
-    <string name="build_nightly">NIGHTLY</string>
     <string name="recently_played">Son çalınanlar</string>
     <string name="home_history">Geçmiş</string>
     <string name="your_library">Kütüphanen</string>
@@ -893,7 +865,6 @@
     <string name="video_quality_auto">Otomatik</string>
     <string name="video_quality_auto_desc">Bağlantın yavaşlayınca daha düşük görüntüye geçer, böylece video donmak yerine akmaya devam eder</string>
     <string name="video_quality_auto_now">Otomatik · %1$s</string>
-    <string name="video_quality_size">%1$dp</string>
     <string name="video_quality_fixed_desc">Bu boyutta kalır. Yavaş bağlantıda video yüklenmek için durabilir</string>
     <string name="video_quality_settings_desc">YouTube videolarının ne kadar net oynayacağı. Otomatik, yavaş bağlantıda akıcı kalmasını sağlar</string>
     <string name="video_quality_not_loaded">Boyutlar video yüklenince gözükür</string>
@@ -916,7 +887,6 @@
     <string name="song_share_go_back">Yok yok, geri dön lütfen</string>
     <string name="song_share_type_title">Tür</string>
     <string name="song_share_type_subtitle">Arka plan türünü seç</string>
-    <string name="song_share_type_video">Video</string>
     <string name="song_share_type_video_hint">Kendi videon, müzik videosu ya da hareketli kapak</string>
     <string name="song_share_type_still">Sabit</string>
     <string name="song_share_type_still_hint">Bir resim, müziğin renkleri ya da düz bir renk</string>
@@ -960,15 +930,10 @@
     <string name="song_share_preview">Önizleme</string>
     <string name="song_share_pause">Duraklat</string>
     <string name="song_share_quality">Kalite</string>
-    <string name="song_share_quality_4k">4K</string>
-    <string name="song_share_quality_1080">1080p</string>
     <string name="song_share_making_video">Videon hazırlanıyor… %%%1$d</string>
     <string name="song_share_making_picture">Resmin hazırlanıyor…</string>
     <string name="song_share_saved">Galerine de kaydedildi</string>
     <string name="song_share_failed">Yapılamadı. Bağlantını kontrol edip tekrar dene.</string>
-    <string name="song_share_app_instagram">Instagram</string>
-    <string name="song_share_app_whatsapp">WhatsApp</string>
-    <string name="song_share_app_facebook">Facebook</string>
     <string name="song_share_app_missing">Yüklü değil</string>
     <string name="song_share_chooser_title">Şarkıyı paylaş</string>
     <string name="song_share_edit_background">Arka planı düzenle</string>
@@ -982,7 +947,6 @@
     <string name="song_share_style_too_many">Bunun için kelime çok fazla</string>
     <string name="song_share_as_video">Video olarak paylaş</string>
     <string name="song_share_as_video_hint">Şarkı çalar ve sözler akar</string>
-    <string name="song_share_caption">%1$s · %2$s</string>
     <string name="yt_sync_exclude_title">İçe aktarılan müziği YouTube\'a gönderme</string>
     <string name="yt_sync_exclude_desc">Spotify\'dan ve diğer uygulamalardan gelen şarkılar ve listeler bu telefonda kalır</string>
     <string name="yt_sync_undo_title">Son eşitlemeyi geri al</string>
@@ -999,7 +963,6 @@
         <item quantity="one">Geri alındı ama 1 beğeni YouTube\'dan kaldırılamadı. Daha sonra tekrar dene.</item>
         <item quantity="other">Geri alındı ama %1$d beğeni YouTube\'dan kaldırılamadı. Daha sonra tekrar dene.</item>
     </plurals>
-    <string name="module_youtube_name">YouTube Music</string>
     <string name="module_youtube_desc">Beğenileri, kütüphaneyi, listeleri ve geçmişi eşitle</string>
     <string name="about_song_provided_by">%1$s sağlıyor</string>
     <string name="about_song_nothing_yet">%1$s\'in bu şarkı hakkında henüz bir bilgisi yok.</string>

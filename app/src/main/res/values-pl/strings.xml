@@ -46,9 +46,7 @@
     <string name="downloaded_songs">Pobrane utwory</string>
     <string name="playlist_is_empty">Playlista jest pusta</string>
     <string name="retry">Ponów</string>
-    <string name="radio">Radio</string>
     <string name="shuffle">Losuj</string>
-    <string name="reset">Reset</string>
     <string name="details">Szczegóły</string>
     <string name="edit">Edytuj</string>
     <string name="start_radio">Włącz radio</string>
@@ -189,7 +187,6 @@
     <string name="center">Na środku</string>
     <string name="right">Z prawej</string>
     <string name="content">Zawartość</string>
-    <string name="login">Login</string>
     <string name="content_language">Domyślny język zawartości</string>
     <string name="content_country">Domyślny kraj zawartości</string>
     <string name="system_default">Domyślny systemu</string>

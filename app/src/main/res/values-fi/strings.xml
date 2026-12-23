@@ -44,7 +44,6 @@
     <string name="downloaded_songs">Ladatut kappaleet</string>
     <string name="playlist_is_empty">Soittolista on tyhjä</string>
     <string name="retry">Toisto</string>
-    <string name="radio">Radio</string>
     <string name="shuffle">Sekoita</string>
     <string name="reset">Nollaa</string>
     <string name="details">Yksityiskohdat</string>

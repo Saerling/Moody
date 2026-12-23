@@ -51,7 +51,6 @@
     <string name="min_playback_duration_title">حداقل مدت‌زمان پخش</string>
     <string name="min_playback_duration_description">حداقل مقداری از آهنگ که باید قبل از اینکه «پخش شده» در نظر گرفته شود پخش شود</string>
     <string name="similar_content_desc">هنگامی که به پایان صف رسید، آهنگ های مشابه بیشتری به صورت خودکار اضافه شود</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">حداقل مدت زمان پخش</string>
     <string name="auto_download_on_like">دریافت خودکار در صورت پسندیدن</string>
     <string name="clear_song_cache_dialog">از پاک کردن همه آهنگ‌های کَش شده اطمینان دارید؟</string>

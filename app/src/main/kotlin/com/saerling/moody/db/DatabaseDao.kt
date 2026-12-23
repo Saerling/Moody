@@ -1423,6 +1423,19 @@ interface DatabaseDao {
     @Query("SELECT * FROM event ORDER BY rowId DESC")
     fun events(): Flow<List<EventWithSong>>
 
+    /** cuánto se oyó entre [from] y [to], en milisegundos, sin cargar los eventos ni sus canciones */
+    @Query("SELECT COALESCE(SUM(playTime), 0) FROM event WHERE timestamp > :from AND timestamp <= :to")
+    fun listenedBetween(from: java.time.LocalDateTime, to: java.time.LocalDateTime): Flow<Long>
+
+    @Query("SELECT COUNT(1) FROM song WHERE inLibrary IS NOT NULL")
+    fun librarySongsCount(): Flow<Int>
+
+    @Query("SELECT COUNT(1) FROM song WHERE inLibrary IS NOT NULL AND isDownloaded")
+    fun downloadedSongsCount(): Flow<Int>
+
+    @Query("SELECT COUNT(DISTINCT artistId) FROM song_artist_map JOIN song ON song_artist_map.songId = song.id WHERE song.inLibrary IS NOT NULL")
+    fun libraryArtistsCount(): Flow<Int>
+
     /** The newest [limit] plays, for callers that only need the head of [events]. */
     @Transaction
     @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT :limit")

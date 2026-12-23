@@ -101,7 +101,7 @@ internal fun TransitionModeCard(
     options: @Composable ColumnScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val selectedLabel = stringResource(R.string.transition_selected).uppercase()
+    val selectedLabel = stringResource(R.string.transition_selected)
     Layout(
         contents = listOf(
             { CardHeader(title, selectedLabel, opened) },
@@ -160,7 +160,7 @@ private fun CardHeader(title: String, selectedLabel: String, opened: State<Float
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 10.sp,
-            letterSpacing = 0.8.sp,
+            letterSpacing = 0.sp,
             color = LabColors.Secondary,
             maxLines = 1,
             modifier = Modifier

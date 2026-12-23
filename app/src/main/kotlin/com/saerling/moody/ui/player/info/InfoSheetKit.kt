@@ -102,9 +102,8 @@ internal fun NerdsDivider() {
         Text(
             text = stringResource(R.string.pc_info_nerds),
             color = InfoMuted,
-            fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
-            letterSpacing = 0.55.em,
+            fontSize = 14.sp,
+            fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
             modifier = Modifier.padding(horizontal = 14.dp),
         )
         Box(Modifier.weight(1f).height(1.dp).background(InfoLine))

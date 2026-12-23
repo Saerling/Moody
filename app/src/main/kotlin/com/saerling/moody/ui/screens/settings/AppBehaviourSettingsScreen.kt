@@ -110,7 +110,7 @@ private fun larpItems(): List<SettingsItem> {
 // pitch black and the app font, the two looks people asked to set without a look module (inspired by bitchord's pitch black + font options)
 @Composable
 private fun appearanceItems(): List<SettingsItem> {
-    val (pureBlack, onPureBlack) = rememberPreference(com.saerling.moody.constants.PureBlackKey, defaultValue = false)
+    val (pureBlack, onPureBlack) = rememberPreference(com.saerling.moody.constants.PureBlackKey, defaultValue = true)
     val (font, onFont) = rememberPreference(com.saerling.moody.constants.AppFontKey, defaultValue = "moody")
     val choices = com.saerling.moody.ui.theme.UserFont.choices
     val fontLabel = when (font) {

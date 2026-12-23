@@ -24,7 +24,7 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.rememberDynamicColorScheme
 import com.materialkolor.score.Score
 
-val DefaultThemeColor = Moody.Blue
+val DefaultThemeColor = Moody.Accent
 
 /**
  * moody renders dark-only.
@@ -49,12 +49,12 @@ fun MoodyTheme(
 
         if (darkTheme) {
             darkColorScheme(
-                primary = Moody.Blue,
-                onPrimary = Moody.OnBlue,
-                primaryContainer = Moody.DeepBlue,
+                primary = Moody.Accent,
+                onPrimary = Moody.OnAccent,
+                primaryContainer = Moody.Plum,
                 onPrimaryContainer = Moody.Ink,
                 secondary = Moody.Green,
-                onSecondary = Moody.OnGreen,
+                onSecondary = Moody.DeepGreen,
                 secondaryContainer = Moody.Raised,
                 onSecondaryContainer = Moody.Ink,
                 tertiary = Moody.Red,
@@ -99,12 +99,9 @@ fun MoodyTheme(
         }
     }
 
+    // el negro puro y Nord ya vienen en la paleta (Moody.palette); fuera de ella solo queda la TV, siempre negra
     val colorScheme = remember(baseColorScheme, pureBlack, darkTheme) {
-        if (darkTheme && pureBlack) {
-            baseColorScheme.pureBlack(true)
-        } else {
-            baseColorScheme
-        }
+        baseColorScheme.pureBlack(darkTheme && pureBlack && Moody.palette === MoodyPalette.Black)
     }
 
     val font = InterFontFamily

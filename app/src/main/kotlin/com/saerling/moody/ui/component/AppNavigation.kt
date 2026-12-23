@@ -39,6 +39,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
@@ -199,12 +203,12 @@ class TabOwnership(private val navigationItems: List<Screens>) {
     }
 }
 
-/** The bar itself, a stadium the mini player's 64dp matches. */
-internal val NavBarHeight = 64.dp
+/** The bar itself, a stadium the mini player's 52dp matches. */
+internal val NavBarHeight = 52.dp
 internal val NavBarShape = RoundedCornerShape(50)
 
 /** How bright an unlit tab's icon is. */
-private const val UnlitIconAlpha = 0.7f
+private const val UnlitIconAlpha = 0.86f
 
 @Composable
 fun AppNavigationBar(
@@ -235,7 +239,7 @@ fun AppNavigationBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
-                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
                 .align(Alignment.TopCenter)
                 .height(NavBarHeight)
                 .then(if (moduleGlass?.shadow == false) Modifier else Modifier.dropShadow(NavBarShape, ChromeShadow))
@@ -295,7 +299,7 @@ private fun tabTapped(lastTap: LongArray, doubleTapTimeoutMillis: Long, onDouble
 }
 
 /**
- * One tab of the bar. Its icon swaps to the filled one and brightens as it lights up, and it
+ * One tab of the bar. Its icon gives way to its word as it lights up, and it
  * squishes under a press. [onDoubleTap] is for Search, where two taps open the search field.
  * The Library's icon turns into a download badge while songs download.
  */
@@ -315,19 +319,19 @@ internal fun RowScope.NavTab(
         label = "nav_tab_lit"
     )
 
-    // Both icons stay loaded, so lighting a tab never shows an empty frame while its filled icon loads.
     val unlitIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdInactive)
-    val litIcon = coil3.compose.rememberAsyncImagePainter(model = screen.iconIdActive)
     val iconSize = if (screen == Screens.Home || screen == Screens.Search) 20.dp else 22.dp
 
     Box(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
+            .semantics { selected = isSelected }
             .pressBounce(interactionSource, pressedScale = 0.85f)
             .clickable(
                 interactionSource = interactionSource,
                 indication = RemoteFocus,
+                role = androidx.compose.ui.semantics.Role.Tab,
                 onClick = {
                     tabTapped(lastTap, viewConfiguration.doubleTapTimeoutMillis, onDoubleTap) {
                         onItemClick(screen, isSelected)
@@ -336,67 +340,50 @@ internal fun RowScope.NavTab(
             ),
         contentAlignment = Alignment.Center
     ) {
-        // every tab carries its name under the icon, so the slots stay equal and nothing spills past the pill;
-        // the lit one turns dark on the ink pill
-        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            if (screen == Screens.Library) {
-                LibraryDownloadIcon { TabIcons(screen, unlitIcon, litIcon, iconSize) { lit.value } }
-            } else {
-                TabIcons(screen, unlitIcon, litIcon, iconSize) { lit.value }
+        // la elegida dice su palabra; las demás, su ícono. el de biblioteca pasa a ser el avance mientras algo se descarga
+        val face: @Composable () -> Unit = {
+            Box(contentAlignment = Alignment.Center) {
+                TabIcons(screen, unlitIcon, iconSize) { lit.value }
+                androidx.compose.material3.Text(
+                    text = stringResource(screen.titleId),
+                    style = androidx.compose.ui.text.TextStyle(
+                        fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
+                        fontSize = 18.sp,
+                    ),
+                    color = com.saerling.moody.ui.theme.Moody.Ink,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 6.dp).clearAndSetSemantics { }.graphicsLayer {
+                        val l = lit.value
+                        alpha = l
+                        scaleX = 0.86f + 0.14f * l
+                        scaleY = 0.86f + 0.14f * l
+                    },
+                )
             }
-            androidx.compose.material3.Text(
-                text = stringResource(screen.titleId),
-                style = androidx.compose.ui.text.TextStyle(
-                    fontFamily = com.saerling.moody.ui.theme.MoodyText,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp),
-                    letterSpacing = androidx.compose.ui.unit.TextUnit(0.2f, androidx.compose.ui.unit.TextUnitType.Sp),
-                ),
-                color = androidx.compose.ui.graphics.lerp(
-                    com.saerling.moody.ui.theme.Moody.Ink2,
-                    com.saerling.moody.ui.theme.Moody.Night,
-                    lit.value,
-                ),
-                maxLines = 1,
-                softWrap = false,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp, start = 4.dp, end = 4.dp),
-            )
         }
+        if (screen == Screens.Library) LibraryDownloadIcon { face() } else face()
     }
 }
 
-/** a tab's two icons, the filled one fading in over the outline as the tab lights up */
+/** el ícono de una pestaña, que se va mientras entra su palabra */
 @Composable
 private fun TabIcons(
     screen: Screens,
-    unlitIcon: androidx.compose.ui.graphics.painter.Painter,
-    litIcon: androidx.compose.ui.graphics.painter.Painter,
+    icon: androidx.compose.ui.graphics.painter.Painter,
     iconSize: androidx.compose.ui.unit.Dp,
     lit: () -> Float,
 ) {
-    Box(contentAlignment = Alignment.Center) {
-        Icon(
-            painter = unlitIcon,
-            contentDescription = stringResource(screen.titleId),
-            tint = Color.White,
-            modifier = Modifier
-                .size(iconSize)
-                .graphicsLayer {
-                    alpha = UnlitIconAlpha * (1f - lit())
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
-        )
-        Icon(
-            painter = litIcon,
-            contentDescription = null,
-            tint = com.saerling.moody.ui.theme.Moody.Night,
-            modifier = Modifier
-                .size(iconSize)
-                .graphicsLayer {
-                    alpha = lit()
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
-        )
-    }
+    Icon(
+        painter = icon,
+        contentDescription = stringResource(screen.titleId),
+        tint = com.saerling.moody.ui.theme.Moody.Ink,
+        modifier = Modifier
+            .size(iconSize)
+            .graphicsLayer {
+                alpha = UnlitIconAlpha * (1f - lit())
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
+    )
 }

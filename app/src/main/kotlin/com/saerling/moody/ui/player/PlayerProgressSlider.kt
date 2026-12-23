@@ -157,7 +157,7 @@ fun PlayerProgressSlider(
     val barActiveColor = if (isM3Bar) {
         com.saerling.moody.ui.theme.ArtworkPalette.from(artworkColor).accent
     } else {
-        Color.White
+        com.saerling.moody.ui.theme.Moody.Accent
     }
 
     val failureProgress = rememberStreamFailureProgress()
@@ -261,7 +261,7 @@ fun PlayerProgressSlider(
             .padding(horizontal = PlayerHorizontalPadding + 4.dp)
     ) {
         // moody: times read like a device display, in mono
-        val timeStyle = MaterialTheme.typography.labelMedium.copy(fontFamily = com.saerling.moody.ui.theme.MoodyMono)
+        val timeStyle = MaterialTheme.typography.labelMedium.copy(fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = com.saerling.moody.ui.theme.TabularNumbers)
         val restColor = Color.White.copy(alpha = TimeRestAlpha)
         AnimatedContent(
             targetState = if (failureLabel != null) FailureKey else if (showLoading) LoadingKey else null,

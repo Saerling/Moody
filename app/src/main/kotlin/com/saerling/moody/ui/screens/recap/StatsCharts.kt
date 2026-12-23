@@ -67,11 +67,11 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 // moody: green for what you listened to, on the black and white base
-internal val StatsAccent = com.saerling.moody.ui.theme.Moody.Green
-internal val StatsInk = com.saerling.moody.ui.theme.Moody.Ink
-internal val StatsInkSecondary = com.saerling.moody.ui.theme.Moody.Ink2
-internal val StatsInkMuted = com.saerling.moody.ui.theme.Moody.Ink3
-private val Grid = com.saerling.moody.ui.theme.Moody.Raised
+internal val StatsAccent = com.saerling.moody.ui.theme.Moody.Accent
+internal val StatsInk: Color get() = com.saerling.moody.ui.theme.Moody.Ink
+internal val StatsInkSecondary: Color get() = com.saerling.moody.ui.theme.Moody.Ink2
+internal val StatsInkMuted: Color get() = com.saerling.moody.ui.theme.Moody.Ink3
+private val Grid: Color get() = com.saerling.moody.ui.theme.Moody.Raised
 private val BarRest = Color(0xFF3A3A3A)
 private val TooltipBg = Color(0xFF2C2C2C)
 
@@ -257,7 +257,7 @@ internal fun RankList(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "${i + 1}".padStart(2, '0'),
-                    style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = StatsInkMuted),
+                    style = TextStyle(fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 13.sp, color = StatsInkMuted),
                     modifier = Modifier.width(28.dp),
                 )
                 if (row.image != null || !row.noImage) {

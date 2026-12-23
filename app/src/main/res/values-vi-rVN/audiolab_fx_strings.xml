@@ -13,15 +13,12 @@
     <string name="fx_compression_note">Nén kéo phần nhỏ tiếng lên gần phần to tiếng. Chế độ đêm giúp tiếng thì thầm và tiếng nổ không chênh lệch nhiều.</string>
     <string name="fx_even_out">Cân bằng các bài hát</string>
     <string name="fx_even_out_sub">Phát mọi bài ở cùng độ lớn âm</string>
-    <string name="fx_replaygain">REPLAYGAIN</string>
     <string name="fx_rg_track">Bài hát</string>
-    <string name="fx_rg_album">Album</string>
     <string name="fx_preamp">Tiền khuếch đại</string>
     <string name="fx_replaygain_note">Các bài có ReplayGain (file FLAC của Monochrome, nhiều file của riêng bạn) sẽ được cân bằng theo đó: Bài hát giữ mọi bài ở cùng mức, Album giữ nguyên chỗ nhỏ và to tiếng của album như bản gốc. Bài YouTube dùng độ lớn âm của YouTube.</string>
 
     <string name="fx_spatial_title">Âm thanh không gian</string>
     <string name="fx_spatial_sub">Đưa âm thanh stereo ra khỏi đầu và đặt trước mặt bạn</string>
-    <string name="fx_mode_crossfeed">Crossfeed</string>
     <string name="fx_mode_speakers">Loa</string>
     <string name="fx_xf_light">Nhẹ</string>
     <string name="fx_xf_natural">Tự nhiên</string>
@@ -49,7 +46,6 @@
     <string name="fx_speed_normal">Bình thường</string>
     <string name="fx_speed_slowed">Chậm lại</string>
     <string name="fx_speed_slowed_reverb">Chậm + reverb</string>
-    <string name="fx_speed_nightcore">Nightcore</string>
     <string name="fx_speed_title">Tốc độ phát</string>
     <string name="fx_pitch_stays">Cao độ giữ nguyên</string>
     <string name="fx_pitch_follows">Cao độ đổi theo tốc độ, như đĩa than</string>
@@ -69,12 +65,10 @@
     <string name="fx_volume_limit">Giới hạn âm lượng</string>
     <string name="fx_volume_note">Định hình âm lượng riêng của Moody (thanh trượt của trình phát, hiệu ứng mờ dần và giảm âm). Giới hạn đặt mức to nhất mà ứng dụng sẽ phát.</string>
 
-    <string name="fx_reverb_title">Reverb</string>
     <string name="fx_reverb_sub">Thêm vang cho nhạc</string>
     <string name="fx_reverb_room">Phòng</string>
     <string name="fx_reverb_studio">Phòng thu</string>
     <string name="fx_reverb_bathroom">Phòng tắm</string>
-    <string name="fx_reverb_plate">Plate</string>
     <string name="fx_reverb_hall">Hội trường</string>
     <string name="fx_reverb_cathedral">Nhà thờ lớn</string>
     <string name="fx_reverb_stadium">Sân vận động</string>

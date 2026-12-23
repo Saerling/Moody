@@ -87,7 +87,7 @@ import com.saerling.moody.ui.component.containerTransformSource
 import com.saerling.moody.ui.utils.stableStatusBars
 import com.saerling.moody.ui.component.RemoteFocus
 
-val SearchHorizontalPadding = 16.dp
+val SearchHorizontalPadding = 20.dp
 
 val SearchFieldHeight = 48.dp
 
@@ -99,14 +99,14 @@ val SearchTopClearance = 18.dp
 
 // moody's palette for search and the library lists
 object SearchColors {
-    val Field = com.saerling.moody.ui.theme.Moody.Surface
-    val FieldFocused = com.saerling.moody.ui.theme.Moody.Raised
-    val Tile = com.saerling.moody.ui.theme.Moody.Surface
-    val TileHigh = com.saerling.moody.ui.theme.Moody.Raised
-    val Divider = com.saerling.moody.ui.theme.Moody.Raised
-    val Primary = com.saerling.moody.ui.theme.Moody.Ink
-    val Secondary = com.saerling.moody.ui.theme.Moody.Ink2
-    val Placeholder = com.saerling.moody.ui.theme.Moody.Ink3
+    val Field: Color get() = com.saerling.moody.ui.theme.Moody.Surface
+    val FieldFocused: Color get() = com.saerling.moody.ui.theme.Moody.Raised
+    val Tile: Color get() = com.saerling.moody.ui.theme.Moody.Surface
+    val TileHigh: Color get() = com.saerling.moody.ui.theme.Moody.Raised
+    val Divider: Color get() = com.saerling.moody.ui.theme.Moody.Raised
+    val Primary: Color get() = com.saerling.moody.ui.theme.Moody.Ink
+    val Secondary: Color get() = com.saerling.moody.ui.theme.Moody.Ink2
+    val Placeholder: Color get() = com.saerling.moody.ui.theme.Moody.Ink3
 
     fun page(pureBlack: Boolean): Color = com.saerling.moody.ui.theme.Moody.Night
 }
@@ -324,10 +324,7 @@ fun SearchGlassTopBar(
                         Column(verticalArrangement = Arrangement.Center) {
                             Text(
                                 text = title,
-                                style = MaterialTheme.typography.displaySmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 34.sp,
-                                ),
+                                style = com.saerling.moody.ui.screens.moody.MoodyTitle,
                                 color = SearchColors.Primary,
                                 maxLines = 1,
                             )

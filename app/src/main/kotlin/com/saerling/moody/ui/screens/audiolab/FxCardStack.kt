@@ -131,8 +131,8 @@ fun BoxScope.FxCardStack(effects: List<ActiveEffect>, hidden: State<Boolean>) {
         if (count > ShownCards) {
             Text(
                 stringResource(R.string.lab_fx_and_other, count - ShownCards),
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                fontSize = 12.sp,
                 color = LabCardInk,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = 26.dp, bottom = LabCardHeight + 46.dp),
             )
@@ -204,10 +204,10 @@ private fun BoxScope.StackedCard(
         }
         if (label != null) {
             Text(
-                label.uppercase(),
-                fontFamily = FontFamily.Monospace,
-                fontSize = 9.sp,
-                letterSpacing = 0.08.em,
+                label,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                fontSize = 12.sp,
+                letterSpacing = 0.sp,
                 color = LabCardInk,
                 maxLines = 1,
                 softWrap = false,

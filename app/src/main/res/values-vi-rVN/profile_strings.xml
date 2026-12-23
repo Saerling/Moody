@@ -6,7 +6,6 @@
     <string name="profile_greeting_welcome_back">Chào mừng quay lại</string>
     <string name="profile_greeting_good_to_see_you">Rất vui được gặp lại bạn</string>
     <string name="profile_greeting_fallback">bạn ơi</string>
-    <string name="profile_greeting_format">%1$s, %2$s!</string>
 
     <!-- Profile Header & ID Card -->
     <string name="profile_joined_at">tham gia vào %1$s</string>
@@ -19,8 +18,6 @@
     <!-- Listening Time Card & Stats -->
     <string name="profile_total_listening_time">"Tổng thời gian\nnghe"</string>
     <string name="profile_view_stats">"Xem thống kê  &gt;"</string>
-    <string name="profile_unit_hour_short">h</string>
-    <string name="profile_unit_minute_short">m</string>
 
     <!-- Version & About Card -->
     <string name="profile_version_about_app">Phiên bản &amp; thông tin ứng dụng</string>
@@ -30,7 +27,6 @@
     <!-- Community & Settings -->
     <string name="profile_meet_dev_contributors">gặp gỡ dev &amp; người đóng góp :3</string>
     <string name="profile_join_discord">Tham gia máy chủ Discord của Moody!</string>
-    <string name="profile_discord_cd">Discord</string>
     <string name="profile_settings_title">Cài đặt</string>
     <string name="profile_open_settings">Mở cài đặt</string>
 
@@ -45,7 +41,6 @@
     <string name="profile_picture_add_cd">Thêm ảnh hồ sơ</string>
 
     <!-- User Profile Page -->
-    <string name="profile_tag">PROFILE USR#%1$s</string>
     <string name="profile_edit_button">Chỉnh sửa hồ sơ</string>
     <string name="profile_total_listens">Tổng lượt nghe</string>
     <plurals name="profile_unit_songs">

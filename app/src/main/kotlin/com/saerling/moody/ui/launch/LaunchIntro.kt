@@ -48,8 +48,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.PathParser
+import androidx.compose.ui.graphics.asAndroidPath
 import com.saerling.moody.ui.component.BlurEffectCache
+import com.saerling.moody.ui.component.SignoAlto
+import com.saerling.moody.ui.component.SignoAncho
+import com.saerling.moody.ui.component.piezasDelSigno
+import com.saerling.moody.ui.theme.Moody
 import com.saerling.moody.utils.AppIcon
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,18 +71,13 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /*
- * A cold start, in order:
+ * Un arranque en frío, en orden:
  *
- *  1. The system splash shows the filled mark (an anime launcher icon on android 13+: the icon
- *     itself). On the app's first frame [LaunchIntroOverlay] draws the very same thing in the very
- *     same spot and the splash goes (see SplashScreenExit). The anime icon then zooms out with a
- *     bounce into the filled mark, a ripple running out from it, before step 3.
- *  2. The mark holds still while the essentials come up underneath it: the player service, the
- *     theme, and Home (its logo and bones). Anything slow here is invisible, nothing moves.
- *  3. The mark flies into Home's logo, crossfading from the filled splash mark into the outline
- *     one with a blur through the middle, while the skeleton rises in ([launchRise]).
- *  4. Only then does the heavy work get the main thread: Home swaps its bones for content, the
- *     PoToken WebView boots, auto-sync runs ([LaunchGate.awaitIntro]).
+ *  1. La pantalla de arranque del sistema muestra el signo cortado (con un ícono anime, en android 13+, el ícono). En
+ *     el primer cuadro de la app [LaunchIntroOverlay] dibuja lo mismo en el mismo sitio y la del sistema se va.
+ *  2. El signo espera quieto a que esté listo lo esencial: el servicio del reproductor, el tema y el inicio.
+ *  3. El signo sube a su sitio en la portada mientras el fondo se abre en luz, y desde ahí es el de la portada.
+ *  4. Solo entonces trabaja lo pesado: la sincronización y el WebView de PoToken ([LaunchGate.awaitIntro]).
  */
 
 /** process-wide: heavy startup work waits here until the launch intro has landed */
@@ -127,7 +126,7 @@ object LaunchGate {
 
 // the flight: still -> a gentle start -> a long settle into the logo. scale leads the move a
 // little, so the big mark has shrunk before it crosses the screen
-private const val FlightMillis = 660
+private const val FlightMillis = 460
 private val MoveEasing = CubicBezierEasing(0.55f, 0f, 0.1f, 1f)
 private val ScaleEasing = CubicBezierEasing(0.45f, 0f, 0.1f, 1f)
 
@@ -143,39 +142,40 @@ private val RiseDistance = 56.dp
 // the essentials get this long, then the intro plays regardless. generous on purpose: Home's
 // first real composition is the heaviest frame of the launch, and it has to land while the mark
 // stands still, not halfway through its flight (on a debug build it can take a couple of seconds)
-private const val EssentialsTimeoutMillis = 2_500L
+private const val EssentialsTimeoutMillis = 1_800L
 
 // the splash steps aside once the first frame is up; a launch with no splash at all moves on after this
 private const val SplashTimeoutMillis = 1_500L
 
 // blur through the middle of the morph, in the mark's own units (it scales with the mark)
-private const val BlurPeak = 8f
+private const val BlurPeak = 0f
 
 // the anime icon bouncing out into the mark, ripple and all
 private const val PreludeMillis = 1_100
 
 // an adaptive icon on the splash: its 108dp layers drawn at 240dp, shown through a 160dp circle
-private const val IconLayerSize = 240f / 288f * 235f
-private const val IconCircleRadius = 80f / 288f * 235f
+private const val IconLayerSize = 240f
+private const val IconCircleRadius = 80f
 
 // the system splash draws an icon with no background at 288dp, masked to a 192dp circle
 private val SplashIconSize = 288.dp
-private const val SplashViewport = 235f
+private const val SplashViewport = 288f
 private const val SplashMaskRadius = 96f / 288f * SplashViewport
 
-// ic_splash_mark and ic_moody_mark are the same shapes; the splash one sits 58,48 further in
-private val MarkOffset = Offset(58f, 48f)
-private const val MarkViewportWidth = 128f
-private const val MarkViewportHeight = 139f
+// el signo en la pantalla de arranque: ic_splash_mark lo dibuja con 68 dp por unidad, centrado
+private const val SplashUnit = 68f
+private const val MarkViewportWidth = SignoAncho * SplashUnit
+private const val MarkViewportHeight = SignoAlto * SplashUnit
+private val MarkOffset = Offset((SplashViewport - MarkViewportWidth) / 2f, (SplashViewport - MarkViewportHeight) / 2f)
 
 // the splash viewport's centre: the point the flight scales around
 private val Pivot = Offset(SplashViewport / 2f, SplashViewport / 2f)
 
 // everything the marks draw, plus room for the blur, in splash units
-private val ArtBounds = RectF(44f, 36f, 204f, 200f)
+private val ArtBounds = RectF(70f, 70f, 218f, 218f)
 
 // the layer the blur runs on: the marks, and the anime icon's circle as it winds up
-private val LayerBounds = RectF(28f, 28f, 207f, 207f)
+private val LayerBounds = RectF(40f, 40f, 248f, 248f)
 
 @Stable
 class LaunchIntroState internal constructor(
@@ -347,7 +347,7 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean) {
                 }
                 .drawBehind {
                     val backdrop = 1f - smoothstep(0.18f, 0.7f, state.flight.value)
-                    if (backdrop > 0f) drawRect(Color.Black.copy(alpha = backdrop))
+                    if (backdrop > 0f) drawRect(Moody.Plum.copy(alpha = backdrop))
                 }
         )
 
@@ -402,21 +402,19 @@ fun LaunchIntroOverlay(state: LaunchIntroState, essentialsReady: Boolean) {
                             native.translate(frame.origin.x - frame.layerTopLeft.x, frame.origin.y - frame.layerTopLeft.y)
                             native.scale(frame.unit, frame.unit)
                             iconArt.draw(native, look.iconAlpha, look.iconScale)
-                            art.draw(native, look.markAlpha, 0f, look.markScale)
+                            art.draw(native, look.markAlpha, look.markScale)
                             native.restore()
                         }
                         return@drawBehind
                     }
                     val fade = if (state.markBounds == null) 1f - smoothstep(0.55f, 1f, t) else 1f
-                    val filledAlpha = (1f - smoothstep(0.3f, 0.78f, t)) * fade
-                    val outlineAlpha = smoothstep(0.12f, 0.6f, t) * fade
                     drawIntoCanvas { canvas ->
                         val native = canvas.nativeCanvas
                         native.save()
                         // the layer starts at the art's top left, rounded down to a whole pixel
                         native.translate(frame.origin.x - frame.layerTopLeft.x, frame.origin.y - frame.layerTopLeft.y)
                         native.scale(frame.unit, frame.unit)
-                        art.draw(native, filledAlpha, outlineAlpha)
+                        art.draw(native, fade)
                         native.restore()
                     }
                 }
@@ -451,69 +449,19 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
     return MarkPlacement(origin = pivot - Pivot * unit, unit = unit)
 }
 
-/** the two marks, in the splash drawable's units, ready to draw at any scale */
+/** el signo cortado, en las unidades de la pantalla de arranque, listo para dibujarse a cualquier tamaño */
 private class LaunchMarkArt {
-    private val triangle = path(
-        "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
-            "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
-    )
-    // the face: the little chevron and the smile under it
-    private val face = path("M97 112L108.5 98L120 112M110.325 125C111.871 133.439 121.868 148.704 142.944 149.92")
-    private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
+    private val signo = androidx.compose.ui.graphics.Path().apply { piezasDelSigno(Pivot, SplashUnit) }.asAndroidPath()
+    private val tinta = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
 
-    // ic_splash_mark: a white shape with a dark outline and a dark face
-    private val fill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
-    private val darkOutline = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
+    fun draw(canvas: android.graphics.Canvas, alpha: Float, scale: Float = 1f) {
+        if (alpha <= 0.002f) return
+        tinta.alpha = (alpha.coerceIn(0f, 1f) * 255f).toInt()
+        canvas.save()
+        canvas.scale(scale, scale, Pivot.x, Pivot.y)
+        canvas.drawPath(signo, tinta)
+        canvas.restore()
     }
-    private val darkFace = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-
-    // ic_moody_mark: the same outline and face, white, nothing filled
-    private val lightOutline = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val lightFace = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-
-    fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f) {
-        // each mark is faded as a whole, so its overlapping strokes never show through each other
-        if (filledAlpha > 0.002f) {
-            canvas.saveLayerAlpha(LayerBounds, (filledAlpha * 255f).toInt())
-            canvas.scale(filledScale, filledScale, Pivot.x, Pivot.y)
-            canvas.clipPath(mask)
-            canvas.drawPath(triangle, fill)
-            canvas.drawPath(triangle, darkOutline)
-            canvas.drawPath(face, darkFace)
-            canvas.restore()
-        }
-        if (outlineAlpha > 0.002f) {
-            canvas.saveLayerAlpha(ArtBounds, (outlineAlpha * 255f).toInt())
-            canvas.drawPath(triangle, lightOutline)
-            canvas.drawPath(face, lightFace)
-            canvas.restore()
-        }
-    }
-
-    private fun path(data: String): Path = PathParser.createPathFromPathData(data)
-
-    private inline fun paint(color: Int, setup: Paint.() -> Unit) =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            this.color = color
-            setup()
-        }
 }
 
 /** the launcher icon as the splash drew it: its background and art through a circle, in splash units */

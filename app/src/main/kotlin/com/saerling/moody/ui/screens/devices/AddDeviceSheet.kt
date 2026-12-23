@@ -192,7 +192,7 @@ private fun PairingCodeBlock(code: PairingCode?) {
         code?.deviceName?.uppercase(),
         code?.address,
     ).joinToString("  ·  ")
-    Text(caption, fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(caption, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 // bar and gap widths, one to three units each, worked out from the characters so every code draws its own strip

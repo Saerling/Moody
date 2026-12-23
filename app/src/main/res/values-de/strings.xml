@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home">Startseite</string>
-    <string name="songs">Songs</string>
     <string name="artists">Künstler</string>
     <string name="albums">Alben</string>
-    <string name="playlists">Playlists</string>
     <plurals name="n_selected">
         <item quantity="one">%d ausgewählt</item>
         <item quantity="other">%d ausgewählt</item>
@@ -30,11 +28,8 @@
     <string name="filter_liked">Mag ich</string>
     <string name="filter_downloaded">Heruntergeladen</string>
     <string name="filter_all">Alles</string>
-    <string name="filter_songs">Songs</string>
-    <string name="filter_videos">Videos</string>
     <string name="filter_albums">Alben</string>
     <string name="filter_artists">Künstler</string>
-    <string name="filter_playlists">Playlists</string>
     <string name="filter_community_playlists">Community-Playlists</string>
     <string name="filter_featured_playlists">Ausgewählte Playlists</string>
     <string name="no_results_found">Keine Ergebnisse gefunden</string>
@@ -43,10 +38,7 @@
     <string name="downloaded_songs">Heruntergeladene Songs</string>
     <string name="playlist_is_empty">Die Playlist ist leer</string>
     <string name="retry">Erneut versuchen</string>
-    <string name="radio">Radio</string>
-    <string name="shuffle">Shuffle</string>
     <string name="reset">Zurücksetzen</string>
-    <string name="details">Details</string>
     <string name="edit">Bearbeiten</string>
     <string name="start_radio">Radio starten</string>
     <string name="play">Wiedergabe</string>
@@ -69,7 +61,6 @@
     <string name="action_sync">Synchronisieren</string>
     <string name="advanced">Erweitert</string>
     <string name="sort_by_create_date">Hinzufügedatum</string>
-    <string name="sort_by_name">Name</string>
     <string name="sort_by_artist">Künstler</string>
     <string name="sort_by_year">Jahr</string>
     <string name="sort_by_song_count">Song anzahl</string>
@@ -78,8 +69,6 @@
     <string name="sort_by_custom">Individuelle Reinfolge</string>
     <string name="media_id">Medien-ID</string>
     <string name="mime_type">MIME-Typ</string>
-    <string name="codecs">Codecs</string>
-    <string name="bitrate">Bitrate</string>
     <string name="sample_rate">Abtastrate</string>
     <string name="loudness">Lautstärke</string>
     <string name="volume">Lautstärke</string>
@@ -186,9 +175,7 @@
     <string name="persistent_queue">Dauerhafte Warteschlange</string>
     <string name="skip_silence">Stille überspringen</string>
     <string name="audio_normalization">Audio-Normalisierung</string>
-    <string name="equalizer">Equalizer</string>
     <string name="storage">Speicher</string>
-    <string name="cache">Cache</string>
     <string name="image_cache">Bild-Cache</string>
     <string name="song_cache">Song-Cache</string>
     <string name="max_cache_size">Maximale Cache-Größe</string>
@@ -237,7 +224,6 @@
     <string name="auto_skip_next_on_error">Automatisch zum nächsten Song springen, wenn ein Fehler auftritt</string>
     <string name="sided">Seite</string>
     <string name="library_artist_empty">Künstler aus der Bibliothek werden hier angezeigt</string>
-    <string name="player">Player</string>
     <string name="preview">Vorschau</string>
     <string name="misc">Sonstiges</string>
     <string name="add_anyway">Trotzdem hinzufügen</string>

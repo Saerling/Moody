@@ -104,9 +104,9 @@ internal val ProfileNameStyle = TextStyle(
 )
 
 internal val ProfileTagStyle = TextStyle(
-    fontFamily = FontFamily.Monospace,
+    fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
     fontWeight = FontWeight.SemiBold,
-    fontSize = 11.sp,
+    fontSize = 12.sp,
     letterSpacing = (-0.05).em,
     color = Color(0xFFB5B5B5),
 )
@@ -325,7 +325,7 @@ private fun ListensCard(total: ListenTotal, width: Dp, onClick: () -> Unit, modi
             Spacer(Modifier.width(6.dp))
             Text(
                 text = total.label,
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 9.5.sp, color = Color(0xFF8A8A8A)),
+                style = TextStyle(fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = Color(0xFF8A8A8A)),
                 modifier = Modifier.alignByBaseline(),
             )
         }

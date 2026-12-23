@@ -238,7 +238,6 @@
     <string name="remove_download_playlist_confirm">Zaista želite ukloniti sve pjesme playliste „%s“ iz spremišta „Preuzete pjesme“?</string>
     <string name="play">Reproduciraj</string>
     <string name="play_next">Reproduciraj sljedeću</string>
-    <string name="radio">Radio</string>
     <string name="start_radio">Pokreni radio</string>
     <string name="add_to_library">Dodaj u zbirku</string>
     <string name="downloading">Preuzima se</string>

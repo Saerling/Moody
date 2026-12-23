@@ -3,7 +3,6 @@
     <string name="home">Thuis</string>
     <string name="songs">Nummers</string>
     <string name="artists">Artiesten</string>
-    <string name="albums">Albums</string>
     <string name="playlists">Afspeellijsten</string>
     <plurals name="n_selected">
         <item quantity="one">%d geselecteerd</item>
@@ -12,7 +11,6 @@
     <string name="history">Geschiedenis</string>
     <string name="stats">Statistieken</string>
     <string name="mood_and_genres">Stemmingen en genres</string>
-    <string name="account">Account</string>
     <string name="quick_picks">Snelle keuzes</string>
     <string name="quick_picks_empty">Beluister een aantal nummers om je snelle keuzes te genereren</string>
     <string name="new_release_albums">Nieuwe albums</string>
@@ -32,7 +30,6 @@
     <string name="filter_all">Alles</string>
     <string name="filter_songs">Nummers</string>
     <string name="filter_videos">Video\'s</string>
-    <string name="filter_albums">Albums</string>
     <string name="filter_artists">Artiesten</string>
     <string name="filter_playlists">Afspeellijsten</string>
     <string name="filter_community_playlists">Afspeellijsten van de community</string>
@@ -44,10 +41,8 @@
     <string name="downloaded_songs">Gedownloade nummers</string>
     <string name="playlist_is_empty">Afspeellijst is leeg</string>
     <string name="retry">Opnieuw</string>
-    <string name="radio">Radio</string>
     <string name="shuffle">Schuifelen</string>
     <string name="reset">Resetten</string>
-    <string name="details">Details</string>
     <string name="edit">Bewerken</string>
     <string name="start_radio">Radio starten</string>
     <string name="play">Afspelen</string>
@@ -79,11 +74,9 @@
     <string name="sort_by_custom">Aangepaste volgorde</string>
     <string name="media_id">Media-id</string>
     <string name="mime_type">MIME-type</string>
-    <string name="codecs">Codecs</string>
     <string name="bitrate">Bitsnelheid</string>
     <string name="sample_rate">Voorbeeldfrequentie</string>
     <string name="loudness">Luidheid</string>
-    <string name="volume">Volume</string>
     <string name="file_size">Bestandsgrootte</string>
     <string name="unknown">Onbekend</string>
     <string name="copied">Gekopieerd naar klembord</string>
@@ -110,10 +103,6 @@
     <plurals name="n_artist">
         <item quantity="one">%d artiest</item>
         <item quantity="other">%d artiesten</item>
-    </plurals>
-    <plurals name="n_album">
-        <item quantity="one">%d album</item>
-        <item quantity="other">%d albums</item>
     </plurals>
     <plurals name="n_playlist">
         <item quantity="one">%d afspeellijst</item>
@@ -189,7 +178,6 @@
     <string name="audio_normalization">Geluidsnormalisatie</string>
     <string name="equalizer">Egalisator</string>
     <string name="storage">Opslag</string>
-    <string name="cache">Cache</string>
     <string name="image_cache">Afbeeldingen Cache</string>
     <string name="song_cache">Nummer Cache</string>
     <string name="max_cache_size">Maximale cache grootte</string>

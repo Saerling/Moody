@@ -32,7 +32,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 // the pill sits this far in from the bar's top, bottom and both ends
-private val NavHighlightInset = 8.dp
+private val NavHighlightInset = 6.dp
 
 // room between a pill and where its neighbour's would be
 private val NavHighlightGap = 4.dp
@@ -114,8 +114,8 @@ internal fun Modifier.navHighlight(pill: NavPillState, tabCount: Int, drawn: () 
     // lifted, it swells a little past its slot and brightens, as if it rose off the bar
     val grow = lift * 3.dp.toPx()
     drawRoundRect(
-        // moody: the lit tab sits on a solid ink pill, the icon on it turns dark
-        color = com.saerling.moody.ui.theme.Moody.Ink.copy(alpha = 0.92f + 0.08f * lift),
+        // la pestaña elegida: un tono más claro del vidrio, con su palabra encima
+        color = com.saerling.moody.ui.theme.Moody.Ink.copy(alpha = 0.18f + 0.08f * lift),
         topLeft = Offset(rect.left - grow, rect.top - grow),
         size = Size(rect.width + grow * 2f, rect.height + grow * 2f),
         cornerRadius = CornerRadius(rect.height / 2f + grow),

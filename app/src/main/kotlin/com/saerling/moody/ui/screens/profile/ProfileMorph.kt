@@ -344,7 +344,7 @@ private fun ProfileBackdrop(state: ProfileMorphState) {
 
 /** The big name: 60sp, smaller when it wouldn't fit on one line, never below 34sp (then it ends in "…"). */
 @Composable
-private fun rememberProfileNameStyle(name: String, maxWidth: Dp): TextStyle {
+internal fun rememberProfileNameStyle(name: String, maxWidth: Dp): TextStyle {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     return remember(name, maxWidth, density) {

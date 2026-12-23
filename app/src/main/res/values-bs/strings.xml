@@ -123,7 +123,6 @@
     <string name="playlist_is_empty">Popis je prazan</string>
     <string name="remove_download_playlist_confirm">Da li zaista želite da obrišete sve \"%s\" pjesme iz spiska iz skladišta Preuzetih Pjesama?</string>
     <string name="retry">Probaj ponovo</string>
-    <string name="radio">Radio</string>
     <string name="start_radio">Pokrenite radio</string>
     <string name="remove_all_from_library">Ukloni iz svih biblioteka</string>
     <string name="details">Detalji</string>

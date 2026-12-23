@@ -172,11 +172,11 @@ private fun LibraryTabChip(
 @Composable
 fun LibraryCapsLabel(text: String, modifier: Modifier = Modifier) {
     Text(
-        text = text.uppercase(),
+        text = text,
         color = SearchColors.Primary,
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 0.8.sp,
+        letterSpacing = 0.sp,
         modifier = modifier.padding(horizontal = 16.dp, vertical = 4.dp),
     )
 }

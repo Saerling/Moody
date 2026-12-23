@@ -866,7 +866,7 @@ internal class StoryDirector(
             {
                 delay(260)
                 for (i in -1..3) {
-                    launch { s.text.row(i).slideIn(data.monthName.uppercase(), 1000) }
+                    launch { s.text.row(i).slideIn(data.monthName, 1000) }
                     delay(80)
                 }
             },
@@ -876,7 +876,7 @@ internal class StoryDirector(
 
     private suspend fun weekday() {
         showPage(P_WEEKDAY)
-        val dayWord = java.time.DayOfWeek.of(data.favouriteDay + 1).displayName().uppercase()
+        val dayWord = java.time.DayOfWeek.of(data.favouriteDay + 1).displayName()
         together(
             { s.pages[P_MONTH].exit.go(1f, 650, FastOutSlowInEasing) },
             { s.avatarTo(P_WEEKDAY, 950, delayMs = 100) },

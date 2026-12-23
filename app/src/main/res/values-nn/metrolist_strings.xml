@@ -97,8 +97,6 @@
     <string name="show_top_playlist">Syn «Mine topp»-spelelista</string>
     <string name="show_cached_playlist">Syn «Snarlagra»-spelelista</string>
     <string name="show_uploaded_playlist">Syn «Oppladde»-spelelista</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Logg inn med lykel</string>
     <string name="token_hidden">Trykk for å syna lykelen</string>
     <string name="token_shown">Trykk att for å kopiera eller brigda</string>
@@ -129,7 +127,6 @@
     <string name="enable_authentication">Slå på autentisering</string>
     <string name="discord_use_details">Nøyt detaljar i staden for ein tilstand</string>
     <string name="discord_use_details_description">Syn songtittel fremst i staden for artistnamn</string>
-    <string name="audio_quality_max">Max (beta)</string>
     <string name="enable_similar_content">Slå på liknande innhald</string>
     <string name="similar_content_desc">Legg automatisk til fleire liknande songar når køen tek slutt</string>
     <string name="min_playback_duration_title">Minst avspelingstid</string>
@@ -248,7 +245,6 @@
     <string name="update_channel_desc">Varsel om nye utgåver</string>
     <string name="audio_offload">Slå på avlading</string>
     <string name="audio_offload_description">Nøyte avladingsljodstigen («offload audio path») for audioavspeling. Å slå dette av kan auka straumforbruk, men kan gagna om du opplever lyte med audioavspeling eller etterhandsaming</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Slå på det å kasta audio til Chromecast og andre Cast-kunnige einingar</string>
     <string name="lyrics_romanize_macedonian">Romaniser makedonske songtekster</string>
     <string name="integrations">Hopflettingar</string>
@@ -290,8 +286,6 @@
     <string name="fade">Avbleiking</string>
     <string name="glow">Lysing</string>
     <string name="slide">Skliding</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Tekststorleik på songtekster</string>
     <string name="lyrics_line_spacing">Lineavstand på songtekster</string>
     <string name="album_art_for">Albumkunst for %s</string>
@@ -317,7 +311,6 @@
     <string name="wrapped_total_artists_subtitle">ulike artistar</string>
     <string name="wrapped_total_songs_title">Du høyrde på</string>
     <string name="wrapped_total_songs_subtitle">ulike songar</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">Det er på tide å sjå på kva du har høyrt på i år!</string>
     <string name="wrapped_intro_button">Set i gang!</string>
     <string name="wrapped_end_thanks">Takk for at du høyrde på med Moody!</string>

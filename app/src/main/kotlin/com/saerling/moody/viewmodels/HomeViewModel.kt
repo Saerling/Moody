@@ -62,6 +62,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import com.saerling.moody.constants.LastPlayedLikedSongsTimeKey
 import com.saerling.moody.R
+import com.saerling.moody.link.isTelevision
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -965,6 +966,31 @@ class HomeViewModel @Inject constructor(
         return "trending" in titleLower || "community" in titleLower
     }
 
+    // las filas que solo muestra la tele, o la lista completa de una de ellas en el teléfono: listas de la comunidad,
+    // parecidos, éxitos, videos, géneros y las canciones de estreno. el inicio del teléfono no las dibuja, así que no
+    // las pide: eran decenas de consultas a YouTube en cada apertura y cada recarga
+    @Volatile
+    private var wantsExtraRows = context.isTelevision()
+
+    /** la pide quien vaya a mostrar esas filas; la primera vez las trae */
+    fun wantExtraRows() {
+        if (wantsExtraRows) return
+        wantsExtraRows = true
+        viewModelScope.launch(Dispatchers.IO) {
+            if (context.dataStore.get(OfflineModeKey, false)) return@launch
+            supervisorScope { loadExtraRows() }
+        }
+    }
+
+    private fun CoroutineScope.loadExtraRows() {
+        launchSafely { loadStarterSongs() }
+        launchSafely { getCommunityPlaylists() }
+        launchSafely { loadSimilarRecommendations() }
+        launchSafely { loadAllTimeHits() }
+        launchSafely { loadArtistVideos() }
+        launchSafely { loadCategories() }
+    }
+
     private suspend fun loadNetworkDataPhase() {
         val hideExplicit = context.dataStore.get(HideExplicitKey, false)
         val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
@@ -975,10 +1001,8 @@ class HomeViewModel @Inject constructor(
         // each source on its own: one failing request must not cancel the others (that took whole
         // sections down with it), and an unexpected throw shouldn't reach the crash handler
         supervisorScope {
-            launchSafely { loadStarterSongs() }
+            if (wantsExtraRows) loadExtraRows()
             launchSafely { getDailyDiscover() }
-            launchSafely { getCommunityPlaylists() }
-            launchSafely { loadSimilarRecommendations() }
             launchSafely {
                 YouTube.home().onSuccess { page ->
                     val filteredSections = page.sections.mapNotNull { section ->
@@ -1003,9 +1027,6 @@ class HomeViewModel @Inject constructor(
                     homeFeedCache.saveExplorePage(explorePage.value!!)
                 }.onFailure { reportException(it) }
             }
-            launchSafely { loadAllTimeHits() }
-            launchSafely { loadArtistVideos() }
-            launchSafely { loadCategories() }
             if (YouTube.cookie != null) {
                 launchSafely { loadAccountPlaylists() }
             }
@@ -1183,8 +1204,10 @@ class HomeViewModel @Inject constructor(
             if (context.dataStore.get(OfflineModeKey, false)) return
             supervisorScope {
                 launchSafely { getDailyDiscover() }
-                launchSafely { loadCategories() }
-                launchSafely { loadArtistVideos() }
+                if (wantsExtraRows) {
+                    launchSafely { loadCategories() }
+                    launchSafely { loadArtistVideos() }
+                }
             }
         } finally {
             listeningRefresh.unlock()

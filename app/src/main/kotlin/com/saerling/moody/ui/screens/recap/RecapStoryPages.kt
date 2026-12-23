@@ -94,7 +94,7 @@ internal fun recapBold(
     color = Color.White,
 )
 
-private val MonoHint = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 20.sp, color = Color.White)
+private val MonoHint = TextStyle(fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 20.sp, color = Color.White)
 
 private fun Modifier.at(
     x: Float,
@@ -402,7 +402,7 @@ private fun WeekdayPage(
             modifier = Modifier.lineMotion(anim, 0, n, drag = drag),
         )
         BasicText(
-            text = day.uppercase(),
+            text = day,
             style = recapBold(62f, lineHeight = 66f, tracking = -2.4f, weight = FontWeight.ExtraBold),
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(minFontSize = 30.sp, maxFontSize = 62.sp),
@@ -903,7 +903,7 @@ private fun SongReveal(
 private val Paper = Color(0xFFEEECE6)
 private val Ink = Color(0xFF1B1B1B)
 private val ReceiptMono =
-    TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 17.sp, color = Ink, textAlign = TextAlign.Center)
+    TextStyle(fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 13.sp, lineHeight = 17.sp, color = Ink, textAlign = TextAlign.Center)
 
 /** Paper torn in a zigzag at the top and the bottom. */
 private object ZigzagShape : Shape {

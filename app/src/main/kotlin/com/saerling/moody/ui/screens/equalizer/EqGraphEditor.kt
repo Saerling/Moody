@@ -132,7 +132,7 @@ fun EqGraphSection(
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(R.string.eqx_freq_response),
-                fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 1.2.sp,
+                fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 0.sp,
                 color = LabColors.Secondary, modifier = Modifier.weight(1f),
             )
             if (node != null) {

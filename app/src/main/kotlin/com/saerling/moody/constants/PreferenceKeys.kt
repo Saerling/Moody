@@ -20,6 +20,9 @@ val DynamicThemeKey = booleanPreferencesKey("dynamicTheme")
 val SelectedThemeColorKey = intPreferencesKey("selectedThemeColor")
 val DarkModeKey = stringPreferencesKey("darkMode")
 val PureBlackKey = booleanPreferencesKey("pureBlack")
+
+// el tema Nord, opcional; con él puesto manda sobre el negro puro
+val NordThemeKey = booleanPreferencesKey("nordTheme")
 val AppFontKey = stringPreferencesKey("appFont")
 val PureBlackMiniPlayerKey = booleanPreferencesKey("pureBlackMiniPlayer")
 val Enable26RecapKey = booleanPreferencesKey("enable26Recap")

@@ -372,10 +372,10 @@ private fun InfoRows(rows: List<Pair<String, String>>) {
             Row {
                 Text(
                     key.uppercase(),
-                    fontFamily = FontFamily.Monospace, fontSize = 10.sp, lineHeight = 15.sp, letterSpacing = 0.04.em,
+                    fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, lineHeight = 15.sp, letterSpacing = 0.sp,
                     color = LabColors.Faint, modifier = Modifier.width(104.dp),
                 )
-                Text(value, fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 15.sp, color = Color(0xFFD1D1D6))
+                Text(value, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, lineHeight = 15.sp, color = Color(0xFFD1D1D6))
             }
         }
     }
@@ -441,8 +441,8 @@ private fun PassthroughCard(
             Spacer(Modifier.height(8.dp))
             LabPanel {
                 Text(
-                    stringResource(R.string.audiopass_modes).uppercase(),
-                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, letterSpacing = 1.3.sp,
+                    stringResource(R.string.audiopass_modes),
+                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.sp,
                     color = LabColors.Secondary,
                 )
                 AudioPassMode.entries.forEach { option ->

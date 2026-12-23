@@ -196,7 +196,7 @@ fun AudioLabScreen(
 /** the effects status line, first names then "and 2 more" as in the mock */
 @Composable
 private fun effectsStatus(effects: List<ActiveEffect>): String {
-    val names = effects.map { stringResource(effectLabelRes(it.key)).uppercase() }
+    val names = effects.map { stringResource(effectLabelRes(it.key)) }
     return when {
         names.isEmpty() -> stringResource(R.string.lab_status_all_off)
         names.size <= 2 -> names.joinToString(", ")
@@ -210,7 +210,7 @@ private fun equalizerStatus(eq: EqSettings, userPresets: Map<String, String>): S
     val custom = stringResource(R.string.lab_status_custom)
     val curve = eq.presetId?.let { id -> EqPresets.BuiltIn.firstOrNull { it.id == id }?.name ?: userPresets[id] } ?: custom
     val correction = eq.correction?.takeIf { eq.correctionEnabled }?.model
-    return (if (correction != null) "$curve · $correction" else curve).uppercase()
+    return (if (correction != null) "$curve · $correction" else curve)
 }
 
 @Composable
@@ -290,8 +290,8 @@ private fun SmallHubCard(
         Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp).fillMaxWidth(0.62f)) {
             Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White)
             Text(
-                status.uppercase(),
-                fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Color(0xFF8A8A8E),
+                status,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = Color(0xFF8A8A8E),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -308,7 +308,7 @@ private fun StatusLine(status: String, on: Boolean, modifier: Modifier = Modifie
         Spacer(Modifier.width(8.dp))
         Text(
             status,
-            fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Color(0xFF8A8A8E),
+            fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = Color(0xFF8A8A8E),
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }

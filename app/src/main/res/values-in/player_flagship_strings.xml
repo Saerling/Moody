@@ -3,8 +3,6 @@
     <string name="flagship_output_speaker">Speaker internal</string>
     <string name="flagship_output_wired">Headphone kabel</string>
     <string name="flagship_output_usb">Audio USB</string>
-    <string name="flagship_output_bluetooth">Bluetooth</string>
-    <string name="flagship_output_hdmi">HDMI</string>
     <string name="flagship_output_change">Ganti tempat musik diputar</string>
 
     <string name="flagship_play">Putar</string>
@@ -15,7 +13,6 @@
     <string name="flagship_forward_ten">Maju 10 detik</string>
     <string name="flagship_lyrics">Lirik</string>
     <string name="flagship_queue">Antrean</string>
-    <string name="flagship_volume">Volume</string>
 
     <string name="flagship_layout_three">Mundur, putar, maju</string>
     <string name="flagship_layout_three_caption">Tiga tombol besar, tanpa bingkai</string>

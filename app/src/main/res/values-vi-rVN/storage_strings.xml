@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="storage_overall">Tổng quan</string>
-    <string name="storage_legend_moody">Moody</string>
     <string name="storage_legend_yours">Bộ nhớ của bạn</string>
     <string name="storage_free">Còn trống %1$s</string>
     <string name="storage_measuring">Đang tính dung lượng Moody chiếm…</string>
@@ -20,8 +19,6 @@
     <string name="storage_cache_none">Không có bộ nhớ đệm</string>
     <string name="storage_cache_unlimited">Không giới hạn</string>
     <string name="storage_cache_off">Tắt</string>
-    <string name="storage_cache_mb">%1$d MB</string>
-    <string name="storage_cache_gb">%1$d GB</string>
     <string name="storage_cache_applies_later">Giới hạn mới sẽ áp dụng vào lần mở Moody tiếp theo.</string>
     <string name="storage_remove_downloads">Xóa tất cả bài hát đã tải xuống</string>
     <string name="storage_remove_downloads_title">Xóa tất cả bài hát đã tải xuống?</string>

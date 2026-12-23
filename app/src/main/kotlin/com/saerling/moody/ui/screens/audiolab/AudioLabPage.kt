@@ -294,10 +294,10 @@ private fun LabHeader(
         if (subtitle != null) {
             Spacer(Modifier.height(8.dp))
             Text(
-                subtitle.uppercase(),
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
-                letterSpacing = 0.06.em,
+                subtitle,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                fontSize = 12.sp,
+                letterSpacing = 0.sp,
                 color = Color(0xFF8A8A8E),
                 maxLines = 2,
                 modifier = Modifier.widthIn(max = 220.dp),
@@ -321,7 +321,7 @@ private fun LabBadge(text: String) {
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.sp,
-            letterSpacing = 0.08.em,
+            letterSpacing = 0.sp,
             color = Color(0xFFFFD866),
             maxLines = 1,
         )

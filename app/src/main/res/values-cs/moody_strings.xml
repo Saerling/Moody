@@ -14,7 +14,6 @@
         <item quantity="many">%d prvků</item>
         <item quantity="other">%d prvků</item>
     </plurals>
-    <string name="proxy">Proxy</string>
     <string name="default_lib_chips">Změnit výchozí stránku knihovny</string>
     <string name="set_quick_picks">Nastavit rychlý výběr</string>
     <string name="last_song_listened">Podle poslední poslouchané skladby</string>
@@ -65,8 +64,6 @@
     <string name="show_downloaded_playlist">Zobrazit playlist „Stažené“</string>
     <string name="show_top_playlist">Zobrazit playlist „Nejlepší“</string>
     <string name="show_cached_playlist">Zobrazit playlist „V mezipaměti“</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Přihlásit se pomocí tokenu</string>
     <string name="token_hidden">Klepněte pro zobrazení tokenu</string>
     <string name="token_shown">Klepněte znovu pro kopírování nebo úpravu</string>
@@ -114,7 +111,6 @@
     <string name="enable_similar_content">Povolit podobný obsah</string>
     <string name="similar_content_desc">Automaticky přidávat další podobné skladby při dosažení konce fronty</string>
     <string name="min_playback_duration_title">Minimální délka přehrávání</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">Minimální délka přehrávání</string>
     <string name="auto_download_on_like">Automaticky stáhnout po oblíbení</string>
     <string name="auto_download_on_like_desc">Automaticky stáhnout skladby, když je přidáte do oblíbených</string>
@@ -149,7 +145,6 @@
     <string name="swipe_sensitivity_desc">Upravte, jak moc mají být citlivá gesta posunutí pro změnu skladeb</string>
     <string name="clear_image_cache_dialog">Opravdu chcete vymazat všechny obrázky v mezipaměti?</string>
     <string name="disable">Zakázat</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="subscribe">Odebírat</string>
     <string name="subscribed">Odebíráno</string>
     <string name="new_mini_player_design">Nový vzhled mini přehrávače</string>
@@ -231,7 +226,6 @@
     <string name="last_fm_send_likes">Odesílat stav oblíbení</string>
     <string name="last_fm_send_likes_description">Přidat/odebrat srdíčko u skladby v Last.fm, když ji přidáte/odeberete z oblíbených v Moodyu</string>
     <string name="lyrics_romanize_chinese">Přepsat čínské texty do latinky</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Povolit streamování zvuku do Chromecastu a dalších zařízení kompatibilních s protokolem Cast</string>
     <string name="hide_video_songs">Skrýt videoklipy</string>
     <string name="refetch_desc">Načíst aktuální metadata z YouTube Music</string>
@@ -273,8 +267,6 @@
     <string name="fade">Přechod</string>
     <string name="glow">Záře</string>
     <string name="slide">Přesun</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Velikost textů</string>
     <string name="lyrics_line_spacing">Rozestupy řádků v textech</string>
     <string name="shuffle_playlist_first">Zamíchat nejprve playlist/album</string>
@@ -305,7 +297,6 @@
     <string name="wrapped_total_artists_subtitle">různých umělců</string>
     <string name="wrapped_total_songs_title">Poslouchali jste</string>
     <string name="wrapped_total_songs_subtitle">různých skladeb</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">je čas podívat se, co jste poslouchali</string>
     <string name="wrapped_intro_button">jdeme na to!</string>
     <string name="wrapped_end_thanks">Děkujeme, že posloucháte s aplikací Moody!</string>
@@ -313,11 +304,9 @@
     <string name="wrapped_end_creating_playlist">Vytváření…</string>
     <string name="wrapped_end_playlist_saved">Playlist uložen</string>
     <string name="wrapped_logo_content_description">Logo Moody</string>
-    <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">TVŮJ WRAPPED JE READY!</string>
     <string name="wrapped_ready_subtitle">Je čas podívat se, co se ti tento rok líbilo.</string>
     <string name="wrapped_thank_you">Děkujeme za poslouchání</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Zavřít Wrapped</string>
     <string name="wrapped_playlist_title">Váš %s Wrapped</string>
     <string name="wrapped_create_playlist">Vytvořit playlist</string>
@@ -392,9 +381,7 @@
     <string name="error_title">Chyba</string>
     <string name="error_eq_apply_failed">Nepodařilo se použít profil EQ: %1$s</string>
     <string name="player_client">Klient přehrávače</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="player_client_android_vr_desc">Nejrychlejší možnost. Přímý stream adres URL bez dešifrování podpisu. Doporučeno pro většinu uživatelů.</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="player_client_web_remix_desc">Pomalejší, ale podporuje prémiové formáty. Používá dešifrování podpisu pomocí JavaScriptu, které přidá ~5–10 sekund před spuštěním skladby.</string>
     <string name="crop_album_art">Oříznout obal alba</string>
     <string name="crop_album_art_desc">Vynutit čtvercový poměr stran oříznutím miniatur videí</string>
@@ -402,7 +389,6 @@
     <string name="decryption_library">Dešifrovací knihovna</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (oficiální)</string>
     <string name="decryption_library_newpipe_desc">Oficiální knihovna od vývojářů TeamNewPipe. Nejlépe drží krok se změnami YouTube. Doporučeno jako výchozí. Pokud selže, automaticky se použije PipePipe API.</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="decryption_library_pipepipe_api_desc">Dešifrování založené na API používající MetroExtractor. Rychlejší, ale závisí na externí API. Pokud selže, automaticky se použije NewPipe.</string>
     <string name="listen_together">Společný poslech</string>
     <string name="listen_together_desc">Poslouchejte hudbu společně s přáteli</string>
@@ -533,7 +519,6 @@
     <string name="recognize_music">Rozpoznat hudbu</string>
     <string name="youtube_url_column">Sloupec adresy YouTube (nepovinný)</string>
     <string name="ai_translation_mode">Režim překladu</string>
-    <string name="ai_model">Model</string>
     <string name="re_listen">Znovu poslechnout</string>
     <string name="ai_translating_lyrics">Překlad textů…</string>
     <string name="ai_api_key">Klíč API</string>
@@ -617,7 +602,6 @@
     <string name="ai_deepl_formality_less">Méně formální</string>
     <string name="discord_integration_settings">Integrace s Discordem</string>
     <string name="discord_status">Stav</string>
-    <string name="discord_status_online">Online</string>
     <string name="discord_status_idle">Nečinný</string>
     <string name="discord_status_dnd">Nerušit</string>
     <string name="discord_buttons">Tlačítka</string>

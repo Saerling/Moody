@@ -91,7 +91,7 @@ private fun reverbPresetName(preset: ReverbPresets.Preset): String = when (prese
 private fun FineTuneLabel() {
     Text(
         stringResource(R.string.fx_fine_tune),
-        fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, letterSpacing = 1.3.sp,
+        fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.sp,
         color = LabColors.Secondary, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
     )
 }

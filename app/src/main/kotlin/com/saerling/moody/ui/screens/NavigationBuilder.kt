@@ -251,6 +251,10 @@ fun NavGraphBuilder.navigationBuilder(
         )
     }
 
+    composable("profile") {
+        com.saerling.moody.ui.screens.profile.ProfileScreen(navController = navController)
+    }
+
     coverSourceComposable("history") {
         HistoryScreen(navController = navController)
     }
@@ -268,7 +272,7 @@ fun NavGraphBuilder.navigationBuilder(
     }
 
     coverSourceComposable(Screens.Search.route) {
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
         val useDarkTheme = ForceDarkTheme
         val pureBlack = remember(pureBlackEnabled, useDarkTheme) {
             pureBlackEnabled && useDarkTheme
@@ -285,7 +289,7 @@ fun NavGraphBuilder.navigationBuilder(
         exitTransition = { libraryExitTo(targetState.destination.route) },
         popEnterTransition = { libraryReturnFrom(initialState.destination.route) },
     ) {
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
         val useDarkTheme = ForceDarkTheme
         CompositionLocalProvider(LocalNavAnimatedContentScope provides this) {
             // moody's library, built from scratch
@@ -826,7 +830,7 @@ fun NavGraphBuilder.navigationBuilder(
             },
         ),
     ) {
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
         val useDarkTheme = ForceDarkTheme
         GenreScreen(
             navController = navController,

@@ -31,7 +31,6 @@
     <string name="experimental_haptic_focus_vocal">Tập trung giọng hát</string>
     <string name="experimental_haptic_focus_vibe">Tập trung giai điệu</string>
     <string name="experimental_haptic_focus_bass">Tập trung âm trầm</string>
-    <string name="experimental_cipher_title">Cipher</string>
     <string name="experimental_cipher_desc">Trạng thái script trình phát, đếm ngược và làm mới</string>
     <string name="experimental_playback_diagnostics_title">Chẩn đoán phát lại</string>
     <string name="experimental_playback_diagnostics_desc">Client nào đã phục vụ từng bài hát, và trạng thái PoToken</string>
@@ -39,7 +38,6 @@
     <string name="experimental_repeat_setup_desc">Chạy lại trình hướng dẫn thiết lập ban đầu</string>
 
     <!-- Cipher Settings -->
-    <string name="cipher_settings_title">Cipher</string>
     <string name="cipher_status_not_loaded">Chưa tải</string>
     <string name="cipher_status_stale">Đã cũ — sẽ làm mới trong lần phát tiếp theo</string>
     <string name="cipher_status_ready">Sẵn sàng</string>
@@ -47,7 +45,6 @@
     <string name="cipher_player_id">ID trình phát</string>
     <string name="cipher_last_updated">Cập nhật lần cuối</string>
     <string name="cipher_script_size">Kích thước script</string>
-    <string name="cipher_script_size_kb">%1$d KB</string>
     <string name="cipher_next_refresh">Lần làm mới tiếp theo</string>
     <string name="cipher_due_now">Đến hạn ngay bây giờ</string>
     <string name="cipher_in_duration">sau %1$s</string>
@@ -63,10 +60,6 @@
     <string name="cipher_clear_cached_title">Xóa script trong bộ nhớ đệm</string>
     <string name="cipher_clear_cached_desc">Bắt buộc tải lại bản mới trong luồng phát tiếp theo</string>
     <string name="cipher_cache_cleared_msg">Đã xóa script trình phát trong bộ nhớ đệm</string>
-    <string name="cipher_duration_hms">%1$dh %2$02dm %3$02ds</string>
-    <string name="cipher_duration_ms">%1$dm %2$02ds</string>
-    <string name="cipher_duration_s">%1$ds</string>
-    <string name="cipher_duration_zero">0s</string>
 
     <!-- Playback Diagnostics -->
     <string name="playback_diagnostics_title">Chẩn đoán phát lại</string>
@@ -82,7 +75,6 @@
 
     <!-- Developer Playground -->
     <string name="dev_playground_title">Sân chơi nhà phát triển</string>
-    <string name="dev_spaces_back_label">Dev Spaces</string>
     <string name="dev_since_this_build">Kể từ bản dựng này</string>
     <string name="dev_since_build_subtitle">Từ thời điểm tạo bản dựng này cho đến hôm nay</string>
     <string name="dev_new_reported_issues">vấn đề mới được báo cáo</string>
@@ -115,7 +107,6 @@
 
     <!-- Discord Integration -->
     <string name="discord_no_browser_toast">Không tìm thấy trình duyệt để mở trang đăng nhập Discord.</string>
-    <string name="discord_settings_title">Discord</string>
     <string name="discord_subtitle_rich_presence">Hiển thị trạng thái hoạt động trên trang cá nhân</string>
     <string name="discord_status_not_configured">Chưa được thiết lập trong bản dựng Moody này</string>
     <string name="discord_status_signing_in">Đang đăng nhập…</string>
@@ -161,7 +152,6 @@
     <string name="discord_placeholder_list_title">Danh sách biến thay thế</string>
     <string name="discord_placeholder_example_title">Ví dụ, tên hoạt động này</string>
     <string name="discord_placeholder_shows_up_as">sẽ hiển thị là</string>
-    <string name="discord_placeholder_example_result">Listening to Fake Plastic Trees by Radiohead on The Bends</string>
     <string name="discord_placeholder_footer_note">Các biến này hoạt động ở mọi ô văn bản trên trang này, bao gồm cả các nút bấm.</string>
     <string name="discord_kind_listening">Đang nghe</string>
     <string name="discord_kind_playing">Đang chơi</string>
@@ -173,15 +163,9 @@
     <string name="discord_image_spinning_artist">Ảnh nghệ sĩ xoay tròn</string>
     <string name="discord_image_spinning_artwork">Bìa bài hát xoay tròn</string>
     <string name="discord_image_custom">Ảnh của bạn</string>
-    <string name="discord_target_youtube_music">YouTube Music</string>
-    <string name="discord_target_spotify">Spotify</string>
-    <string name="discord_target_apple_music">Apple Music</string>
-    <string name="discord_target_tidal">Tidal</string>
     <string name="discord_target_moody">Moody trên GitHub</string>
     <string name="discord_ph_name">Tên bài hát</string>
     <string name="discord_ph_artist">Tên nghệ sĩ</string>
-    <string name="discord_ph_album">Album</string>
-    <string name="discord_ph_app">Moody</string>
     <string name="discord_ph_quality">Định dạng và tốc độ bit, ví dụ: OPUS · 160 kbps</string>
     <string name="discord_ph_apple">Logo Apple (chỉ thiết bị Apple mới hiển thị được)</string>
     <string name="discord_enable_rich_presence">Bật Rich Presence</string>

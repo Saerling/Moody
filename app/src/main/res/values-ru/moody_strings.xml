@@ -17,8 +17,6 @@
     <string name="player_buttons_style">Цветовой стиль кнопок плеера</string>
     <string name="swipe_song_to_add">Свайп песни влево - добавить её в очередь, свайп песни вправо - воспроизвести её следующей</string>
     <string name="slim">Тонкий</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="token_hidden">Нажмите, чтобы показать токен</string>
     <string name="token_shown">Нажмите еще раз, чтобы скопировать или изменить</string>
     <string name="ytm_sync">Авто-синхронизация с аккаунтом YouTube Music</string>
@@ -122,7 +120,6 @@
     <string name="intent_app_language_not_found">Не удалось найти языковые настройки приложения, пожалуйста, настройте их вручную</string>
     <string name="intent_supported_links_not_found">Не удалось найти поддерживаемые параметры ссылок, пожалуйста, настройте их вручную</string>
     <string name="set_first_lyrics_provider">Предпочитаемый поставщик текстов песен</string>
-    <string name="percentage_format">%d%%</string>
     <string name="import_online">Импортировать плейлисты \"m3u\"</string>
     <string name="import_csv">Импортировать плейлисты \"csv\"</string>
     <string name="playlist_add_local_to_synced_note">Примечание: добавление локальных композиций в синхронизированные/удаленные плейлисты не поддерживается. Любая другая комбинация допустима</string>
@@ -145,7 +142,6 @@
     <string name="information">Информация</string>
     <string name="description">Описание</string>
     <string name="numbers">Цифры</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="disable">Отключить</string>
     <string name="subscribe">Подписаться</string>
     <string name="subscribed">Вы подписаны</string>
@@ -231,7 +227,6 @@
     <string name="last_fm_send_likes">Отправлять лайки/дизлайки</string>
     <string name="last_fm_send_likes_description">Добавлять/убирать отметку «любимая» на Last.fm, когда ставится/снимается отметка «Нравится» в Moody</string>
     <string name="lyrics_romanize_chinese">Романизировать тексты на китайском</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Включить трансляцию звука на Chromecast и другие устройства с поддержкой Cast</string>
     <string name="hide_video_songs">Скрыть видео</string>
     <string name="primary_color_style">Основной цвет</string>
@@ -274,7 +269,6 @@
     <string name="glow">Свечение</string>
     <string name="slide">Скольжение</string>
     <string name="karaoke">Караоке</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Размер текста песни</string>
     <string name="lyrics_line_spacing">Межстрочный интервал текста</string>
     <string name="shuffle_playlist_first">Перемешивать плейлист/альбом вначале</string>
@@ -305,7 +299,6 @@
     <string name="wrapped_total_artists_subtitle">уникальных исполнителей</string>
     <string name="wrapped_total_songs_title">Вы слушали</string>
     <string name="wrapped_total_songs_subtitle">уникальных треков</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">пришло время узнать, что вы слушали</string>
     <string name="wrapped_intro_button">поехали!</string>
     <string name="wrapped_end_thanks">Спасибо, что слушали с Moody!</string>
@@ -313,11 +306,9 @@
     <string name="wrapped_end_creating_playlist">Создание…</string>
     <string name="wrapped_end_playlist_saved">Плейлист сохранён</string>
     <string name="wrapped_logo_content_description">Логотип Moody</string>
-    <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">ВАШ WRAPPED ГОТОВ!</string>
     <string name="wrapped_ready_subtitle">Время узнать, что вам понравилось в этом году.</string>
     <string name="wrapped_thank_you">Спасибо за прослушивание</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Закрыть Wrapped</string>
     <string name="wrapped_playlist_title">Ваш Wrapped %s</string>
     <string name="wrapped_create_playlist">Создать плейлист</string>
@@ -392,9 +383,7 @@
     <string name="error_title">Ошибка</string>
     <string name="error_eq_apply_failed">Не удалось применить профиль эквалайзера: %1$s</string>
     <string name="player_client">Клиент плеера</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="player_client_android_vr_desc">Самый быстрый вариант. Прямые ссылки на поток без расшифровки подписи. Рекомендуется большинству пользователей.</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="player_client_web_remix_desc">Медленнее, но поддерживает премиум-форматы. Использует расшифровку подписи через JavaScript, что задерживает начало воспроизведения на ~5–10 секунд.</string>
     <string name="crop_album_art">Обрезать обложку альбома</string>
     <string name="crop_album_art_desc">Принудительно использовать квадратное соотношение сторон, обрезая миниатюры видео</string>
@@ -402,7 +391,6 @@
     <string name="decryption_library">Библиотека расшифровки</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (официальная)</string>
     <string name="decryption_library_newpipe_desc">Официальная библиотека TeamNewPipe. Самая актуальная с учетом изменений YouTube. Рекомендуется по умолчанию. При сбое автоматически используется PipePipe API.</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="decryption_library_pipepipe_api_desc">Расшифровка через API с использованием MetroExtractor. Работает быстрее, но зависит от внешнего API. При сбое автоматически используется NewPipe.</string>
     <string name="listen_together">Совместное прослушивание</string>
     <string name="listen_together_desc">Слушайте музыку с друзьями в реальном времени</string>

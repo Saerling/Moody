@@ -138,7 +138,7 @@ import com.saerling.moody.ui.component.smoothstep
 import com.saerling.moody.ui.player.BackdropBlurTransformation
 import com.saerling.moody.ui.theme.Moody
 import com.saerling.moody.ui.theme.MoodyDisplay
-import com.saerling.moody.ui.theme.MoodyMono
+import com.saerling.moody.ui.theme.MoodyText
 import com.saerling.moody.ui.theme.MoodyText
 import com.saerling.moody.ui.theme.rememberCoverThemeColor
 import com.saerling.moody.ui.utils.SoftBlurTransformation
@@ -156,14 +156,14 @@ import com.saerling.moody.ui.utils.stableStatusBarsPadding
 import com.saerling.moody.ui.component.RemoteFocus
 
 // moody's detail pages: one inset and one set of type for playlists, albums, artists and generated
-// pages. bricolage for titles, atkinson for reading, mono for counts; the play pill is the page's one
-// blue action, every other round button is a dark key with a hairline
+// pages. serif for titles, geist for the rest; the play pill is the page's one filled
+// action, every other round button is a dark key with a hairline
 internal val PlaylistInset = 36.dp
 internal val PlaylistTracking = (-0.06).em
-internal val PillContent = Moody.OnBlue
-internal val PillFill = Moody.Blue
-internal val CircleFill = Moody.Surface.copy(alpha = 0.82f)
-internal val CircleContent = Moody.Ink
+internal val PillContent: Color get() = Moody.Night
+internal val PillFill: Color get() = Moody.Ink
+internal val CircleFill: Color get() = Moody.Surface.copy(alpha = 0.82f)
+internal val CircleContent: Color get() = Moody.Ink
 internal val TrackShape = RoundedCornerShape(Moody.RadiusS)
 
 // a pressed track lights a pill from one side of the screen to the other, like the swipe slab
@@ -171,59 +171,59 @@ private val TrackHighlight = RoundedHighlight(cornerRadius = 100.dp, spillX = (-
 
 internal val PlaylistTitleStyle = TextStyle(
     fontFamily = MoodyDisplay,
-    fontWeight = FontWeight.Bold,
-    fontSize = 24.sp,
-    lineHeight = 28.sp,
+    fontWeight = FontWeight.Normal,
+    fontSize = 36.sp,
+    lineHeight = 38.sp,
     letterSpacing = PlaylistTracking,
 )
 internal val PlaylistCreatorStyle = TextStyle(
     fontFamily = MoodyText,
-    fontWeight = FontWeight.Bold,
-    fontSize = 15.sp,
-    lineHeight = 18.sp,
+    fontWeight = FontWeight.Medium,
+    fontSize = 16.sp,
+    lineHeight = 20.sp,
     letterSpacing = (-0.04).em,
 )
 internal val PlaylistStatsStyle = TextStyle(
-    fontFamily = MoodyMono,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 11.sp,
-    lineHeight = 14.sp,
+    fontFamily = MoodyText,
+    fontWeight = FontWeight.Normal,
+    fontSize = 14.sp,
+    lineHeight = 18.sp,
     letterSpacing = (-0.02).em,
 )
 internal val PillLabelStyle = TextStyle(
     fontFamily = MoodyText,
-    fontWeight = FontWeight.Bold,
+    fontWeight = FontWeight.SemiBold,
     fontSize = 16.sp,
     letterSpacing = PlaylistTracking,
 )
 internal val TrackTitleStyle = TextStyle(
     fontFamily = MoodyText,
-    fontWeight = FontWeight.SemiBold,
-    fontSize = 14.sp,
-    lineHeight = 17.sp,
+    fontWeight = FontWeight.Medium,
+    fontSize = 16.sp,
+    lineHeight = 20.sp,
     letterSpacing = (-0.03).em,
 )
 internal val TrackSubtitleStyle = TextStyle(
     fontFamily = MoodyText,
-    fontWeight = FontWeight.Medium,
-    fontSize = 11.5.sp,
-    lineHeight = 14.sp,
+    fontWeight = FontWeight.Normal,
+    fontSize = 14.sp,
+    lineHeight = 18.sp,
     letterSpacing = (-0.02).em,
 )
 internal val SectionTitleStyle = TextStyle(
     fontFamily = MoodyDisplay,
-    fontWeight = FontWeight.Bold,
-    fontSize = 16.sp,
+    fontWeight = FontWeight.Normal,
+    fontSize = 24.sp,
     letterSpacing = PlaylistTracking,
 )
 internal val ReceiptSmallStyle = TextStyle(
-    fontFamily = MoodyMono,
+    fontFamily = MoodyText,
     fontWeight = FontWeight.Medium,
     fontSize = 8.5.sp,
     letterSpacing = 0.04.em,
 )
 internal val ReceiptCenterStyle = TextStyle(
-    fontFamily = MoodyMono,
+    fontFamily = MoodyText,
     fontWeight = FontWeight.Medium,
     fontSize = 10.sp,
     letterSpacing = 0.42.em,
@@ -1477,7 +1477,7 @@ fun PlaylistTrackRow(
             Text(
                 text = title,
                 style = TrackTitleStyle,
-                color = if (isActive) Moody.Blue else Moody.Ink,
+                color = if (isActive) Moody.Accent else Moody.Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1569,7 +1569,7 @@ fun PlaylistEndOfLine(
                 .height(25.dp)
         ) {
             Text(
-                text = pluralStringResource(R.plurals.pc_detail_songs, songCount, songCount).uppercase(),
+                text = pluralStringResource(R.plurals.pc_detail_songs, songCount, songCount),
                 style = ReceiptSmallStyle,
                 color = Color.White.copy(alpha = 0.6f),
                 maxLines = 1,
@@ -1584,7 +1584,7 @@ fun PlaylistEndOfLine(
             )
             val minutes = (totalSeconds + 30) / 60
             Text(
-                text = pluralStringResource(R.plurals.pc_detail_minutes, minutes, minutes).uppercase(),
+                text = pluralStringResource(R.plurals.pc_detail_minutes, minutes, minutes),
                 style = ReceiptSmallStyle,
                 color = Color.White.copy(alpha = 0.6f),
                 maxLines = 1,

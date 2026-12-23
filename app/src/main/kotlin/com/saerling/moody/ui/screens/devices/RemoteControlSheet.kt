@@ -132,7 +132,7 @@ private fun ColumnScope.RemoteControlContent(link: DevicesLink, onClose: () -> U
         val upNext = now?.upNext.orEmpty()
         if (upNext.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
-            GroupLabel(stringResource(R.string.remote_up_next).uppercase())
+            GroupLabel(stringResource(R.string.remote_up_next))
             Card {
                 upNext.take(MaxUpNextShown).forEach { item ->
                     UpNextRow(item, onPlay = { link.remote.jump(item.index) }, onRemove = { link.remote.remove(item.index) })

@@ -49,7 +49,6 @@
     <string name="playlist_is_empty">Plejlista je prazna</string>
     <string name="delete_playlist_confirm">Da li zaista želite da obrišete plejlistu \"%s\"?</string>
     <string name="retry">Probaj ponovo</string>
-    <string name="radio">Radio</string>
     <string name="shuffle">Promešaj</string>
     <string name="reset">Ponovo pokreni</string>
     <string name="details">Detalji</string>

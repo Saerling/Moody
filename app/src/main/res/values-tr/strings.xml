@@ -366,12 +366,10 @@
     <string name="streaming_to">Şuna aktarılıyor</string>
     <string name="this_phone">Bu telefon</string>
     <string name="wired_headphones">Kablolu kulaklık</string>
-    <string name="hdmi">HDMI</string>
     <string name="phone_speaker">Telefon hoparlörü</string>
     <string name="audio_quality_title">Ses Kalitesi</string>
     <string name="battery_content_desc">Pil Seviyesi</string>
     <string name="done">Bitti</string>
     <string name="audio_devices">Ses cihazları</string>
     <string name="bluetooth_headphones">Bluetooth kulaklık</string>
-    <string name="license">GNU General Public License v3.0</string>
 </resources>

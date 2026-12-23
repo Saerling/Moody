@@ -55,8 +55,6 @@
     <string name="slim">スリム</string>
     <string name="similar_content">似た曲</string>
     <string name="show_cached_playlist">キャッシュ済みのプレイリストを表示</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="auto_playlists">自動プレイリスト</string>
     <string name="show_liked_playlist">高評価した曲のプレイリストを表示</string>
     <string name="show_downloaded_playlist">ダウンロード済みの曲のプレイリストを表示</string>
@@ -79,7 +77,6 @@
     <plurals name="seconds">
         <item quantity="other">%d秒</item>
     </plurals>
-    <string name="percentage_format">%d%%</string>
     <string name="release_notes">リリースノート</string>
     <string name="player_background_style">プレーヤーの背景</string>
     <string name="numbers">統計</string>
@@ -143,7 +140,6 @@
     <string name="history_duration">再生履歴の期間</string>
     <string name="subscribe">チャンネル登録</string>
     <string name="subscribed">チャンネル登録済み</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="now_playing">再生中</string>
     <string name="close">閉じる</string>
     <string name="minimum_volume">最低音量</string>
@@ -252,7 +248,6 @@
     <string name="skip_silence_instant">無音の部分をスキップ</string>
     <string name="skip_silence_instant_desc">無音の部分は早送りせずに自動でスキップします</string>
     <string name="lyrics_romanize_chinese">中国語の歌詞にローマ字を追加</string>
-    <string name="google_cast">Google Cast</string>
     <string name="logging_in">ログインしています…</string>
     <string name="hide_video_songs">動画の曲を非表示</string>
     <string name="details_desc">この曲の詳細を表示します</string>
@@ -283,13 +278,7 @@
     <string name="enable_dynamic_icon">ダイナミックアイコンを使用</string>
     <string name="pure_black_mini_player">ピュアブラックのミニプレーヤー</string>
     <string name="player_client">プレーヤークライアント</string>
-    <string name="player_client_android_vr">Android VR</string>
-    <string name="decryption_library_newpipe">NewPipe Extractor (Official)</string>
-    <string name="listen_together">Listen Together</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="play_pause">再生/停止</string>
-    <string name="wrapped_intro_title">Moody</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="karaoke">カラオケ</string>
     <string name="none">なし</string>
     <string name="cache_size_warning_confirm">続行</string>
@@ -330,7 +319,6 @@
     <string name="mute">ミュート</string>
     <string name="unmute">ミュート解除</string>
     <string name="listen_together_view_logs">ログを見る</string>
-    <string name="listen_together_notification_channel_name">Listen Together</string>
     <string name="invalid_room_code">無効のルームコード</string>
     <string name="room_code">ルームコード</string>
     <string name="leave_room">ルームから退出</string>
@@ -403,7 +391,6 @@
     <string name="widget_description">再生コントロール付きのウィジェット</string>
     <string name="turntable_widget_description">再生と高評価の操作ができる円形のウィジェット</string>
     <string name="player_client_android_vr_desc">最速のオプションです。署名の復号を行わず、ストリームURLを直接使用します。ほとんどのユーザーにおすすめです。</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="player_client_web_remix_desc">やや遅くなりますが、プレミアム形式に対応しています。JavaScriptによる署名の復号を使用するため、再生開始までに約5～10秒かかります。</string>
     <string name="decryption_library">復号ライブラリ</string>
     <string name="decryption_library_newpipe_desc">TeamNewPipe公式のライブラリです。YouTubeの変更に最も早く対応しており、デフォルトとしておすすめです。失敗した場合は、自動的にPipePipe APIに切り替わります。</string>
@@ -447,7 +434,6 @@
     <string name="wrapped_ready_title">あなたのWrappedが完成しました！</string>
     <string name="wrapped_ready_subtitle">今年あなたが夢中になった音楽を見てみましょう。</string>
     <string name="wrapped_thank_you">聴いてくれてありがとう</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Wrappedを閉じる</string>
     <string name="wrapped_playlist_title">あなたの%sWrapped</string>
     <plurals name="profiles_count">
@@ -527,7 +513,6 @@
     <string name="crossfade_gapless">曲間のない曲では無効にする</string>
     <string name="crossfade_gapless_desc">曲間のない曲ではクロスフェードしません</string>
     <string name="audio_offload_disabled_by_crossfade">クロスフェードを使用中は有効にできません</string>
-    <string name="together">Together</string>
     <string name="ai_lyrics_translation">AI歌詞翻訳</string>
     <string name="ai_translating_lyrics">歌詞を翻訳中...</string>
     <string name="ai_lyrics_translated">翻訳しました</string>
@@ -585,7 +570,6 @@
     <string name="ai_provider_help">APIキーを入手</string>
     <string name="ai_provider_openrouter_help">無料および有料モデルについては、 openrouter.ai をご覧ください</string>
     <string name="ai_provider_openai_help">APIキーは、 platform.openai.com/api-keys で取得できます</string>
-    <string name="wrapped_year">2025</string>
     <string name="ai_provider_claude_help">APIキーは、 console.anthropic.com/settings/keys で取得できます</string>
     <string name="ai_provider_gemini_help">APIキーは、 aistudio.google.com/apikey で取得できます</string>
     <string name="ai_provider_perplexity_help">APIキーは、 perplexity.ai/settings/api で取得できます</string>

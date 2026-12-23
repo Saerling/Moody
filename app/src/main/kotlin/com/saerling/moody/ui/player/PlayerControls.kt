@@ -220,12 +220,12 @@ fun PlayerTransportRow(
                         playerConnection.togglePlayPause()
                     }
                 },
-                tint = if (moodyKeys) com.saerling.moody.ui.theme.Moody.OnBlue else Color.White,
+                tint = if (moodyKeys) com.saerling.moody.ui.theme.Moody.OnAccent else Color.White,
                 iconSize = iconSize,
                 flagshipGlyph = flagshipGlyph,
-                containerColor = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Blue else Color.Transparent,
+                containerColor = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Accent else Color.Transparent,
                 shape = if (moodyKeys) RoundedCornerShape(24.dp) else RoundedCornerShape(50),
-                keyShadow = if (moodyKeys) com.saerling.moody.ui.theme.Moody.BlueShadow else null,
+                keyShadow = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Plum else null,
                 modifier = if (moodyKeys) Modifier.width(buttonSize * 1.25f).height(buttonSize) else Modifier.size(buttonSize)
             )
 

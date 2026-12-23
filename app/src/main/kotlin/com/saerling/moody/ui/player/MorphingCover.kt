@@ -495,7 +495,9 @@ fun MorphingCover(
     // where the pill sits across the screen: the phone's full width, or the wide bar's left part
     val pillFrame = com.saerling.moody.ui.component.LocalMiniPillFrame.current
     // the wide bar's pill shrinks on a short screen, and the mini player's cover and buttons with it
-    val miniScale = pillFrame.height / com.saerling.moody.constants.MiniPlayerHeight
+    val miniScale = pillFrame.height / 64.dp
+    // los botones no bajan de 36 en la píldora de 52: solo encogen con una barra más corta que ella
+    val miniKeyScale = (pillFrame.height / com.saerling.moody.constants.MiniPlayerHeight).coerceAtMost(1f)
     val targetMiniArtWidth = if (isVideoActive) (48.dp * miniScale * 16f / 9f) else 48.dp * miniScale
     val animatedMiniArtWidth by animateDpAsState(
         targetValue = targetMiniArtWidth,
@@ -507,13 +509,12 @@ fun MorphingCover(
         val miniHeight = pillFrame.height
         val miniArtWidth = animatedMiniArtWidth
         val miniArtHeight = 48.dp * miniScale
-        // 8dp in from the pill's edge, as from its top and bottom, so the cover lines up with the
-        // nav bar's first tab highlight right under it
-        val miniArtX = pillFrame.start + 8.dp
+        // tan adentro del borde de la píldora como de su techo y su piso, así las curvas quedan paralelas
+        val miniArtX = pillFrame.start + (miniHeight - miniArtHeight) / 2
         val miniArtY = (miniHeight - miniArtHeight) / 2
 
-        val miniPlaySize = 36.dp * miniScale
-        val miniSkipSize = 36.dp * miniScale
+        val miniPlaySize = 36.dp * miniKeyScale
+        val miniSkipSize = 36.dp * miniKeyScale
         val miniSkipX = maxWidth - pillFrame.end - 12.dp - miniSkipSize
         val miniSkipY = (miniHeight - miniSkipSize) / 2
         val miniPlayX = miniSkipX - 8.dp - miniPlaySize
@@ -596,7 +597,7 @@ fun MorphingCover(
         }
     }
 
-    val miniPlaySize = 36.dp * miniScale
+    val miniPlaySize = 36.dp * miniKeyScale
 
     val longPressEnabled by remember {
         derivedStateOf { progressProvider() > 0.9f && lyricsProgressProvider() < 0.1f }

@@ -102,7 +102,7 @@ private enum class SongFilterOption(val labelRes: Int, val dot: Color?) {
     LIKED(R.string.lib_filter_liked, com.saerling.moody.ui.theme.Moody.Red),
     // where a song comes from, so local files and streamed ones can be told apart in one tap
     LOCAL(R.string.inspo_filter_local, com.saerling.moody.ui.theme.Moody.Green),
-    STREAMING(R.string.inspo_filter_streaming, com.saerling.moody.ui.theme.Moody.Blue),
+    STREAMING(R.string.inspo_filter_streaming, com.saerling.moody.ui.theme.Moody.Accent),
 }
 
 private enum class SongSortOption(val labelRes: Int) {

@@ -29,7 +29,7 @@ sealed class Screens(
     )
 
     object Library : Screens(
-        titleId = R.string.your_library,
+        titleId = R.string.filter_library,
         iconIdInactive = R.raw.lib,
         iconIdActive = R.raw.lib_fill,
         route = "library"
@@ -37,8 +37,8 @@ sealed class Screens(
 
     object Settings : Screens(
         titleId = R.string.settings,
-        iconIdInactive = R.drawable.nav_moody_outline,
-        iconIdActive = R.drawable.nav_moody_filled,
+        iconIdInactive = R.drawable.settings,
+        iconIdActive = R.drawable.settings,
         route = "settings"
     )
 
@@ -48,7 +48,7 @@ sealed class Screens(
 }
 
 enum class NavigationTab {
-    HOME, SEARCH
+    HOME, SEARCH, LIBRARY
 }
 
 enum class DarkMode {

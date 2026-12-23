@@ -1265,4 +1265,16 @@
     <string name="menu_resync_paste">Paste its %1$s link</string>
     <string name="menu_choose_version">Choose different version</string>
     <string name="menu_choose_version_desc">Wrong recording? Pick the right one from a list</string>
+    <string name="moody_now_playing_label">Playing now</string>
+    <string name="moody_last_played_label">Last played</string>
+    <string name="moody_nothing_yet">Nothing has played yet</string>
+    <string name="moody_open_player">Open player</string>
+    <string name="moody_shuffle">Shuffle</string>
+    <string name="moody_of_music_this_week">of music this week</string>
+    <string name="moody_go_down">Go to your music</string>
+    <string name="moody_go_up">Back to the cover</string>
+    <string name="moody_on_this_phone">Music on this phone</string>
+    <string name="moody_theme_black">Black</string>
+    <string name="moody_theme_soft">Soft</string>
+    <string name="moody_theme_nord">Nord</string>
 </resources>

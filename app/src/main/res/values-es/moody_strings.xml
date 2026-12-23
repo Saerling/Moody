@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="explore">Explorar</string>
-    <string name="local_history">Local</string>
     <string name="remote_history">Remoto</string>
     <string name="charts">Listas de éxitos</string>
     <string name="back_button_desc">Atrás</string>
@@ -66,15 +65,11 @@
     <string name="show_downloaded_playlist">Ver lista de reproducción \"Descargado\"</string>
     <string name="show_top_playlist">Ver lista de reproducción \"Top\"</string>
     <string name="show_cached_playlist">Ver lista de reproducción \"En caché\"</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Iniciar sesión con token</string>
     <string name="token_hidden">Toca para mostrar el token</string>
     <string name="token_shown">Toca de nuevo para copiar o editar</string>
     <string name="token_adv_login_description">Este es un método de inicio de sesión AVANZADO. Como alternativa al portal web, puedes introducir o actualizar directamente tu token de inicio de sesión aquí. Por ejemplo, esto puede acelerar el inicio de sesión en algunos dispositivos. Ten en cuenta que cualquier formato de token inválido que la aplicación no pueda analizar no será aceptado</string>
     <string name="ytm_sync">Sincronizar automáticamente con tu cuenta de YouTube Music</string>
-    <string name="general">General</string>
-    <string name="proxy">Proxy</string>
     <string name="default_lib_chips">Cambiar chip de biblioteca predeterminado</string>
     <string name="set_quick_picks">Establecer selecciones rápidas</string>
     <string name="last_song_listened">Basado en la última canción escuchada</string>
@@ -90,7 +85,6 @@
     <string name="similar_content_desc">Añadir automáticamente más canciones similares cuando se alcance el final de la cola</string>
     <string name="min_playback_duration_title">Duración mínima de reproducción</string>
     <string name="min_playback_duration_description">La cantidad mínima de una canción que debe reproducirse antes de que se considere reproducida</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">Duración mínima de reproducción</string>
     <string name="clear_song_cache_dialog">¿Estás seguro de que quieres borrar todas las canciones en caché?</string>
     <string name="clear_downloads_dialog">¿Estás seguro de que quieres borrar todas las descargas?</string>
@@ -152,7 +146,6 @@
     <string name="playlist_not_found">Lista de reproducción no encontrada</string>
     <string name="playlist_not_found_desc">No se pudo cargar la lista de reproducción solicitada</string>
     <string name="empty_playlist">Lista de reproducción vacía</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="empty_playlist_desc">Esta lista de reproducción no contiene ninguna canción</string>
     <string name="now_playing">Reproduciendo</string>
     <string name="seek_backward">5 segundos hacia atrás</string>
@@ -304,7 +297,6 @@
     <string name="wrapped_ready_title">¡TU RECAP ESTÁ LISTO!</string>
     <string name="wrapped_ready_subtitle">Es hora de ver lo que te gustó este año.</string>
     <string name="wrapped_thank_you">Gracias por escuchar</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Cerrar Recap</string>
     <string name="wrapped_playlist_title">Tu Recap %s</string>
     <string name="wrapped_create_playlist">Crear lista de reproducción</string>
@@ -325,11 +317,8 @@
     <string name="fade">Difuminar</string>
     <string name="glow">Brillar</string>
     <string name="slide">Deslizar</string>
-    <string name="karaoke">Karaoke</string>
     <string name="apple_music_style">Estilo Apple Music</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_logo_content_description">Logo de Moody</string>
-    <string name="wrapped_year">2025</string>
     <string name="show_artist_description">Mostrar descripción del artista</string>
     <string name="show_artist_subscriber_count">Ver numero de suscriptores</string>
     <string name="show_artist_monthly_listeners">Ver oyentes mensuales</string>
@@ -379,14 +368,12 @@
         <item quantity="many">%d de bandas</item>
         <item quantity="other">%d bandas</item>
     </plurals>
-    <string name="error_title">Error</string>
     <string name="error_eq_apply_failed">Error al aplicar el perfil de ecualización: %1$s</string>
     <string name="error_playback_failed">Reproducción fallida</string>
     <string name="error_copied">Información del error copiada al portapapeles</string>
     <string name="copy_error">Copiar el error</string>
     <string name="error_copy_hint">Copia la información del error para ayudar a solucionar el problema</string>
     <string name="player_client">Reproductor</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="crop_album_art_desc">Forzar una relación de aspecto cuadrada recortando miniaturas de vídeo</string>
     <string name="persistent_shuffle_title">Aleatorio persistente</string>
     <string name="persistent_shuffle_desc">Mantener la reproducción aleatoria habilitada al iniciar nuevas canciones o listas de reproducción</string>
@@ -560,7 +547,6 @@
     <string name="clear_recognition_history">Borrar historial de reconocimiento</string>
     <string name="recognized_track">Pista reconocida</string>
     <string name="map_csv_columns">Mapear columnas CSV</string>
-    <string name="column_label">Col %d</string>
     <string name="recognition_error">Error de reconocimiento</string>
     <string name="enable_high_refresh_rate_desc">Forzar a la pantalla a funcionar a la frecuencia de actualización más alta permitida (p. ej., 120Hz)</string>
     <string name="first_row_is_header">La primera fila es el encabezado</string>
@@ -593,8 +579,6 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">Al agregar una pista a la cola, elimínela de su posición anterior si ya está presente</string>
     <string name="ai_translation_transcribed_desc">Convertir pronunciación al script de destino</string>
     <string name="ai_provider_help">Obtener Llaves API</string>
-    <string name="discord_status">Status</string>
-    <string name="discord_status_online">Online</string>
     <string name="discord_activity_competing">Viendo</string>
     <string name="discord_presence">Presencia</string>
     <string name="player_background_solid">Sólido</string>
@@ -621,7 +605,6 @@
     <string name="discord_button_1">Botón 1</string>
     <string name="discord_button_2">Botón 2</string>
     <string name="button_text">Texto del botón</string>
-    <string name="button_visible">Visible</string>
     <string name="login_successful">¡Inicio de sesión con éxito!</string>
     <string name="discord_information_warning">Esta función utiliza la biblioteca KizzyRPC para conectarse a la pasarela (Gateway) de Discord y establecer tu estado de Rich Presence. Aunque no se conocen suspensiones de cuentas por un uso similar, este método no cuenta con el soporte oficial de Discord y podría considerarse una infracción de sus Términos de Servicio. Tu token se extrae localmente y nunca se envía a servidores de terceros. Procede bajo tu propia responsabilidad.</string>
     <string name="discord_activity_type">Tipo de actividad</string>
@@ -629,7 +612,6 @@
     <string name="discord_activity_listening">Escuchando</string>
     <string name="discord_activity_watching">Mirando</string>
     <string name="discord_customization">Personalización</string>
-    <string name="discord_button_text_variables">Variables: {song_name}, {artist_name}, {album_name}</string>
     <string name="discord_rpc_preview">Vista previa de Rich Presence</string>
     <string name="discord_connect_description">Inicia sesión con Discord para compartir lo que estás escuchando</string>
     <string name="discord_playing_moody">Reproduciendo Moody</string>
@@ -639,4 +621,17 @@
     <string name="discord_activity_name_description">Nombre personalizado para la actividad (dejar vacío para el valor predeterminado)</string>
     <string name="discord_advanced_mode">Modo avanzado</string>
     <string name="discord_advanced_mode_description">Mostrar opciones de personalización adicionales para Rich Presence</string>
+    <string name="moody_now_playing_label">Sonando ahora</string>
+    <string name="moody_last_played_label">Lo último que sonó</string>
+    <string name="moody_nothing_yet">Todavía no ha sonado nada</string>
+    <string name="moody_open_player">Abrir reproductor</string>
+    <string name="moody_shuffle">Mezclar</string>
+    <string name="moody_of_music_this_week">de música esta semana</string>
+    <string name="moody_go_down">Ir a tu música</string>
+    <string name="moody_go_up">Volver a la portada</string>
+    <string name="moody_on_this_phone">Música de este celular</string>
+    <string name="moody_theme_black">Negro</string>
+    <string name="moody_theme_soft">Suave</string>
+    <string name="moody_theme_nord">Nord</string>
+    <string name="cached">En caché</string>
 </resources>

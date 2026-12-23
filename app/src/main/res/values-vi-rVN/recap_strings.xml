@@ -3,8 +3,6 @@
     <!-- Stats screen -->
     <string name="rc_stats_done">Xong</string>
     <string name="rc_stats_title">Thống kê</string>
-    <string name="rc_stats_year_recap_link">"%1$d Re'cap  &gt;"</string>
-    <string name="rc_stats_year_recap">%1$d Re\'cap</string>
     <string name="rc_stats_collapse_all">Thu gọn tất cả</string>
     <string name="rc_stats_expand_all">Mở rộng tất cả</string>
     <string name="rc_stats_empty_title">Chưa phát gì trong %1$s.</string>

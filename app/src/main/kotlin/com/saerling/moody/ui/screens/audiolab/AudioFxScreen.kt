@@ -179,7 +179,7 @@ private fun LoudnessCard(viewModel: AudioLabViewModel) {
                 LabPanel {
                     Text(
                         stringResource(R.string.fx_replaygain),
-                        fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, letterSpacing = 1.3.sp,
+                        fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.sp,
                         color = LabColors.Secondary,
                     )
                     LabChips(
@@ -360,8 +360,8 @@ private fun spatializerState(context: Context): Int = runCatching {
 @Composable
 private fun SupportPill(label: String, value: String) {
     Column {
-        Text(label.uppercase(), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 10.sp,
-            letterSpacing = 1.sp, color = LabColors.Faint)
+        Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
+            letterSpacing = 0.sp, color = LabColors.Faint)
         Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = LabColors.Secondary)
     }
 }

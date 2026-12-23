@@ -3,8 +3,6 @@
     <string name="flagship_output_speaker">Loa trong</string>
     <string name="flagship_output_wired">Tai nghe có dây</string>
     <string name="flagship_output_usb">Âm thanh USB</string>
-    <string name="flagship_output_bluetooth">Bluetooth</string>
-    <string name="flagship_output_hdmi">HDMI</string>
     <string name="flagship_output_change">Đổi nơi phát nhạc</string>
     <string name="flagship_play">Phát</string>
     <string name="flagship_pause">Tạm dừng</string>

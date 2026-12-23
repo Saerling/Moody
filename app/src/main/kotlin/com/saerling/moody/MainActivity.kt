@@ -567,11 +567,19 @@ class MainActivity : ComponentActivity() {
             setSystemBarAppearance(useDarkTheme)
         }
 
-        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
         // Pure black only makes sense on top of the dark scheme; forcing it in light mode
         // paints a black background under light-mode colours and the app looks dark on a
         // phone set to light.
-        val pureBlack = pureBlackEnabled && useDarkTheme
+        val nord by rememberPreference(com.saerling.moody.constants.NordThemeKey, defaultValue = false)
+        val pureBlack = pureBlackEnabled && useDarkTheme && !nord
+        // la paleta entera sale de aquí: fondos, tarjetas y tintas la leen al dibujar
+        val palette = when {
+            nord -> com.saerling.moody.ui.theme.MoodyPalette.Nord
+            pureBlackEnabled -> com.saerling.moody.ui.theme.MoodyPalette.Black
+            else -> com.saerling.moody.ui.theme.MoodyPalette.Soft
+        }
+        if (com.saerling.moody.ui.theme.Moody.palette !== palette) com.saerling.moody.ui.theme.Moody.palette = palette
 
         val (selectedThemeColorInt) = rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
         val selectedThemeColor = Color(selectedThemeColorInt)
@@ -586,15 +594,10 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // the launch intro waits for this, so the whole app doesn't recompose for a new colour
-        // scheme halfway through it
-        var themeSettled by remember { mutableStateOf(false) }
-
         LaunchedEffect(playerConnection, enableDynamicTheme, selectedThemeColor) {
             val playerConnection = playerConnection
             if (!enableDynamicTheme || playerConnection == null) {
                 themeColor = selectedThemeColor
-                if (!enableDynamicTheme) themeSettled = true
                 return@LaunchedEffect
             }
 
@@ -621,7 +624,6 @@ class MainActivity : ComponentActivity() {
                 } else {
                     themeColor = selectedThemeColor
                 }
-                themeSettled = true
             }
         }
 
@@ -665,7 +667,7 @@ class MainActivity : ComponentActivity() {
                 val tabOpenedFromShortcut = remember {
                     when (intent?.action) {
                         ACTION_SEARCH -> NavigationTab.SEARCH
-                        ACTION_LIBRARY -> NavigationTab.SEARCH
+                        ACTION_LIBRARY -> NavigationTab.LIBRARY
                         else -> null
                     }
                 }
@@ -1087,7 +1089,7 @@ class MainActivity : ComponentActivity() {
 
                                     val detailAccent = LocalDetailAccentColor.current.value
                                     val navScrimTint by androidx.compose.animation.animateColorAsState(
-                                        targetValue = detailAccent ?: Color.Black,
+                                        targetValue = detailAccent ?: com.saerling.moody.ui.theme.Moody.Night,
                                         animationSpec = tween(500),
                                         label = "navScrimTint"
                                     )
@@ -1104,6 +1106,9 @@ class MainActivity : ComponentActivity() {
                                                 // the tint fades over 500 ms, read it while drawing so the bar doesn't recompose
                                                 .drawBehind {
                                                     val tint = navScrimTint
+                                                    // encima de la portada no va sombra: ahí el fondo es la luz
+                                                    val veil = 1f - com.saerling.moody.ui.screens.moody.PortadaALaVista.parte
+                                                    if (veil <= 0f) return@drawBehind
                                                     drawRect(
                                                         androidx.compose.ui.graphics.Brush.verticalGradient(
                                                             colors = listOf(
@@ -1112,7 +1117,8 @@ class MainActivity : ComponentActivity() {
                                                                 tint.copy(alpha = 0.9f),
                                                                 tint
                                                             )
-                                                        )
+                                                        ),
+                                                        alpha = veil,
                                                     )
                                                 }
                                                 .graphicsLayer {
@@ -1293,7 +1299,7 @@ class MainActivity : ComponentActivity() {
                                         startDestination = when (tabOpenedFromShortcut ?: defaultOpenTab) {
                                             NavigationTab.HOME -> Screens.Home
                                             NavigationTab.SEARCH -> Screens.Search
-                                            else -> Screens.Home
+                                            NavigationTab.LIBRARY -> Screens.Library
                                         }.route,
 
                                         // each page slides by the tab it belongs to, not by its own route: an
@@ -1416,7 +1422,7 @@ class MainActivity : ComponentActivity() {
 
                     LaunchIntroOverlay(
                         state = launchIntro,
-                        essentialsReady = playerConnection != null && themeSettled,
+                        essentialsReady = playerConnection != null,
                     )
 
                 }

@@ -234,7 +234,7 @@ private fun UpdatePill(updating: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         if (updating) {
-            androidx.compose.material3.CircularProgressIndicator(color = Color.Black, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+            com.saerling.moody.ui.component.CircularProgressIndicator(color = Color.Black, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
         } else {
             androidx.compose.material3.Icon(
                 androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = Color.Black, modifier = Modifier.size(12.dp),

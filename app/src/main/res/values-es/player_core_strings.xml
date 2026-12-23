@@ -5,7 +5,6 @@
     <string name="pc_force_fetching">Buscando en %1$s…</string>
     <string name="pc_force_try_of">Intento %1$d de %2$d</string>
     <string name="pc_force_unavailable">Fuente no disponible</string>
-    <string name="pc_force_failed">%1$s: %2$s</string>
     <string name="pc_force_fallback">%1$s falló (%2$s). Ahora suena desde %3$s.</string>
     <string name="pc_force_now_playing">Reproduciendo desde %1$s</string>
     <string name="pc_force_playing_here">Reproduciendo desde aquí</string>
@@ -22,5 +21,4 @@
     <string name="pc_star_github">Dar estrella en GitHub</string>
     <string name="pc_quality_very_high">Muy alta</string>
     <string name="pc_quality_high">Alta</string>
-    <string name="pc_quality_normal">Normal</string>
 </resources>

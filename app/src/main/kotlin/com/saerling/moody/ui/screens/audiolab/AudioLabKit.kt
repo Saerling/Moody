@@ -245,8 +245,8 @@ fun LabSlider(
         )
         if (rangeLabels != null) {
             Row(Modifier.fillMaxWidth()) {
-                Text(rangeLabels.first, fontFamily = InterFontFamily, fontSize = 11.sp, color = LabColors.Faint, modifier = Modifier.weight(1f))
-                Text(rangeLabels.second, fontFamily = InterFontFamily, fontSize = 11.sp, color = LabColors.Faint)
+                Text(rangeLabels.first, fontFamily = InterFontFamily, fontSize = 12.sp, color = LabColors.Faint, modifier = Modifier.weight(1f))
+                Text(rangeLabels.second, fontFamily = InterFontFamily, fontSize = 12.sp, color = LabColors.Faint)
             }
         }
     }
@@ -282,11 +282,11 @@ fun LabCollapsible(visible: Boolean, content: @Composable ColumnScope.() -> Unit
 fun LabSectionLabel(text: String, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = text.uppercase(),
+            text = text,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 12.sp,
-            letterSpacing = 1.4.sp,
+            letterSpacing = 0.sp,
             color = LabColors.Secondary,
             modifier = Modifier.weight(1f),
         )

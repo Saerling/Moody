@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -74,6 +75,9 @@ fun SectionDetailScreen(
     sectionId: String,
     homeViewModel: HomeViewModel
 ) {
+    if (sectionId in setOf("from_the_community", "all_time_hits", "live_shows", "music_videos")) {
+        LaunchedEffect(Unit) { homeViewModel.wantExtraRows() }
+    }
     val speedDialItems by homeViewModel.speedDialItems.collectAsState()
     val quickPicks by homeViewModel.quickPicks.collectAsState()
     val forgottenFavorites by homeViewModel.forgottenFavorites.collectAsState()

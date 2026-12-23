@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- audio pass: audio lab's page for usb dacs, bluetooth codecs and bit-perfect output -->
-    <string name="audiopass_hub_title">Audio Pass</string>
     <string name="audiopass_title_first">DAC</string>
     <string name="audiopass_title_second">詳細</string>
-    <string name="audiopass_joined">%1$s · %2$s</string>
     <string name="audiopass_status_label">ステータス</string>
     <string name="audiopass_status_connected">接続済み</string>
     <string name="audiopass_status_driven">Moodyで直接駆動</string>
-    <string name="audiopass_status_bluetooth">Bluetooth</string>
     <string name="audiopass_status_wired">ヘッドホン</string>
     <string name="audiopass_status_none">未接続</string>
     <string name="audiopass_status_none_hint">USB DACまたはヘッドホンを接続してください</string>
-    <string name="audiopass_kind_usb">USB DAC</string>
     <string name="audiopass_kind_speaker">端末スピーカー</string>
-    <string name="audiopass_info_dac">DAC</string>
     <string name="audiopass_info_maker">メーカー</string>
     <string name="audiopass_info_usb">USBオーディオ</string>
     <string name="audiopass_info_takes">対応フォーマット</string>
     <string name="audiopass_info_bitperfect">ビットパーフェクト</string>
     <string name="audiopass_info_mixer">Androidミキサー</string>
-    <string name="audiopass_info_id">ID</string>
     <string name="audiopass_info_power">消費電力</string>
     <string name="audiopass_info_mic">マイク</string>
     <string name="audiopass_info_headphones">ヘッドホン</string>
@@ -29,21 +23,16 @@
     <string name="audiopass_info_also">その他対応</string>
     <string name="audiopass_info_output">出力</string>
     <string name="audiopass_info_playing">再生中</string>
-    <string name="audiopass_value_uac">UAC %1$d</string>
     <string name="audiopass_value_uac_async">UAC %1$d · アシンクロナス動作</string>
     <string name="audiopass_value_any_rate">全レート対応</string>
-    <string name="audiopass_value_khz">%1$s kHz</string>
-    <string name="audiopass_value_bits">%1$s-bit</string>
     <string name="audiopass_value_needs_14">Android 14以降が必要</string>
     <string name="audiopass_value_not_offered">このDACは非対応</string>
     <string name="audiopass_value_power">最大 %1$d mA 要求</string>
     <string name="audiopass_value_firmware">%1$s · ファームウェア %2$s</string>
     <string name="audiopass_value_yes">はい</string>
     <string name="audiopass_value_no">いいえ</string>
-    <string name="audiopass_value_kbps">%1$d kbps</string>
     <string name="audiopass_value_adaptive">アダプティブ</string>
     <string name="audiopass_value_jack">ヘッドホンジャック</string>
-    <string name="audiopass_value_le_audio">LE Audio</string>
     <string name="audiopass_value_unknown">端末から情報未取得</string>
     <string name="audiopass_bt_reencoded">Bluetoothは仕様上常に再エンコードされるため、ビットパーフェクトにはなりません。上位コーデックほど劣化を抑えられます</string>
     <string name="audiopass_bt_lossless">aptX Losslessは電波状況が良好な間、CD品質を維持します</string>
@@ -98,8 +87,6 @@
     <string name="audiopass_fixed_volume_desc">最大出力（フルスケール）で再生されるため、機器側のノブでのみ音量を下げられます。高感度イヤホンでは大音量になるためご注意ください</string>
     <string name="audiopass_dac_volume">DACハードウェア音量</string>
     <string name="audiopass_dac_volume_desc">音源データを劣化させずDAC側で直接音量を調整します。端末の音量ボタンとも連動します</string>
-    <string name="audiopass_value_db">%1$s dB</string>
     <string name="audiopass_blocker_lossy_direct">非可逆圧縮音源もそのままDACへ送られます（元のデータ段階で圧縮済み）</string>
     <string name="audiopass_blockers_restore">元の設定に戻す</string>
-    <string name="audiopass_beta">BETA</string>
 </resources>

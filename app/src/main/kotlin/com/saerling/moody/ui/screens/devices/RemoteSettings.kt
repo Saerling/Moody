@@ -69,7 +69,7 @@ internal fun RemoteSettingsSection(link: DevicesLink, target: RemoteTarget) {
     }
 
     Spacer(Modifier.height(22.dp))
-    GroupLabel(stringResource(R.string.remote_settings_on, target.name).uppercase())
+    GroupLabel(stringResource(R.string.remote_settings_on, target.name))
     val shown = settings
     when {
         shown == null && failed -> Text(

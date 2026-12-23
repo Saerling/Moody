@@ -61,12 +61,12 @@ class MiniPillFrame(
     val merged: Boolean,
     // the wide mini player has room for a previous button beside play and next
     val withPrevious: Boolean,
-    // how tall the pill is: the phone's 64dp, or the wide bar's, which shrinks on a short screen
+    // how tall the pill is: the phone's 52dp, or the wide bar's, which shrinks on a short screen
     val height: Dp = NavBarHeight,
 )
 
 // the phone's mini player lines up with the app content, in its own glass
-val PhoneMiniPill = MiniPillFrame(start = 16.dp, end = 16.dp, merged = false, withPrevious = false)
+val PhoneMiniPill = MiniPillFrame(start = 12.dp, end = 12.dp, merged = false, withPrevious = false)
 
 val LocalMiniPillFrame = staticCompositionLocalOf { PhoneMiniPill }
 

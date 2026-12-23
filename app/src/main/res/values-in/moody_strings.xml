@@ -41,7 +41,6 @@
     <string name="remove_from_cache">Hapus dari cache</string>
     <string name="select">Pilih semua</string>
     <string name="cancel">Batal</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Login dengan token</string>
     <string name="token_hidden">Ketuk untuk menampilkan token</string>
     <string name="token_shown">Ketuk lagi untuk menyalin atau mengubah</string>
@@ -92,7 +91,6 @@
     <string name="new_player_design">Desain pemutar musik baru</string>
     <string name="player_background_blur">Buram</string>
     <string name="player_buttons_style">Warna tombol pemutar musik</string>
-    <string name="default_style">Default</string>
     <string name="secondary_color_style">Sekunder</string>
     <string name="enable_swipe_thumbnail">Aktifkan gestur geser untuk mengganti lagu</string>
     <string name="swipe_song_to_add">Geser lagu ke kiri untuk menambahkannya ke antrean, atau ke kanan untuk memutar selanjutnya</string>
@@ -107,7 +105,6 @@
     <string name="show_downloaded_playlist">Tampilkan playlist \"Diunduh\"</string>
     <string name="show_top_playlist">Tampilkan playlist \"Teratas\"</string>
     <string name="show_cached_playlist">Tampilkan playlist \"Tersimpan di Cache\"</string>
-    <string name="google">Google</string>
     <string name="yt_sync">Sinkronkan otomatis dengan akun</string>
     <string name="more_content">Konten lainnya</string>
     <string name="proxy">Proksi</string>
@@ -121,7 +118,6 @@
     <string name="similar_content_desc">Otomatis menambahkan lagu serupa saat akhir antrean tercapai</string>
     <string name="min_playback_duration_title">Durasi pemutaran minimum</string>
     <string name="min_playback_duration_description">Jumlah minimum lagu yang harus diputar sebelum dianggap \"telah diputar\"</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">Durasi pemutaran minimum</string>
     <string name="import_online">Impor playlist \"m3u\"</string>
     <string name="import_csv">Impor playlist \"csv\"</string>
@@ -130,14 +126,12 @@
     <string name="auto_download_on_like_desc">Unduh lagu secara otomatis saat Anda menyukainya</string>
     <string name="swipe_sensitivity">Sensitivitas geser pemutar mini</string>
     <string name="swipe_sensitivity_desc">Sesuaikan seberapa sensitif gerakan geser untuk mengganti lagu</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="clear_song_cache_dialog">Apakah Anda yakin ingin menghapus semua lagu yang tersimpan di cache?</string>
     <string name="clear_image_cache_dialog">Apakah Anda yakin ingin menghapus semua gambar yang tersimpan di cache?</string>
     <string name="disable">Nonaktifkan</string>
     <string name="pause_remote_listen_history">Jeda berbagi riwayat mendengarkan dengan YouTube Music</string>
     <string name="top_length">Panjang daftar Teratas Saya</string>
     <string name="subscribers">Subskriber</string>
-    <string name="subscribe">Subscribe</string>
     <string name="subscribed">Disubscribe</string>
     <plurals name="seconds">
         <item quantity="other">%d detik</item>
@@ -209,9 +203,7 @@
     <string name="username">Nama pengguna</string>
     <string name="password">Kata sandi</string>
     <!-- Integrations page, and signing in to Last.fm and Libre.fm right in the app -->
-    <string name="integration_discord_desc">Rich Presence</string>
     <string name="integration_scrobbling_desc">Scrobbling %1$s</string>
-    <string name="scrobble_page_subtitle">Scrobbling</string>
     <string name="scrobble_account">Akun</string>
     <string name="scrobble_sign_in_title">Masuk ke %1$s</string>
     <string name="scrobble_sign_in_desc">Simpan riwayat dengar, statistik, dan rekomendasimu di sana</string>
@@ -283,8 +275,6 @@
     <string name="fade">Pudar</string>
     <string name="glow">Cahaya</string>
     <string name="slide">Geser</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Ukuran teks lirik</string>
     <string name="lyrics_line_spacing">Spasi baris lirik</string>
     <string name="album_art_for">Sampul album untuk %s</string>
@@ -310,7 +300,6 @@
     <string name="wrapped_total_artists_subtitle">artis unik</string>
     <string name="wrapped_total_songs_title">Anda telah mendengarkan</string>
     <string name="wrapped_total_songs_subtitle">lagu unik</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">saatnya melihat apa yang telah Anda dengarkan</string>
     <string name="wrapped_intro_button">ayo mulai!</string>
     <string name="wrapped_end_thanks">Terima kasih telah mendengarkan bersama Moody!</string>
@@ -318,11 +307,9 @@
     <string name="wrapped_end_creating_playlist">Membuat...</string>
     <string name="wrapped_end_playlist_saved">Playlist Tersimpan</string>
     <string name="wrapped_logo_content_description">Logo Moody</string>
-    <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">WRAPPED ANDA SUDAH SIAP!</string>
     <string name="wrapped_ready_subtitle">Saatnya melihat apa yang Anda sukai sepanjang tahun ini.</string>
     <string name="wrapped_thank_you">Terima kasih telah mendengarkan</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Tutup wrapped</string>
     <string name="wrapped_playlist_title">Wrapped %s Anda</string>
     <string name="wrapped_create_playlist">Buat playlist</string>
@@ -340,7 +327,6 @@
     <string name="failed_to_parse_proxy">Gagal memproses URL proksi.</string>
     <string name="show_wrapped_card">Tampilkan kartu Wrapped</string>
     <string name="lyrics_romanize_chinese">Romanisasi lirik Mandarin</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Aktifkan casting audio ke Chromecast dan perangkat Cast lainnya</string>
     <string name="last_fm_send_likes">Kirim Likes/Unlikes</string>
     <string name="last_fm_send_likes_description">Love/Unlove lagu di Last.fm saat di-Like/Unlike di Moody</string>
@@ -409,14 +395,11 @@
     <string name="error_copied">Informasi error disalin ke papan klip</string>
     <string name="copy_error">Salin error</string>
     <string name="error_copy_hint">Salin informasi error untuk membantu pengembang menelusuri masalah ini</string>
-    <string name="error_title">Error</string>
     <string name="error_eq_apply_failed">Gagal menerapkan profil ekualiser: %1$s</string>
     <string name="crop_album_art">Pangkas Sampul Album</string>
     <string name="crop_album_art_desc">Paksa rasio aspek persegi dengan memangkas thumbnail video</string>
     <string name="player_client">Klien pemutar</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="player_client_android_vr_desc">Opsi tercepat. URL streaming langsung tanpa dekripsi signature. Direkomendasikan untuk sebagian besar pengguna.</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="player_client_web_remix_desc">Lebih lambat, tetapi mendukung format premium. Menggunakan dekripsi signature JavaScript yang menambah penundaan ~5-10 detik sebelum pemutaran dimulai.</string>
     <string name="decryption_library">Pustaka dekripsi</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (Resmi)</string>
@@ -446,7 +429,6 @@
     <string name="listen_together_not_configured">Listen Together belum dikonfigurasi. Silakan atur URL server di Pengaturan → Integrasi → Listen Together.</string>
     <string name="listen_together_suggestion_sent">Saran terkirim ke host!</string>
     <string name="listen_together_join_request_notification">%1$s ingin bergabung ke sesi</string>
-    <string name="listen_together_notification_channel_name">Listen Together</string>
     <string name="listen_together_notification_channel_desc">Notifikasi untuk acara Listen Together</string>
     <string name="listen_together_room_created">Sesi dibuat: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">Tidak dapat mengubah username saat berada di sesi</string>
@@ -485,7 +467,6 @@
     <string name="kick_user">Keluarkan</string>
     <string name="mute">Bisu</string>
     <string name="unmute">Bunyikan</string>
-    <string name="host_label">Host</string>
     <string name="you_label">Anda</string>
     <string name="connected_users">Pengguna tersambung</string>
     <string name="enter_username">Masukkan nama pengguna</string>
@@ -537,7 +518,6 @@
     <string name="listen_together_sync_volume">Sinkronkan volume host</string>
     <string name="listen_together_sync_volume_desc">Tamu mengikuti tingkat volume host</string>
     <string name="reconnect">Sambungkan ulang</string>
-    <string name="transfer_host">Transfer host</string>
     <string name="enter_room_code">Masukkan kode ruang</string>
     <string name="listen_together_settings_desc">Konfigurasikan server, nama pengguna, dan lainnya</string>
     <string name="copy_code">Salin kode</string>
@@ -558,7 +538,6 @@
     <string name="ai_provider">Penyedia</string>
     <string name="ai_base_url">URL dasar</string>
     <string name="ai_api_key">Kunci API</string>
-    <string name="ai_model">Model</string>
     <string name="ai_translation_mode">Mode terjemahan</string>
     <string name="ai_target_language">Bahasa target</string>
     <string name="ai_setup_guide">Kredensial API</string>
@@ -573,7 +552,6 @@
     <string name="ai_error_unknown">Terjadi kesalahan yang tidak diketahui</string>
     <string name="ai_error_translation_failed">Terjemahan gagal</string>
     <string name="play_all">Putar semua</string>
-    <string name="crossfade">Crossfade</string>
     <string name="crossfade_desc">Crossfade antar lagu</string>
     <string name="crossfade_duration">Durasi crossfade</string>
     <string name="crossfade_gapless">Nonaktifkan untuk album tanpa jeda</string>
@@ -595,7 +573,6 @@
     <string name="ai_provider_xai_help">Kunjungi console.x.ai</string>
     <string name="ai_provider_deepl_help">Kunjungi deepl.com/pro-api untuk kunci gratis dan berbayar</string>
     <string name="ai_deepl_formality">Formalitas</string>
-    <string name="ai_deepl_formality_default">Default</string>
     <string name="ai_deepl_formality_more">Lebih Formal</string>
     <string name="ai_deepl_formality_less">Kurang Formal</string>
     <string name="enable_high_refresh_rate">Aktifkan refresh rate tinggi</string>
@@ -628,9 +605,6 @@
     <string name="csv_import_failed">Gagal mengimpor file CSV</string>
     <string name="csv_preview_failed">Gagal melihat pratinjau file CSV</string>
     <string name="discord_integration_settings">Integrasi Discord</string>
-    <string name="discord_status">Status</string>
-    <string name="discord_status_online">Online</string>
-    <string name="discord_status_idle">Idle</string>
     <string name="discord_status_dnd">Jangan Ganggu</string>
     <string name="discord_buttons">Tombol</string>
     <string name="discord_button_1">Tombol 1</string>
@@ -661,12 +635,9 @@
     <string name="prevent_duplicate_tracks_in_queue_desc">Saat menambahkan lagu ke antrean, hapus kemunculannya sebelumnya jika lagu tersebut sudah ada dalam antrean</string>
     <string name="tab_explore">Jelajahi</string>
     <string name="tab_Suggestions">Saran</string>
-    <string name="tab_album">Album</string>
-    <string name="trending_billboard">Billboard Hot 100</string>
     <string name="top_artists">Artis teratas</string>
     <string name="page_indicator">%1$d dari %2$d</string>
     <string name="parsed_from_link">Dari tautan</string>
-    <string name="album_text">Album</string>
     <string name="by_text">Oleh</string>
     <string name="artist">Artis</string>
     <string name="explicit">Eksplisit</string>
@@ -679,7 +650,6 @@
     <string name="show_artist_background_video_desc">Tampilkan video animasi berulang di belakang gambar artis</string>
     <string name="thumbnail_corner_radius">Radius sudut gambar mini</string>
     <string name="thumbnail_corner_radius_desc">Ubah radius sudut gambar mini sampul album</string>
-    <string name="moody_canvas">Canvas</string>
     <string name="moody_canvas_desc">Tampilkan sampul album animasi jika tersedia</string>
     <string name="show_album_canvas">Tampilkan canvas album</string>
     <string name="show_album_canvas_desc">Tampilkan canvas animasi dalam album</string>
@@ -691,7 +661,6 @@
     <string name="continue_playing">Lanjutkan pemutaran</string>
     <string name="player_background_solid">Polos</string>
     <string name="glow_animated">Cahaya animasi</string>
-    <string name="live_mesh">Live Mesh</string>
     <string name="display_density">Kepadatan tampilan</string>
     <string name="restart">Mulai ulang</string>
     <string name="restart_required">Mulai ulang diperlukan</string>
@@ -710,41 +679,22 @@
     <string name="lyrics_romanize_as_main">Tampilkan lirik romanisasi sebagai lirik utama</string>
     <string name="miniplayer_background_style">Gaya latar belakang pemutar mini</string>
     <string name="apple_music_style_letter">Apple Music V2 (huruf demi huruf)</string>
-    <string name="moody_1">Moody (Fluid)</string>
     <string name="apple_music_lyrics_blur">Buram lirik Apple Music</string>
     <string name="apple_music_lyrics_blur_desc">Buramkan baris lirik yang tidak aktif untuk meningkatkan fokus</string>
     <string name="lyrics_v2_fluid">Lirik V2 (Fluid)</string>
-    <string name="lyrics_animation_metro">MetroLyrics</string>
-    <string name="moody_equalizer">MoodyEqualizer</string>
     <string name="moody_equalizer_desc">Pengaturan dan efek audio tingkat profesional</string>
     <string name="eq_simple">Sederhana</string>
     <string name="eq_advanced">Lanjutan</string>
-    <string name="eq_label_bass">Bass</string>
     <string name="eq_label_mid">Mid</string>
-    <string name="eq_label_treble">Treble</string>
     <string name="eq_preset_flat">Datar</string>
-    <string name="eq_preset_moody_signature">Moody Signature</string>
     <string name="eq_preset_acoustic">Akustik</string>
     <string name="eq_preset_spatial">Panggung 3D</string>
     <string name="eq_preset_bass_boost">Penguat bass</string>
     <string name="eq_preset_pure_clarity">Kejernihan murni</string>
     <string name="eq_preset_soft_bass">Bass lembut</string>
     <string name="eq_preset_electronic">Elektronik</string>
-    <string name="eq_preset_rock">Rock</string>
-    <string name="eq_preset_pop">Pop</string>
-    <string name="eq_preset_jazz">Jazz</string>
     <string name="eq_preset_voice">Suara</string>
-    <string name="eq_preset_dolby_open">Dolby Open</string>
-    <string name="eq_preset_dolby_rich">Dolby Rich</string>
-    <string name="eq_preset_dolby_focused">Dolby Focused</string>
-    <string name="eq_preset_dirac_music">Dirac Music</string>
-    <string name="eq_preset_dirac_movie">Dirac Movie</string>
-    <string name="eq_preset_dirac_game">Dirac Game</string>
-    <string name="eq_enable_title">MoodyEqualizer</string>
     <string name="eq_enable_summary">Aktifkan atau nonaktifkan pemrosesan audio profesional</string>
-    <string name="eq_label_moody">Moody Signature</string>
-    <string name="eq_label_dolby">Dolby Atmos</string>
-    <string name="eq_label_dirac">Dirac Audio</string>
     <string name="eq_reset">Atur ulang</string>
     <string name="eq_label_custom">Kustom</string>
     <string name="eq_save">Simpan</string>
@@ -777,9 +727,7 @@
     <string name="lock_queue">Kunci antrean</string>
     <string name="song_info">Info lagu</string>
     <string name="song_info_title_label">Judul</string>
-    <string name="song_info_format_label">Format</string>
     <string name="song_info_duration_label">Durasi</string>
-    <string name="song_info_itag_label">Itag</string>
     <string name="song_info_standard">Standar</string>
     <string name="song_info_views_count">%s penayangan</string>
     <string name="song_info_likes_count">%s suka</string>
@@ -795,7 +743,6 @@
     <string name="changelog_section">Catatan perubahan</string>
     <string name="version_code">Kode versi</string>
     <string name="namespace">Ruang nama</string>
-    <string name="telegram_channel">Telegram</string>
     <string name="welcome_to">Selamat datang di</string>
     <string name="welcome_preparing_subtitle">Mari siapkan semuanya untuk Anda.</string>
     <string name="get_started">Mulai</string>
@@ -818,8 +765,6 @@
     <string name="feat_update_title">Pembaruan dinamis</string>
     <string name="feat_update_desc">Selalu perbarui aplikasi dengan pembaru bawaan.</string>
     <string name="feat_license_title">Lisensi</string>
-    <string name="feat_license_desc">General Public License v3.0</string>
-    <string name="feat_github_title">GitHub</string>
     <string name="feat_github_desc">Proyek sumber terbuka</string>
     <string name="join_telegram">Gabung ke kanal Telegram kami</string>
     <string name="welcome_update_check">Tetap</string>
@@ -851,7 +796,6 @@
     <string name="show_comment_button">Tampilkan tombol komentar</string>
     <string name="show_comment_button_description">Tampilkan tombol untuk melihat komentar pada antrean pemutar</string>
     <string name="build_stable">STABIL</string>
-    <string name="build_nightly">NIGHTLY</string>
     <string name="recently_played">Baru saja diputar</string>
     <string name="home_history">Riwayat</string>
     <string name="your_library">Pustaka Anda</string>
@@ -882,12 +826,10 @@
     <string name="video_mode_lyrics_offset">Pergeseran lirik</string>
     <string name="video_mode_lyrics_translation">Terjemahan lirik</string>
     <string name="video_mode_speed">Kecepatan dan tempo pemutaran</string>
-    <string name="video_mode_volume">Volume</string>
     <string name="video_quality">Kualitas video</string>
     <string name="video_quality_auto">Otomatis</string>
     <string name="video_quality_auto_desc">Turun ke gambar yang lebih rendah saat koneksi melambat, jadi videonya tetap jalan dan tidak macet</string>
     <string name="video_quality_auto_now">Otomatis · %1$s</string>
-    <string name="video_quality_size">%1$dp</string>
     <string name="video_quality_fixed_desc">Tetap di ukuran ini. Di koneksi lambat videonya mungkin berhenti untuk memuat</string>
     <string name="video_quality_settings_desc">Seberapa tajam video YouTube diputar. Otomatis menjaganya tetap lancar di koneksi lambat</string>
     <string name="video_quality_not_loaded">Pilihan ukuran muncul setelah videonya dimuat</string>
@@ -910,7 +852,6 @@
     <string name="song_share_go_back">Gak jadi, balik aja</string>
     <string name="song_share_type_title">Jenis</string>
     <string name="song_share_type_subtitle">Pilih jenis latar</string>
-    <string name="song_share_type_video">Video</string>
     <string name="song_share_type_video_hint">Videomu sendiri, video musiknya atau sampul bergerak</string>
     <string name="song_share_type_still">Statis</string>
     <string name="song_share_type_still_hint">Gambar, warna dari musiknya atau warna polos</string>
@@ -925,7 +866,6 @@
     <string name="song_share_card_title">Atur kartu</string>
     <string name="song_share_card_colour">Warna</string>
     <string name="song_share_card_opacity">Opasitas</string>
-    <string name="song_share_card_blur">Blur</string>
     <string name="song_share_card_blur_note">Blur hilang kalau kamu langsung membagikan ke Instagram atau Facebook, karena kartunya jadi stiker</string>
     <string name="song_share_bg_own_video">Tambahkan videomu sendiri</string>
     <string name="song_share_bg_own_video_hint">Ketuk lingkarannya untuk memilih video dari ponselmu</string>
@@ -954,8 +894,6 @@
     <string name="song_share_preview">Pratinjau</string>
     <string name="song_share_pause">Jeda</string>
     <string name="song_share_quality">Kualitas</string>
-    <string name="song_share_quality_4k">4K</string>
-    <string name="song_share_quality_1080">1080p</string>
     <string name="song_share_quality_best">Terbaik</string>
     <string name="song_share_quality_standard">Standar</string>
     <string name="song_share_making_video">Membuat videomu… %1$d%%</string>
@@ -963,9 +901,6 @@
     <string name="song_share_saved">Juga disimpan ke galerimu</string>
     <string name="song_share_failed">Gagal membuatnya. Periksa koneksimu lalu coba lagi.</string>
     <string name="song_share_failed_retry">Kali ini gagal dibuat. Coba lagi ya.</string>
-    <string name="song_share_app_instagram">Instagram</string>
-    <string name="song_share_app_whatsapp">WhatsApp</string>
-    <string name="song_share_app_facebook">Facebook</string>
     <string name="song_share_app_missing">Belum terpasang</string>
     <string name="song_share_chooser_title">Bagikan lagu</string>
     <string name="song_share_edit_background">Ubah latar</string>
@@ -979,7 +914,6 @@
     <string name="song_share_style_too_many">Terlalu banyak kata untuk gaya ini</string>
     <string name="song_share_as_video">Bagikan sebagai video</string>
     <string name="song_share_as_video_hint">Lagunya diputar dan liriknya mengalir</string>
-    <string name="song_share_caption">%1$s · %2$s</string>
     <string name="yt_sync_exclude_title">Jangan kirim musik impor ke YouTube</string>
     <string name="yt_sync_exclude_desc">Lagu dan playlist dari Spotify dan aplikasi lain tetap di ponsel ini</string>
     <string name="yt_sync_undo_title">Batalkan sinkron terakhir</string>
@@ -995,7 +929,6 @@
     <plurals name="yt_sync_undo_failed">
         <item quantity="other">Dibatalkan, tapi %1$d suka tidak bisa dihapus dari YouTube. Coba lagi nanti.</item>
     </plurals>
-    <string name="module_youtube_name">YouTube Music</string>
     <string name="module_youtube_desc">Sinkronkan suka, pustaka, playlist, dan riwayat</string>
     <string name="about_song_provided_by">dari %1$s</string>
     <string name="about_song_nothing_yet">%1$s belum punya cerita tentang lagu ini.</string>

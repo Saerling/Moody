@@ -15,33 +15,28 @@ import androidx.compose.ui.unit.sp
 import com.saerling.moody.R
 
 private val Inter = FontFamily(
-    Font(R.font.inter_thin, FontWeight.Thin),
-    Font(R.font.inter_extralight, FontWeight.ExtraLight),
-    Font(R.font.inter_light, FontWeight.Light),
     Font(R.font.inter_regular, FontWeight.Normal),
     Font(R.font.inter_medium, FontWeight.Medium),
     Font(R.font.inter_semibold, FontWeight.SemiBold),
     Font(R.font.inter_bold, FontWeight.Bold)
 )
 
-// moody's own type: atkinson hyperlegible next for reading, bricolage grotesque for titles, jetbrains mono for
-// times, counts and quality (all SIL OFL, see docs/FONTS.md)
+// la letra de moody: instrument serif en la portada, los títulos y las frases; geist en filas, botones y datos, con las
+// cifras alineadas (ambas SIL OFL, recortadas a latín, griego y cirílico)
 val MoodyText = FontFamily(
-    Font(R.font.moody_text_regular, FontWeight.Normal),
-    Font(R.font.moody_text_regular, FontWeight.Medium),
-    Font(R.font.moody_text_bold, FontWeight.SemiBold),
-    Font(R.font.moody_text_bold, FontWeight.Bold),
+    Font(R.font.geist_regular, FontWeight.Normal),
+    Font(R.font.geist_medium, FontWeight.Medium),
+    Font(R.font.geist_semibold, FontWeight.SemiBold),
+    Font(R.font.geist_bold, FontWeight.Bold),
 )
+// el mismo archivo para todos los pesos: así un título que pida negrita no sale con una negrita inventada
 val MoodyDisplay = FontFamily(
-    Font(R.font.moody_display_bold, FontWeight.Bold),
-    Font(R.font.moody_display_extrabold, FontWeight.ExtraBold),
-    Font(R.font.moody_display_bold, FontWeight.SemiBold),
+    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold, FontWeight.ExtraBold, FontWeight.Black)
+        .map { Font(R.font.instrument_serif, it) },
 )
-val MoodyMono = FontFamily(
-    Font(R.font.moody_mono_medium, FontWeight.Medium),
-    Font(R.font.moody_mono_medium, FontWeight.Normal),
-    Font(R.font.moody_mono_bold, FontWeight.Bold),
-)
+
+/** cifras del mismo ancho, para tiempos y cuentas que cambian o van en columna */
+const val TabularNumbers = "tnum"
 
 /** a look module's font, standing in for inter across the app while that look is on; null is inter */
 object LookFont {
@@ -65,117 +60,34 @@ object UserFont {
 // read through a state, so text set in it follows a look's font turning on or off
 val InterFontFamily: FontFamily get() = LookFont.family ?: UserFont.family ?: MoodyText
 
-/** titles: bricolage unless a look or the font setting picked something else */
+/** titles: instrument serif unless a look or the font setting picked something else */
 val DisplayFontFamily: FontFamily get() = LookFont.family ?: UserFont.family ?: MoodyDisplay
 
-private val GlobalFontWeight = FontWeight.SemiBold
-private val GlobalLetterSpacing = (-0.05).em
-
-/** the app's text styles in [font], rebuilt when a look's font comes or goes */
-fun appTypography(font: FontFamily, display: FontFamily = font) = Typography(
-    displayLarge = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 57.sp,
-        lineHeight = 64.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    displayMedium = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 45.sp,
-        lineHeight = 52.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    displaySmall = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 36.sp,
-        lineHeight = 44.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    headlineLarge = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 32.sp,
-        lineHeight = 40.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 28.sp,
-        lineHeight = 36.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = display,
-        fontWeight = GlobalFontWeight,
-        fontSize = 24.sp,
-        lineHeight = 32.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    titleLarge = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    titleMedium = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    titleSmall = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    bodySmall = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    labelLarge = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    labelMedium = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = GlobalLetterSpacing
-    ),
-    labelSmall = TextStyle(
-        fontFamily = font,
-        fontWeight = GlobalFontWeight,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = GlobalLetterSpacing
+/** the app's text styles in [font], rebuilt when a look's font comes or goes; [display] is the book face of the titles */
+fun appTypography(font: FontFamily, display: FontFamily = font): Typography {
+    // la serif ya viene dibujada para títulos: va en su peso, sin negrita inventada; otra letra sí la pide
+    val titleWeight = if (display == MoodyDisplay) FontWeight.Normal else FontWeight.SemiBold
+    fun title(size: Int, line: Int) = TextStyle(
+        fontFamily = display, fontWeight = titleWeight, fontSize = size.sp, lineHeight = line.sp, letterSpacing = (-0.015).em,
     )
-)
+    fun text(size: Int, line: Int, weight: FontWeight, spacing: Float = -0.01f) = TextStyle(
+        fontFamily = font, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, letterSpacing = spacing.em,
+    )
+    return Typography(
+        displayLarge = title(57, 62),
+        displayMedium = title(45, 50),
+        displaySmall = title(36, 42),
+        headlineLarge = title(36, 42),
+        headlineMedium = title(30, 36),
+        headlineSmall = title(24, 30),
+        titleLarge = title(24, 30),
+        titleMedium = text(16, 24, FontWeight.SemiBold),
+        titleSmall = text(14, 20, FontWeight.SemiBold),
+        bodyLarge = text(16, 24, FontWeight.Medium),
+        bodyMedium = text(14, 20, FontWeight.Medium),
+        bodySmall = text(13, 18, FontWeight.Normal, 0f),
+        labelLarge = text(14, 20, FontWeight.Medium),
+        labelMedium = text(12, 16, FontWeight.Medium, 0f),
+        labelSmall = text(12, 16, FontWeight.Medium, 0f),
+    )
+}

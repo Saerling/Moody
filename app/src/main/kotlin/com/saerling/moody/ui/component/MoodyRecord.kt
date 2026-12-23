@@ -31,7 +31,7 @@ fun DrawScope.drawMoodyRecord(degrees: Float, arm: Boolean = true) {
 
     // a soft blue light under the disc so it lifts off the black page
     drawCircle(
-        Brush.radialGradient(listOf(Moody.BlueShadow.copy(alpha = 0.35f), Color.Transparent), c, r * 1.25f),
+        Brush.radialGradient(listOf(Moody.Plum.copy(alpha = 0.35f), Color.Transparent), c, r * 1.25f),
         radius = r * 1.25f,
         center = c,
     )
@@ -59,7 +59,7 @@ fun DrawScope.drawMoodyRecord(degrees: Float, arm: Boolean = true) {
         drawCircle(Moody.Ink, label, c)
         val ring = label * 0.72f
         val stroke = Stroke(label * 0.16f, cap = StrokeCap.Round)
-        listOf(Moody.Blue to -80f, Moody.Red to 40f, Moody.Green to 160f).forEach { (color, start) ->
+        listOf(Moody.Accent to -80f, Moody.Red to 40f, Moody.Green to 160f).forEach { (color, start) ->
             drawArc(color, start, 95f, false, c - Offset(ring, ring), Size(ring * 2, ring * 2), style = stroke)
         }
         drawCircle(Moody.Night, label * 0.12f, c)

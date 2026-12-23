@@ -17,9 +17,10 @@ const val CONTENT_TYPE_ARTIST = 3
 const val CONTENT_TYPE_ALBUM = 4
 const val CONTENT_TYPE_PLAYLIST = 5
 
-val NavigationBarHeight = 80.dp
-val SlimNavBarHeight = 64.dp
-val MiniPlayerHeight = 64.dp
+// la barra de 52 con 8 arriba y abajo; el reproductor pequeño, otra píldora de 52 encima
+val NavigationBarHeight = 68.dp
+val SlimNavBarHeight = 60.dp
+val MiniPlayerHeight = 52.dp
 val MinMiniPlayerHeight = 16.dp
 val MiniPlayerBottomSpacing = 4.dp
 val QueuePeekHeight = 64.dp

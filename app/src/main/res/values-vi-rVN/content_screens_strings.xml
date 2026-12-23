@@ -2,7 +2,6 @@
 <resources>
     <!-- About Sheet -->
     <string name="about_app">Giới thiệu ứng dụng</string>
-    <string name="about_moody_music_version">Moody | %1$s</string>
     <string name="about_app_description">Moody là một ứng dụng nghe nhạc,\nnhưng khá là thú vị đấy.</string>
     <string name="about_actions">Hành động</string>
     <string name="about_support_me">Ủng hộ mình với nhé :3 \u2192</string>
@@ -71,16 +70,12 @@
     <string name="genre_nothing_here">Chưa có nội dung nào</string>
     <string name="genre_featured">Nổi bật</string>
     <string name="genre_from_the_community">Từ cộng đồng</string>
-    <string name="item_kind_album">Album</string>
     <string name="item_kind_artist">Nghệ sĩ</string>
     <string name="item_kind_playlist">Danh sách phát</string>
-    <string name="item_kind_video">Video</string>
     <string name="item_kind_song">Bài hát</string>
     <string name="search_category_all">Tất cả</string>
     <string name="search_category_music">Nhạc</string>
     <string name="search_category_artist">Nghệ sĩ</string>
-    <string name="search_category_video">Video</string>
-    <string name="search_category_album">Album</string>
     <string name="search_category_playlist">Danh sách phát</string>
     <string name="search_category_featured">Nổi bật</string>
     <string name="search_top_results">Kết quả hàng đầu</string>
@@ -105,6 +100,5 @@
     <string name="album_more_by_this_artist">Thêm từ nghệ sĩ này</string>
     <string name="album_other_versions">Các phiên bản khác</string>
     <string name="album_releases_for_you">Phát hành dành cho bạn</string>
-    <string name="album_explicit_tag">Explicit</string>
     <string name="album_load_failed">Không thể tải album này. Nhấn để thử lại</string>
 </resources>

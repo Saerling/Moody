@@ -1,48 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="audiopass_hub_title">Audio Pass</string>
     <string name="audiopass_title_first">Chuyện</string>
     <string name="audiopass_title_second">của DAC</string>
-    <string name="audiopass_joined">%1$s · %2$s</string>
     <string name="audiopass_status_label">trạng thái</string>
     <string name="audiopass_status_connected">Đã kết nối</string>
     <string name="audiopass_status_driven">Do Moody điều khiển</string>
-    <string name="audiopass_status_bluetooth">Bluetooth</string>
     <string name="audiopass_status_wired">Tai nghe</string>
     <string name="audiopass_status_none">Chưa kết nối</string>
     <string name="audiopass_status_none_hint">Hãy cắm USB DAC / kết nối tai nghe của bạn.</string>
-    <string name="audiopass_kind_usb">USB DAC</string>
     <string name="audiopass_kind_speaker">Loa điện thoại</string>
-    <string name="audiopass_info_dac">DAC</string>
     <string name="audiopass_info_maker">Nhà sản xuất</string>
     <string name="audiopass_info_usb">Âm thanh USB</string>
     <string name="audiopass_info_takes">Hỗ trợ</string>
-    <string name="audiopass_info_bitperfect">Bit-perfect</string>
     <string name="audiopass_info_mixer">Bộ trộn Android</string>
-    <string name="audiopass_info_id">ID</string>
     <string name="audiopass_info_power">Nguồn điện</string>
     <string name="audiopass_info_mic">Micro</string>
     <string name="audiopass_info_headphones">Tai nghe</string>
-    <string name="audiopass_info_codec">Codec</string>
     <string name="audiopass_info_quality">Chất lượng</string>
     <string name="audiopass_info_also">Cũng hỗ trợ</string>
     <string name="audiopass_info_output">Đầu ra</string>
     <string name="audiopass_info_playing">Đang phát</string>
-    <string name="audiopass_value_uac">UAC %1$d</string>
     <string name="audiopass_value_uac_async">UAC %1$d · chạy theo xung nhịp riêng</string>
     <string name="audiopass_value_any_rate">Mọi tần số lấy mẫu</string>
-    <string name="audiopass_value_khz">%1$s kHz</string>
-    <string name="audiopass_value_bits">%1$s-bit</string>
     <string name="audiopass_value_needs_14">Cần Android 14</string>
     <string name="audiopass_value_not_offered">DAC này không hỗ trợ</string>
     <string name="audiopass_value_power">Yêu cầu tối đa %1$d mA</string>
-    <string name="audiopass_value_firmware">%1$s · firmware %2$s</string>
     <string name="audiopass_value_yes">Có</string>
     <string name="audiopass_value_no">Không</string>
-    <string name="audiopass_value_kbps">%1$d kbps</string>
     <string name="audiopass_value_adaptive">Thích ứng</string>
     <string name="audiopass_value_jack">Giắc cắm tai nghe</string>
-    <string name="audiopass_value_le_audio">LE Audio</string>
     <string name="audiopass_value_unknown">Điện thoại này chưa cung cấp thông tin</string>
     <string name="audiopass_bt_reencoded">Bluetooth luôn mã hóa lại nhạc nên không bao giờ đạt bit-perfect. Codec tốt hơn chỉ giúp giảm hao hụt chất lượng.</string>
     <string name="audiopass_bt_lossless">aptX Lossless giữ chất lượng CD khi tín hiệu mạnh.</string>
@@ -64,7 +50,6 @@
     <string name="audiopass_modes">Chế độ</string>
     <string name="audiopass_mode_song_rate">Theo tần số bài hát</string>
     <string name="audiopass_mode_song_rate_desc">Android chạy DAC theo đúng tần số của từng bài hát. Hiệu ứng vẫn hoạt động.</string>
-    <string name="audiopass_mode_bit_perfect">Bit-perfect</string>
     <string name="audiopass_mode_bit_perfect_desc">Android chuyển mọi bài hát lossless đến DAC mà không chỉnh sửa.</string>
     <string name="audiopass_mode_direct_usb">USB trực tiếp</string>
     <string name="audiopass_mode_direct_usb_desc">Moody tự điều khiển DAC trên mọi phiên bản Android và chỉnh âm lượng ngay trên DAC. Cần quyền truy cập USB.</string>
@@ -97,8 +82,6 @@
     <string name="audiopass_fixed_volume_desc">Phát ở mức tối đa, nên chỉ núm vặn của DAC mới giảm được âm lượng. Có thể rất to với tai nghe nhạy.</string>
     <string name="audiopass_dac_volume">Âm lượng DAC</string>
     <string name="audiopass_dac_volume_desc">Chỉnh ngay trên DAC, nên nhạc không bị thay đổi biên độ. Phím âm lượng cũng điều chỉnh được.</string>
-    <string name="audiopass_value_db">%1$s dB</string>
     <string name="audiopass_blocker_lossy_direct">Bài hát nén mất dữ liệu cũng đến DAC nguyên vẹn. Chúng chỉ bị nén trước khi đến đây.</string>
     <string name="audiopass_blockers_restore">Bật lại các mục này</string>
-    <string name="audiopass_beta">BETA</string>
 </resources>

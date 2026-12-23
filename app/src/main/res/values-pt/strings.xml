@@ -78,7 +78,6 @@
     <string name="codecs">Codificadores</string>
     <string name="bitrate">Taxa de dados</string>
     <string name="sample_rate">Frequência</string>
-    <string name="volume">Volume</string>
     <string name="add_to_library">Adicionar à biblioteca</string>
     <string name="add_all_to_library">Adicionar tudo à biblioteca</string>
     <string name="remove_from_library">Remover da biblioteca</string>
@@ -214,7 +213,6 @@
     <string name="skip_silence">Ignorar silêncio</string>
     <string name="audio_normalization">Normalização de som</string>
     <string name="equalizer">Equalizador</string>
-    <string name="cache">Cache</string>
     <string name="image_cache">Cache de imagens</string>
     <string name="song_cache">Cache de músicas</string>
     <string name="max_cache_size">Tamanho máximo</string>

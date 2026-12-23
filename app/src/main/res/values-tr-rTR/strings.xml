@@ -229,7 +229,6 @@
     <string name="right">Sağ</string>
     <string name="player_slider_style">Oynatıcı kaydırıcı stili</string>
     <string name="default_">Varsayılan</string>
-    <string name="apple_music">Apple Music</string>
     <string name="squiggly">Dalgalı</string>
     <string name="misc">Çeşitli</string>
     <string name="default_open_tab">Varsayılan açılış sekmesi</string>
@@ -248,7 +247,6 @@
     <string name="system_default">Sistem varsayılanı</string>
     <string name="enable_proxy">Proxy\'yi aç</string>
     <string name="proxy_type">Proxy türü</string>
-    <string name="proxy_url">Proxy URL</string>
     <string name="restart_to_take_effect">Etkili olması için yeniden başlat</string>
     <string name="player_and_audio">Oynatıcı ve ses</string>
     <string name="audio_quality">Ses kalitesi</string>
@@ -323,7 +321,6 @@
     <string name="streaming_to">Yayınlanan cihaz</string>
     <string name="this_phone">Bu telefon</string>
     <string name="wired_headphones">Kablolu kulaklık</string>
-    <string name="hdmi">HDMI</string>
     <string name="phone_speaker">Telefon hoparlörü</string>
     <string name="audio_quality_title">Ses kalitesi</string>
     <string name="battery_content_desc">Pil seviyesi</string>

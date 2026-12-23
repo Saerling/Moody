@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_hii">hii!</string>
     <string name="tv_tap_anything">Nhấn nút bất kỳ để tiếp tục</string>
     <string name="tv_welcome">chào mừng\nđến với Moody</string>
     <string name="tv_lets_sync">Đồng bộ với điện thoại của bạn nhé</string>
@@ -101,7 +100,6 @@
     <string name="tv_link_channel">Liên kết TV</string>
     <string name="tv_link_notification_title">Đã liên kết với TV của bạn</string>
     <string name="tv_link_notification_text">%1$s có thể đồng bộ và phát nhạc từ điện thoại này</string>
-    <string name="tv_moody">Moody</string>
     <string name="tv_moody_version">Phiên bản %1$s</string>
     <string name="tv_moody_link_phone">Liên kết điện thoại để mang thư viện của bạn sang</string>
     <string name="tv_moody_phone_control">Điện thoại có thể điều khiển TV này</string>
@@ -169,6 +167,5 @@
     <string name="tv_pair_sheet_detail">Nhập mã hiển thị trên TV của bạn</string>
     <string name="tv_pair_sheet_by_address">Liên kết bằng địa chỉ</string>
     <string name="tv_pair_sheet_address_detail">Nhập địa chỉ hiển thị bên dưới mã trên TV, rồi nhập mã</string>
-    <string name="tv_pair_address_hint">192.168.1.20</string>
     <string name="tv_link_by_address_detail">Dành cho Wi-Fi ẩn TV khỏi điện thoại</string>
 </resources>

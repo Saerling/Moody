@@ -16,8 +16,6 @@
     </plurals>
     <string name="player_background_style">Styl tła odtwarzacza</string>
     <string name="follow_theme">Zgodnie z motywem</string>
-    <string name="gradient">Gradient</string>
-    <string name="proxy">Proxy</string>
     <string name="default_lib_chips">Zmień domyślny chip biblioteki</string>
     <string name="set_quick_picks">Ustaw Szybki wybór</string>
     <string name="last_song_listened">Na podstawie poprzedniego wysłuchanego utworu</string>
@@ -43,7 +41,6 @@
     <string name="player_background_blur">Rozmycie</string>
     <string name="default_style">Domyślny</string>
     <string name="general">Ogólne</string>
-    <string name="percentage_format">%d%%</string>
     <string name="information">Informacje</string>
     <string name="numbers">Numery</string>
     <string name="views">Wyświetlenia</string>
@@ -53,8 +50,6 @@
     <string name="retry_button">Spróbuj ponownie</string>
     <string name="local_history">Lokalna</string>
     <string name="charts">Wykresy</string>
-    <string name="discord">Discord</string>
-    <string name="google">Google</string>
     <string name="description">Opis</string>
     <string name="background_color">Kolor tła</string>
     <string name="show_downloaded_playlist">Pokaż playlistę \"Pobrane\"</string>
@@ -148,7 +143,6 @@
     <string name="swipe_sensitivity_desc">Dostosowanie czułości gestów przesuwania podczas zmiany utworów</string>
     <string name="clear_image_cache_dialog">Czy na pewno chcesz wyczyścić wszystkie obrazy z pamięci podręcznej?</string>
     <string name="new_player_design">Nowy wygląd odtwarzacza</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="disable">Wyłączyć</string>
     <string name="new_mini_player_design">Nowy wygląd małego odwarzacza</string>
     <string name="subscribe">Subskrybuj</string>
@@ -229,7 +223,6 @@
     <string name="auto_scroll">Ponowna synchronizacja</string>
     <string name="lyrics_romanize_chinese">Romanizuj chińskie teksty</string>
     <string name="update_channel_name">Aktualizacje aplikacji</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Włącz przesyłanie dźwięku do Chromecasta i innych urządzeń obsługujących Cast</string>
     <string name="last_fm_send_likes">Wyślij polubienia/niepolubienia</string>
     <string name="last_fm_send_likes_description">Polub/niepolub piosenki w Last.fm, gdy są polubione/niepolubione w Moody</string>
@@ -280,8 +273,6 @@
     <string name="fade">Zanik</string>
     <string name="glow">Poświata</string>
     <string name="slide">Przesunięcie</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Wielkość tekstu utworów</string>
     <string name="lyrics_line_spacing">Odstępy między wierszami</string>
     <string name="album_art_for">Okładka albumu %s</string>
@@ -307,7 +298,6 @@
     <string name="wrapped_total_artists_subtitle">Unikalni artyści</string>
     <string name="wrapped_total_songs_title">Słuchałeś/aś</string>
     <string name="wrapped_total_songs_subtitle">Unikalnie piosenki</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">Czas sprawdzić, czego słuchałeś/aś</string>
     <string name="wrapped_intro_button">Zaczynamy!</string>
     <string name="wrapped_end_thanks">Dzięki, że słuchasz z Moody!</string>
@@ -319,7 +309,6 @@
     <string name="wrapped_ready_title">­TWOJE WRAPPED JEST GOTOWE!</string>
     <string name="wrapped_ready_subtitle">Czas sprawdzić, co pokochałeś/aś w tym roku.</string>
     <string name="wrapped_thank_you">Dziękujemy za słuchanie</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Zamknij Wrapped</string>
     <string name="wrapped_playlist_title">Twoje %s Wrapped</string>
     <string name="wrapped_create_playlist">Utwórz playlistę</string>
@@ -395,13 +384,11 @@
     <string name="turntable_widget_description">Szybki dostęp do ostatnio odtwarzanego utworu</string>
     <string name="queue_widget_description">Odtwarzacz z podglądem kolejki</string>
     <string name="player_client">Klient odtwarzacza</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="player_client_android_vr_desc">Najszybsza opcja. Bezpośrednie adresy URL bez deszyfrowania sygnatury. Zalecane dla większości użytkowników.</string>
     <string name="player_client_web_remix">Klient Web Remix</string>
     <string name="player_client_web_remix_desc">Opcja wolniejsza, ale obsługuje formaty premium. Wymaga deszyfrowania sygnatury przez JavaScript, co wydłuża rozpoczęcie odtwarzania o ok. 5–10 sekund.</string>
     <string name="decryption_library">Biblioteka deszyfrująca</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (Oficjalna)</string>
     <string name="decryption_library_newpipe_desc">Oficjalna biblioteka TeamNewPipe. Najlepiej dostosowana do zmian na YouTube. Zalecana jako domyślna. W razie błędu automatycznie przełącza się na PipePipe API.</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="decryption_library_pipepipe_api_desc">Deszyfrowanie oparte na API przy użyciu MetroExtractor. Szybsze, ale zależne od zewnętrznego serwera. W razie błędu automatycznie przełącza się na NewPipe.</string>
 </resources>

@@ -2,11 +2,8 @@
 <resources>
     <string name="pc_audio_format_cd">Định dạng âm thanh</string>
     <string name="pc_style_default">Mặc định</string>
-    <string name="pc_button_m3_expressive">Material 3 Expressive</string>
     <string name="pc_button_m3_expressive_plain">Material 3 Expressive - không nhãn</string>
-    <string name="pc_button_m3_tonal">Material 3 tonal</string>
     <string name="pc_button_legacy">Android cũ</string>
-    <string name="pc_seek_m3_expressive_1">Material 3 Expressive 1</string>
     <string name="pc_seek_m3_expressive_2">Material 3 Expressive thanh trượt 2</string>
     <string name="pc_seek_plain">Đơn giản</string>
     <string name="pc_creating">Đang tạo…</string>
@@ -74,7 +71,6 @@
     <string name="pc_about_general">Thông tin chung</string>
     <string name="pc_about_genre">Thể loại</string>
     <string name="pc_about_released">Ngày phát hành</string>
-    <string name="pc_about_album">Album</string>
     <string name="pc_about_artist">Nghệ sĩ</string>
     <string name="pc_about_written_by">Sáng tác bởi</string>
     <string name="pc_about_produced_by">Sản xuất bởi</string>
@@ -90,7 +86,6 @@
     <string name="pc_force_fetching">Đang lấy từ %1$s…</string>
     <string name="pc_force_try_of">Lần thử %1$d/%2$d</string>
     <string name="pc_force_unavailable">Nguồn không khả dụng</string>
-    <string name="pc_force_failed">%1$s: %2$s</string>
     <string name="pc_force_fallback">%1$s không khả dụng (%2$s). Đang phát từ %3$s.</string>
     <string name="pc_force_now_playing">Đang phát từ %1$s</string>
     <string name="pc_force_playing_here">Đang phát từ nguồn này</string>
@@ -151,7 +146,6 @@
     <string name="pc_stat_format">Định dạng</string>
     <string name="pc_stat_bit_depth">Độ sâu bit</string>
     <string name="pc_stat_sample_rate">Tần số lấy mẫu</string>
-    <string name="pc_stat_bitrate">Bitrate</string>
     <string name="pc_stat_bitrate_average">~%1$s trung bình</string>
     <string name="pc_stat_channel_type">Loại kênh</string>
     <string name="pc_stat_container">Định dạng gói</string>
@@ -165,7 +159,6 @@
     <string name="pc_stat_runs_on">Chạy trên</string>
     <string name="pc_stat_hardware">Phần cứng</string>
     <string name="pc_stat_software">Phần mềm</string>
-    <string name="pc_stat_codec">Codec</string>
     <string name="pc_stat_output">Đầu ra</string>
     <string name="pc_stat_output_rate">Tần số đầu ra</string>
     <string name="pc_stat_channels">Kênh</string>
@@ -185,26 +178,20 @@
     <string name="pc_stat_speed">Tốc độ</string>
     <string name="pc_stat_pitch">Cao độ</string>
     <string name="pc_stat_semitones">%1$s nửa cung</string>
-    <string name="pc_stat_rs_moody">Moody hi-fi, windowed sinc (Kaiser)</string>
     <string name="pc_stat_passband">Dải thông</string>
     <string name="pc_stat_flat_to">phẳng đến %1$s</string>
     <string name="pc_stat_stopband">Dải chặn −%1$d dB, float 32-bit</string>
-    <string name="pc_stat_taps">Taps</string>
     <string name="pc_stat_per_sample">%1$d mỗi mẫu</string>
     <string name="pc_stat_android_mixer">Bộ trộn của Android</string>
     <string name="pc_stat_not_resampling">Không lấy mẫu lại, tần số trùng khớp</string>
-    <string name="pc_stat_dsp">DSP</string>
     <string name="pc_stat_eq_bands">Bộ chỉnh âm (%1$d dải)</string>
     <string name="pc_stat_spatial">Không gian</string>
-    <string name="pc_stat_mono">Mono</string>
-    <string name="pc_stat_reverb">Reverb</string>
     <string name="pc_stat_volume_curve">Đường cong âm lượng</string>
     <string name="pc_stat_skip_silence">Bỏ qua khoảng lặng</string>
     <string name="pc_stat_haptics">Rung phản hồi</string>
     <string name="pc_stat_pcm_format">Định dạng PCM</string>
     <string name="pc_stat_effects">Hiệu ứng</string>
     <string name="pc_stat_effects_none">Không có, âm thanh giữ nguyên</string>
-    <string name="pc_stat_dither">Dither</string>
     <string name="pc_stat_dither_tpdf">TPDF, về 16-bit</string>
     <string name="pc_stat_normalization">Chuẩn hóa</string>
     <string name="pc_stat_on">Bật</string>
@@ -216,14 +203,10 @@
     <string name="pc_stat_route">Đường ra</string>
     <string name="pc_stat_takes_up_to">Nhận tối đa</string>
     <string name="pc_stat_dac_mixer">Bộ trộn DAC</string>
-    <string name="pc_stat_mixer_bitperfect">Bit-perfect, %1$s</string>
     <string name="pc_stat_mixer_locked">Khóa theo bài hát, %1$s</string>
     <string name="pc_stat_audio_track">Luồng âm thanh</string>
     <string name="pc_stat_buffer">Bộ đệm</string>
-    <string name="pc_stat_offload">Offload</string>
-    <string name="pc_stat_tunneling">Tunneling</string>
     <string name="pc_stat_underruns">Underrun</string>
-    <string name="pc_stat_stereo">Stereo</string>
     <string name="pc_stat_surround_51">Surround 5.1</string>
     <string name="pc_stat_surround_71">Surround 7.1</string>
     <string name="pc_stat_n_channels">%1$d kênh</string>
@@ -237,14 +220,9 @@
     <string name="pc_stat_encoded">Đã mã hóa</string>
     <string name="pc_stat_route_speaker">Loa tích hợp</string>
     <string name="pc_stat_route_wired">Có dây</string>
-    <string name="pc_stat_route_usb">USB audio</string>
-    <string name="pc_stat_bluetooth">Bluetooth</string>
     <string name="pc_stat_dev_phone">Điện thoại này</string>
     <string name="pc_stat_dev_wired">Tai nghe có dây</string>
-    <string name="pc_stat_dev_usb">USB DAC</string>
     <string name="pc_stat_dev_bluetooth">Thiết bị Bluetooth</string>
-    <string name="pc_stat_crossmix">Crossmix</string>
-    <string name="pc_stat_crossfade">Crossfade</string>
     <plurals name="pc_detail_songs">
         <item quantity="other">%1$d bài hát</item>
     </plurals>

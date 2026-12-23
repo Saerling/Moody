@@ -11,22 +11,18 @@
     <string name="downloading_update">Téléchargement en cours…</string>
     <string name="version_file_size">Version %1$s ~ %2$s Mo</string>
     <string name="starting">C\'est parti...</string>
-    <string name="version_progress">Version %1$s (%2$d%%)</string>
     <string name="update_ready">Prêt pour la mise à jour</string>
     <string name="tap_to_install_version">Appuyez pour installer la version %1$s</string>
     <string name="back_content_desc">Retour</string>
     <string name="settings_title">Paramètres</string>
     <string name="changelog">Journal des modifications</string>
-    <string name="installing_system_update">Installing system\nupdate…</string>
     <string name="making_update_ready">Préparation de la mise à jour, cela peut prendre un certain temps.</string>
     <string name="your_app_getting_better">Votre application s\'améliore encore…</string>
     <string name="update_includes_features">Cette mise à jour comprend de nouvelles fonctionnalités et les dernières nouveautés de Moody %1$s, pour rendre votre application encore plus utile. Pour en savoir plus, rendez-vous sur %2$s.</string>
     <string name="whats_new">Quoi de neuf ?</string>
     <string name="update_available">Mise à jour</string>
     <string name="checking_for_updates">Recherche de mises à jour…</string>
-    <string name="cant_check_updates">Can\'t check for\nupdates</string>
     <string name="app_up_to_date">L\'application est à jour</string>
-    <string name="version">Version %1$s</string>
     <string name="released">Date de sortie : %1$s</string>
     <string name="update_preview">Aperçu de la mise à jour</string>
     <string name="downloading_percent">Téléchargement en cours… %1$d%%</string>
@@ -35,7 +31,6 @@
     <string name="mobile_network_warning">Le téléchargement de mises à jour via un réseau mobile ou en itinérance peut entraîner des frais supplémentaires.</string>
     <string name="update_size">Taille de la mise à jour : %1$s Mo</string>
     <string name="check_internet_connection">Vérifiez votre connexion Internet et réessayez.</string>
-    <string name="moody_music_version">Moody version %1$s</string>
     <string name="last_checked">Dernière vérification : %1$s</string>
     <string name="install">Installer</string>
     <string name="check_for_update">Vérifier les mises à jour</string>
@@ -53,15 +48,12 @@
     <string name="later">Plus tard</string>
 
 
-    <string name="moody_music_title">Moody</string>
     <string name="developer_section">DÉVELOPPEUR</string>
     <string name="collaborator_section">COLLABORATEUR</string>
     <string name="app_info_section">INFORMATIONS SUR L\'APPLICATION</string>
     <string name="community_section">COMMUNAUTÉ</string>
-    <string name="developer_name">MoodyDH P ASHOKAN</string>
     <string name="app_developer">Développeur d\'applications</string>
     <string name="website">Site web</string>
-    <string name="collaborator_tboyke">T-Boyke</string>
     <string name="collaborator_role">Collaborateur</string>
     <string name="installed_date_title">Date d\'installation</string>
     <string name="view_version_history">Afficher l\'historique des versions</string>

@@ -64,8 +64,6 @@
     <string name="proxy_address">Địa chỉ</string>
     <string name="proxy_address_not_set">Chưa đặt</string>
     <string name="proxy_address_hint">host:port, ví dụ 203.0.113.5:8080</string>
-    <string name="proxy_type_http">HTTP</string>
-    <string name="proxy_type_socks">SOCKS5</string>
     <string name="proxy_login">Đăng nhập</string>
     <string name="proxy_login_none">Chỉ cần khi proxy của bạn yêu cầu</string>
     <string name="proxy_login_set">Với tên %1$s</string>
@@ -81,7 +79,6 @@
     <string name="playback_skip_silence">Bỏ qua khoảng lặng</string>
     <string name="playback_skip_silence_desc">Nhảy qua những đoạn im lặng trong bài hát</string>
     <string name="playback_usb_prefer">Ưu tiên USB DAC</string>
-    <string name="playback_usb_passthrough">USB DAC passthrough</string>
     <string name="playback_hires">Đầu ra Hi-res</string>
     <string name="playback_hifi">Bộ lấy mẫu lại Hi-fi</string>
     <string name="settings_app_behaviour">Hoạt động của ứng dụng</string>
@@ -108,22 +105,18 @@
     <string name="customise_cover_rounding">Bo góc\nảnh bìa</string>
     <string name="customise_icons">Biểu tượng</string>
     <string name="customise_icons_caption">Màn hình chính có thể mất vài giây để hiện biểu tượng mới. Mở Moody từ đó cũng sẽ bắt đầu với biểu tượng ấy.</string>
-    <string name="app_icon_family_mark">Moody</string>
     <string name="app_icon_family_outline">Moody viền</string>
     <string name="app_icon_family_anime">Moody anime</string>
     <string name="app_icon_default">Mặc định</string>
     <string name="app_icon_white">Trắng</string>
     <string name="app_icon_black">Đen</string>
-    <string name="app_icon_material">Material u</string>
     <string name="app_icon_transparent">Trong suốt</string>
     <string name="app_icon_outline">Viền</string>
     <string name="app_icon_outline_white">Trắng</string>
     <string name="app_icon_outline_black">Đen</string>
-    <string name="app_icon_outline_material">Material u</string>
     <string name="app_icon_outline_transparent">Trong suốt</string>
     <string name="app_icon_anime_white">Moody trắng</string>
     <string name="app_icon_anime_dark">Moody tối</string>
-    <string name="app_icon_anime_material">Moody material u</string>
     <string name="app_icon_anime_transparent">Moody trong suốt</string>
     <string name="customise_icons_show_all">Hiện tất cả biểu tượng</string>
     <string name="customise_icons_show_less">Hiện ít biểu tượng hơn</string>
@@ -149,7 +142,6 @@
     <string name="customise_swipe_caption">vuốt, rồi chạm vào một kiểu để dùng</string>
     <string name="customise_player_caption">chạm để vào phần tùy chỉnh</string>
     <string name="customise_play_first">Hãy phát một bài hát trước để mở phần tùy chỉnh trình phát</string>
-    <string name="customise_px">%1$dpx</string>
     <string name="customise_element_blur">Làm mờ thành phần</string>
     <string name="customise_element_blur_desc">Lời bài hát, thu phóng ảnh bìa, tiêu đề, menu và vuốt chuyển trang</string>
     <string name="customise_animation_follows">Theo tốc độ hoạt ảnh của điện thoại</string>

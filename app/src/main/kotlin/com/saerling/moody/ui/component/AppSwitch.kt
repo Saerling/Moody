@@ -40,8 +40,8 @@ fun AppSwitch(
     val animSpec = tween<Color>(150)
 
     val trackColor by animateColorAsState(
-        // moody: on is green with a dark thumb, like the mockup
-        targetValue = if (checked) com.saerling.moody.ui.theme.Moody.Green.copy(alpha = alpha) else Color.Transparent,
+        // encendido va en el acento
+        targetValue = if (checked) com.saerling.moody.ui.theme.Moody.Accent.copy(alpha = alpha) else Color.Transparent,
         animationSpec = animSpec,
         label = "trackColor"
     )

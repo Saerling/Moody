@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xmix_title">Crossfade</string>
-    <string name="xmix_back">Audio Lab</string>
     <string name="xmix_off">Tắt</string>
     <string name="xmix_off_desc">Nhàm chán, nhàm chán, nhàm chán</string>
     <string name="xmix_auto">Crossfade tự động</string>
@@ -9,7 +7,6 @@
     <string name="xmix_manual">Crossfade thủ công</string>
     <string name="xmix_manual_desc">Tự đặt thời lượng crossfade</string>
     <string name="xmix_length">Thời lượng</string>
-    <string name="xmix_crossmix">CrossMix</string>
     <string name="xmix_crossmix_desc">Kiểu DJ: nhận biết nhịp độ, nhịp trống, tông, năng lượng và vị trí giọng hát của từng bài, rồi chọn một trong 27 kiểu chuyển phù hợp nhất để hai giọng hát không bao giờ chồng lên nhau</string>
     <string name="xmix_crossmix_desc_unavailable">Vẫn đang được tinh chỉnh nên chưa thể bật. Kiểu phối của DJ nhận biết nhịp độ, nhịp trống, tông và giọng hát của từng bài</string>
     <string name="xmix_gapless">Giữ nguyên album gapless</string>

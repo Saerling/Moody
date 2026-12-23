@@ -51,15 +51,12 @@
     <string name="update_notifications_subtitle">Hiện thông báo khi có bản cập nhật mới</string>
     <string name="settings_check_updates_title">Kiểm tra cập nhật</string>
     <string name="later">Để sau</string>
-    <string name="moody_music_title">Moody</string>
     <string name="developer_section">NHÀ PHÁT TRIỂN</string>
     <string name="collaborator_section">CỘNG TÁC VIÊN</string>
     <string name="app_info_section">THÔNG TIN ỨNG DỤNG</string>
     <string name="community_section">CỘNG ĐỒNG</string>
-    <string name="developer_name">MoodyDH P ASHOKAN</string>
     <string name="app_developer">Nhà phát triển chính</string>
     <string name="website">Trang web</string>
-    <string name="collaborator_tboyke">T-Boyke</string>
     <string name="collaborator_role">Cộng tác viên</string>
     <string name="installed_date_title">Ngày cài đặt</string>
     <string name="view_version_history">Xem lịch sử phiên bản</string>

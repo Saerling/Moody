@@ -87,7 +87,6 @@
     <string name="configure_app_language">Конфигурирай език на приложението</string>
     <string name="intent_app_language_not_found">Не успяхме да намерим езиковите настройки на приложението, моля конфигурирайте ги ръчно</string>
     <string name="audio_quality_max">Максимално (бета)</string>
-    <string name="percentage_format">%d%%</string>
     <string name="past_week">Последната седмица</string>
     <string name="past_month">Последния месец</string>
     <string name="past_year">Последната година</string>
@@ -129,7 +128,6 @@
     <string name="auto_download_on_like_desc">Автоматично сваляй песни при харесване</string>
     <string name="swipe_sensitivity">Чувствителност на жестовете в мини плеъра</string>
     <string name="swipe_sensitivity_desc">Регулирай колко чувствителни са жестовете за плъзгане при смяна на песни</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="clear_song_cache_dialog">Сигурни ли сте, че искате да изчистите всички кеширани песни?</string>
     <string name="clear_image_cache_dialog">Сигурни ли сте, че искате да изчистите всички кеширани изображения?</string>
     <string name="clear_downloads_dialog">Наистина ли искате да изчистите всички изтеглени файлове?</string>
@@ -226,7 +224,6 @@
     <string name="tertiary_color_style">Третичен цвят</string>
     <string name="auto_scroll">Повторно синхронизиране</string>
     <string name="lyrics_romanize_chinese">Романизиране на китайски текстове</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Активиране на предаване на звук към Chromecast и други устройства поддържащи Cast</string>
     <string name="last_fm_send_likes">Изпращане на харесвания/нехаресвания</string>
     <string name="last_fm_send_likes_description">Добавяне/премахване на любимо в Last.fm, когато харесате/премахнете песен в Moody</string>

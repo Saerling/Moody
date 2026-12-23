@@ -99,8 +99,8 @@ import java.util.Locale
 import java.time.format.TextStyle as JavaTextStyle
 
 // moody: cards on the surface tone, chips on the raised one
-private val StatsCard = com.saerling.moody.ui.theme.Moody.Surface
-private val ChipBg = com.saerling.moody.ui.theme.Moody.Raised
+private val StatsCard: Color get() = com.saerling.moody.ui.theme.Moody.Surface
+private val ChipBg: Color get() = com.saerling.moody.ui.theme.Moody.Raised
 private val PagePadding = 20.dp
 
 private fun statsText(

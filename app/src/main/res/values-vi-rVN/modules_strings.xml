@@ -4,7 +4,6 @@
     <string name="module_adds_lyrics">Lời bài hát</string>
     <string name="module_adds_look">Giao diện</string>
     <string name="module_adds_metadata">Thông tin bài hát</string>
-    <string name="modules_beta">BETA</string>
     <string name="module_status_signed_out">Chưa đăng nhập</string>
     <string name="module_status_expired">Đăng nhập lại · %1$s</string>
     <string name="module_status_on">Bật · %1$s</string>
@@ -22,7 +21,6 @@
     <string name="modules_sources">Module JS &amp; nguồn</string>
     <string name="modules_swipe_to_delete">Vuốt để xóa, kéo các thanh để sắp xếp lại</string>
     <string name="modules_add_more">Thêm module</string>
-    <string name="module_version">v%1$s</string>
     <string name="module_remove_short">Xóa</string>
     <string name="module_remove_title">Xóa %1$s?</string>
     <string name="module_remove_body">Cài đặt và mọi thứ bạn đã thêm vào module sẽ bị xóa theo. Bạn có thể thêm lại bất cứ lúc nào.</string>
@@ -102,18 +100,13 @@
     <string name="module_remove">Xóa module này</string>
     <string name="module_apple_limits">Không khả dụng: lossless, Dolby Atmos và Spatial mix của Apple (Apple chỉ mã hóa những định dạng này cho DRM riêng của họ, FairPlay) và tải xuống (trình phát web không có giấy phép ngoại tuyến).</string>
     <string name="quality_module_stream">Phát trực tuyến</string>
-    <string name="web_quality_lossless">Lossless</string>
     <string name="web_quality_lossless_detail">FLAC chất lượng CD nếu dịch vụ có.</string>
-    <string name="web_quality_hires">Hi-Res</string>
     <string name="web_quality_hires_detail">FLAC 24-bit nếu có. Nếu điện thoại này không giải mã được, bản chất lượng CD sẽ được phát.</string>
     <string name="web_quality_high">Cao</string>
     <string name="web_quality_high_detail">Khoảng 320 kbps, tốn ít dữ liệu hơn nhiều.</string>
     <string name="web_quality_low">Thấp</string>
     <string name="web_quality_low_detail">Dành cho mạng chậm hoặc có giới hạn dữ liệu.</string>
-    <string name="web_mix">Dolby Atmos</string>
-    <string name="web_mix_stereo">Stereo</string>
     <string name="web_mix_stereo_detail">Bản mix thông thường, lossless nếu dịch vụ có.</string>
-    <string name="web_mix_atmos">Atmos</string>
     <string name="web_mix_atmos_detail">Bản mix Dolby Atmos nếu dịch vụ có. Bản này không phải lossless, và điện thoại không giải mã được sẽ nhận bản stereo.</string>
     <string name="quality_provider_footnote">Chạm vào YouTube Music để bật hoặc tắt, hoặc chạm vào một module để mở trang của nó. Kéo tay cầm để đổi thứ tự: mỗi bài hát sẽ phát từ nguồn đầu tiên đang bật và có bài đó. Các module bạn đã tắt sẽ không hiện ở đây.</string>
     <string name="quality_download_footnote">Cách lưu các bài hát tải xuống từ YouTube, áp dụng từ bây giờ. Các bài đã tải xuống trước đó giữ nguyên.</string>

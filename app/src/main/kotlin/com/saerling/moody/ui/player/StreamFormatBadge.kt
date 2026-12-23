@@ -53,7 +53,7 @@ fun StreamFormatBadge(
             softWrap = false,
             style = TextStyle(
                 color = ink,
-                fontFamily = com.saerling.moody.ui.theme.MoodyMono,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = fontSize,
                 letterSpacing = 0.sp,

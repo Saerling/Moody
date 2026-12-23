@@ -35,15 +35,12 @@
     <string name="lyrics_click_change">Thay đổi lời bài hát khi nhấp</string>
     <string name="slim">Dạng mỏng</string>
     <string name="slim_navbar">Thanh điều hướng mỏng phía dưới</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Đăng nhập bằng token</string>
     <string name="token_hidden">Chạm để xem Token</string>
     <string name="token_shown">Chạm lần nữa để sao chép hoặc chỉnh sửa</string>
     <string name="token_adv_login_description">Đây là phương thức đăng nhập NÂNG CAO. Để thay thế cho web, bạn có thể trực tiếp nhập hoặc cập nhật mã Token của mình tại đây. Điều này có thể tăng tốc độ đăng nhập trên nhiều thiết bị. Xin lưu ý rằng mọi định dạng mã Token không hợp lệ mà ứng dụng không phân tích được sẽ không được chấp nhận</string>
     <string name="ytm_sync">Tự động đồng bộ với tài khoản YouTube Music của bạn</string>
     <string name="general">Nâng cao</string>
-    <string name="proxy">Proxy</string>
     <string name="default_lib_chips">Thay đổi thư viện mặc định</string>
     <string name="set_quick_picks">Đặt lựa chọn nhanh</string>
     <string name="last_song_listened">Dựa vào lần cuối bạn đã nghe</string>
@@ -59,7 +56,6 @@
     <string name="similar_content_desc">Tự động thêm bài hát có nội dung tương tự khi hàng chờ của bạn đã hết</string>
     <string name="min_playback_duration_title">Thời lượng nghe tối thiểu</string>
     <string name="min_playback_duration_description">Thời lượng nghe tối thiểu của 1 bài hát trước khi nó được đánh dấu là \"đã phát\"</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">Thời lượng nghe tối thiểu</string>
     <string name="clear_song_cache_dialog">Bạn có muốn xóa tất cả bộ nhớ đệm (cache) liên quan đến nhạc?</string>
     <string name="clear_downloads_dialog">Bạn có muốn xóa tất cả bài hát đã tải xuống?</string>
@@ -152,7 +148,6 @@
     <string name="hide_player_thumbnail">Ẩn hình thu nhỏ của trình phát</string>
     <string name="hide_player_thumbnail_desc">Thay thế ảnh bìa album với logo ứng dụng trong trình phát</string>
     <string name="new_mini_player_design">Thiết kế trình phát mini mới</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="playlist_not_found">Không tìm thấy danh sách phát</string>
     <string name="playlist_not_found_desc">Không thể tải danh sách phát được yêu cầu</string>
     <string name="empty_playlist">Danh sách phát trống</string>
@@ -175,7 +170,6 @@
     <string name="proxy_username">Tên người dùng proxy</string>
     <string name="proxy_password">Mật khẩu proxy</string>
     <string name="enable_authentication">Bật xác thực</string>
-    <string name="lyrics_romanization_cyrillic">Cyrillic</string>
     <string name="romanization">Latinh</string>
     <string name="lyrics_romanization">Lời bài hát Latinh</string>
     <string name="lyrics_romanize_title">Latinh</string>
@@ -225,7 +219,6 @@
     <string name="update_available_title">Đã có cập nhật mới</string>
     <string name="update_channel_name">Cập nhật ứng dụng</string>
     <string name="update_channel_desc">Thông báo về phiên bản mới của ứng dụng</string>
-    <string name="google_cast">Google Cast</string>
     <string name="google_cast_description">Bật trình chiếu Audio đến Chromecast và các thiết bị khác có hỗ trợ tính năng trình chiếu (Cast)</string>
     <string name="lyrics_romanize_macedonian">Phiên âm chữ Ma-xê-đô-ni-a (Macedonia) sang chữ Latinh</string>
     <string name="integrations">Tích hợp tiện ích</string>
@@ -239,8 +232,6 @@
     <string name="show_artist_description">Hiển thị mô tả nghệ sĩ</string>
     <string name="show_artist_subscriber_count">Hiện số lượng người đăng ký</string>
     <string name="show_artist_monthly_listeners">Hiển thị số lượt nghe hằng tháng</string>
-    <string name="wrapped_logo_content_description">Moody Logo</string>
-    <string name="wrapped_year">2025</string>
     <string name="listen_together_join_room">Tham gia phòng</string>
     <string name="listen_together_create_room_desc">Tạo phòng và chia sẽ mã cho bạn bè</string>
     <string name="listen_together_room_code">Mã phòng</string>
@@ -263,7 +254,6 @@
     <string name="listen_together_choose_server">Chọn máy chủ</string>
     <string name="listen_together_custom_server">Máy chủ tùy chỉnh</string>
     <string name="listen_together_use_custom_server">Sử dụng máy chủ tùy chỉnh</string>
-    <string name="player_client_android_vr">Android VR</string>
     <string name="error_copied">Đã sao chép thông tin lỗi vào bộ nhớ tạm</string>
     <string name="copy_error">Sao chép lỗi</string>
     <string name="error_copy_hint">Sao chép thông tin lỗi để giúp nhà phát triển gỡ lỗi</string>
@@ -278,7 +268,6 @@
     <string name="player_client_web_remix_desc">Chậm hơn nhưng hỗ trợ các định dạng cao cấp. Sử dụng giải mã chữ ký JavaScript nên thời gian bắt đầu phát tăng khoảng 5–10 giây.</string>
     <string name="decryption_library_newpipe">NewPipe Extractor (Chính thức)</string>
     <string name="decryption_library_newpipe_desc">Thư viện chính thức của TeamNewPipe. Luôn được cập nhật mới nhất theo các thay đổi của YouTube. Khuyến nghị dùng làm mặc định. Tự động chuyển sang PipePipe API nếu gặp lỗi.</string>
-    <string name="decryption_library_pipepipe_api">PipePipe API</string>
     <string name="decryption_library_pipepipe_api_desc">Giải mã dựa trên API bằng MetroExtractor. Nhanh hơn nhưng phụ thuộc vào API bên ngoài. Tự động chuyển sang NewPipe nếu gặp lỗi.</string>
     <string name="listen_together">Nghe cùng nhau</string>
     <string name="listen_together_desc">Nghe nhạc cùng bạn bè theo thời gian thực</string>
@@ -395,8 +384,6 @@
     <string name="fade">Mờ dần</string>
     <string name="glow">Phát sáng</string>
     <string name="slide">Trượt</string>
-    <string name="karaoke">Karaoke</string>
-    <string name="apple_music_style">Apple Music</string>
     <string name="lyrics_text_size">Cỡ chữ lời bài hát</string>
     <string name="lyrics_line_spacing">Giãn dòng lời bài hát</string>
     <string name="enable_wavy_slider">Bật thanh trượt lượn sóng</string>
@@ -416,12 +403,9 @@
     <string name="equalizer_desc">Chỉnh độ cân bằng của âm thanh</string>
     <string name="tab_explore">Khám phá</string>
     <string name="tab_Suggestions">Gợi ý</string>
-    <string name="tab_album">Album</string>
-    <string name="trending_billboard">Billboard Hot 100</string>
     <string name="top_artists">Nghệ sĩ hàng đầu</string>
     <string name="page_indicator">%1$d / %2$d</string>
     <string name="parsed_from_link">Từ liên kết</string>
-    <string name="album_text">Album</string>
     <string name="by_text">Bởi </string>
     <string name="artist">Nghệ sĩ </string>
     <string name="explicit">Nội dung nhạy cảm</string>
@@ -435,7 +419,6 @@
     <string name="show_artist_background_video_desc">Hiển thị video chuyển động lặp lại phía sau ảnh nghệ sĩ</string>
     <string name="thumbnail_corner_radius">Bo góc ảnh bìa</string>
     <string name="thumbnail_corner_radius_desc">Thay đổi độ bo góc của ảnh bìa album</string>
-    <string name="moody_canvas">Canvas</string>
     <string name="moody_canvas_desc">Hiện ảnh bìa động khi có sẵn</string>
     <string name="show_album_canvas">Hiện canvas của album</string>
     <string name="show_album_canvas_desc">Hiển thị canvas động trong album</string>
@@ -474,7 +457,6 @@
     <string name="lyrics_romanize_punjabi">La-tinh hóa lời bài hát tiếng Punjabi</string>
     <string name="audio_offload_disabled_by_crossfade">Đã tắt vì đang bật chuyển bài mượt</string>
     <string name="lyrics_romanize_as_main">Ưu tiên hiện lời đã La-tinh hóa</string>
-    <string name="integration_discord_desc">Rich Presence</string>
     <string name="integration_scrobbling_desc">Scrobble %1$s</string>
     <string name="scrobble_page_subtitle">Scrobble</string>
     <string name="scrobble_account">Tài khoản</string>
@@ -533,7 +515,6 @@
     <string name="apple_music_lyrics_blur">Làm mờ lời bài hát kiểu Apple Music</string>
     <string name="apple_music_lyrics_blur_desc">Làm mờ các dòng lời chưa hát để tập trung hơn</string>
     <string name="lyrics_v2_fluid">Lời bài hát V2 (Mượt)</string>
-    <string name="lyrics_animation_metro">MetroLyrics</string>
     <string name="album_art_for">Ảnh bìa album %s</string>
     <string name="wrapped_total_albums_title">Bạn đã nghe</string>
     <string name="wrapped_total_albums_subtitle">album khác nhau</string>
@@ -557,7 +538,6 @@
     <string name="wrapped_total_artists_subtitle">nghệ sĩ khác nhau</string>
     <string name="wrapped_total_songs_title">Bạn đã nghe</string>
     <string name="wrapped_total_songs_subtitle">bài hát khác nhau</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_intro_subtitle">đến lúc xem bạn đã nghe gì rồi</string>
     <string name="wrapped_intro_button">bắt đầu nào!</string>
     <string name="wrapped_end_thanks">Cảm ơn bạn đã nghe nhạc cùng Moody!</string>
@@ -567,7 +547,6 @@
     <string name="wrapped_ready_title">WRAPPED CỦA BẠN ĐÃ SẴN SÀNG!</string>
     <string name="wrapped_ready_subtitle">Cùng xem bạn đã yêu thích gì trong năm nay.</string>
     <string name="wrapped_thank_you">Cảm ơn bạn đã lắng nghe</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">Đóng Wrapped</string>
     <string name="wrapped_playlist_title">Wrapped %s của bạn</string>
     <string name="wrapped_create_playlist">Tạo danh sách phát</string>
@@ -592,7 +571,6 @@
     <string name="import_error_title">Lỗi nhập</string>
     <string name="error_title">Lỗi</string>
     <string name="error_eq_apply_failed">Không áp dụng được hồ sơ EQ: %1$s</string>
-    <string name="moody_equalizer">MoodyEqualizer</string>
     <string name="moody_equalizer_desc">Tinh chỉnh âm thanh chuyên nghiệp &amp; hiệu ứng</string>
     <string name="eq_simple">Đơn giản</string>
     <string name="eq_advanced">Nâng cao</string>
@@ -600,28 +578,13 @@
     <string name="eq_label_mid">Trung</string>
     <string name="eq_label_treble">Cao</string>
     <string name="eq_preset_flat">Phẳng</string>
-    <string name="eq_preset_moody_signature">Moody Signature</string>
-    <string name="eq_preset_acoustic">Acoustic</string>
     <string name="eq_preset_spatial">Sân khấu 3D</string>
     <string name="eq_preset_bass_boost">Tăng trầm</string>
     <string name="eq_preset_pure_clarity">Trong trẻo</string>
     <string name="eq_preset_soft_bass">Trầm nhẹ</string>
     <string name="eq_preset_electronic">Điện tử</string>
-    <string name="eq_preset_rock">Rock</string>
-    <string name="eq_preset_pop">Pop</string>
-    <string name="eq_preset_jazz">Jazz</string>
     <string name="eq_preset_voice">Giọng hát</string>
-    <string name="eq_preset_dolby_open">Dolby Open</string>
-    <string name="eq_preset_dolby_rich">Dolby Rich</string>
-    <string name="eq_preset_dolby_focused">Dolby Focused</string>
-    <string name="eq_preset_dirac_music">Dirac Music</string>
-    <string name="eq_preset_dirac_movie">Dirac Movie</string>
-    <string name="eq_preset_dirac_game">Dirac Game</string>
-    <string name="eq_enable_title">MoodyEqualizer</string>
     <string name="eq_enable_summary">Bật/tắt xử lý âm thanh chuyên nghiệp</string>
-    <string name="eq_label_moody">Moody Signature</string>
-    <string name="eq_label_dolby">Dolby Atmos</string>
-    <string name="eq_label_dirac">Dirac Audio</string>
     <string name="eq_reset">Đặt lại</string>
     <string name="eq_label_custom">Tùy chỉnh</string>
     <string name="eq_save">Lưu</string>
@@ -653,7 +616,6 @@
     <string name="widget_turntable">Máy quay đĩa</string>
     <string name="player_client">Máy khách phát nhạc</string>
     <string name="player_client_android_vr_desc">Lựa chọn nhanh nhất. Dùng URL luồng trực tiếp, không cần giải mã chữ ký. Khuyên dùng cho hầu hết người dùng.</string>
-    <string name="player_client_web_remix">Web Remix</string>
     <string name="decryption_library">Thư viện giải mã</string>
     <string name="together">Cùng nghe</string>
     <string name="listen_together_in_top_bar">Cùng nghe trên thanh trên cùng</string>
@@ -665,7 +627,6 @@
     <string name="ai_translating_lyrics">Đang dịch lời bài hát...</string>
     <string name="ai_lyrics_translated">Đã dịch lời bài hát</string>
     <string name="ai_provider">Nhà cung cấp</string>
-    <string name="ai_base_url">Base URL</string>
     <string name="ai_api_key">Khóa API</string>
     <string name="ai_model">Mô hình</string>
     <string name="ai_translation_mode">Chế độ dịch</string>
@@ -783,7 +744,6 @@
     <string name="song_info_title_label">Tiêu đề</string>
     <string name="song_info_format_label">Định dạng</string>
     <string name="song_info_duration_label">Thời lượng</string>
-    <string name="song_info_itag_label">Itag</string>
     <string name="song_info_standard">Tiêu chuẩn</string>
     <string name="song_info_views_count">%s lượt xem</string>
     <string name="song_info_likes_count">%s lượt thích</string>
@@ -798,8 +758,6 @@
     <string name="old_releases">Bản phát hành cũ</string>
     <string name="changelog_section">Nhật ký thay đổi</string>
     <string name="version_code">Mã phiên bản</string>
-    <string name="namespace">Namespace</string>
-    <string name="telegram_channel">Telegram</string>
     <string name="welcome_to">Chào mừng đến với</string>
     <string name="welcome_preparing_subtitle">Hãy chuẩn bị mọi thứ cho bạn nhé.</string>
     <string name="get_started">Bắt đầu</string>
@@ -822,8 +780,6 @@
     <string name="feat_update_title">Cập nhật linh hoạt</string>
     <string name="feat_update_desc">Luôn được cập nhật với trình cập nhật tích hợp sẵn.</string>
     <string name="feat_license_title">Giấy phép</string>
-    <string name="feat_license_desc">General Public License v3.0</string>
-    <string name="feat_github_title">GitHub</string>
     <string name="feat_github_desc">Dự án mã nguồn mở</string>
     <string name="join_telegram">Tham gia kênh Telegram của chúng tôi</string>
     <string name="welcome_update_check">Luôn</string>
@@ -854,8 +810,6 @@
     <string name="no_playback_logs">Chưa ghi nhận sự kiện phát nhạc nào</string>
     <string name="show_comment_button">Hiện nút bình luận</string>
     <string name="show_comment_button_description">Hiện nút xem bình luận trong hàng đợi của trình phát</string>
-    <string name="build_stable">STABLE</string>
-    <string name="build_nightly">NIGHTLY</string>
     <string name="recently_played">Phát gần đây</string>
     <string name="home_history">Lịch sử</string>
     <string name="your_library">Thư viện của bạn</string>
@@ -892,11 +846,9 @@
     <string name="video_quality_auto">Tự động</string>
     <string name="video_quality_auto_desc">Tự giảm chất lượng khi mạng chậm để không bị đứng hình</string>
     <string name="video_quality_auto_now">Tự động · %1$s</string>
-    <string name="video_quality_size">%1$dp</string>
     <string name="video_quality_fixed_desc">Giữ nguyên mức này, có thể tạm dừng để tải khi mạng chậm</string>
     <string name="video_quality_settings_desc">Độ nét của video YouTube</string>
     <string name="video_quality_not_loaded">Các mức chất lượng sẽ hiện sau khi video tải xong</string>
-    <string name="video_quality_4k">4K</string>
     <string name="video_quality_sharp_desc">Nếu video và điện thoại của bạn hỗ trợ, sẽ tốn nhiều dữ liệu hơn hẳn</string>
     <string name="video_mode_song_info">Thông tin bài hát</string>
     <string name="video_mode_whole_video">Hiện toàn bộ video</string>
@@ -921,7 +873,6 @@
     <string name="song_share_go_back">Không, quay lại nhé</string>
     <string name="song_share_type_title">Loại</string>
     <string name="song_share_type_subtitle">Chọn loại nền</string>
-    <string name="song_share_type_video">Video</string>
     <string name="song_share_type_video_hint">Video của bạn, video nhạc hoặc ảnh bìa động</string>
     <string name="song_share_type_still">Tĩnh</string>
     <string name="song_share_type_still_hint">Một bức ảnh, màu sắc của bài hát hoặc một màu đơn sắc</string>
@@ -965,8 +916,6 @@
     <string name="song_share_preview">Xem trước</string>
     <string name="song_share_pause">Tạm dừng</string>
     <string name="song_share_quality">Chất lượng</string>
-    <string name="song_share_quality_4k">4K</string>
-    <string name="song_share_quality_1080">1080p</string>
     <string name="song_share_quality_best">Tốt nhất</string>
     <string name="song_share_quality_standard">Tiêu chuẩn</string>
     <string name="song_share_making_video">Đang tạo video của bạn… %1$d%%</string>
@@ -974,14 +923,10 @@
     <string name="song_share_saved">Đã lưu cả vào thư viện ảnh của bạn</string>
     <string name="song_share_failed">Không tạo được. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="song_share_failed_retry">Lần này không tạo được. Vui lòng thử lại.</string>
-    <string name="song_share_app_instagram">Instagram</string>
-    <string name="song_share_app_whatsapp">WhatsApp</string>
-    <string name="song_share_app_facebook">Facebook</string>
     <string name="song_share_app_missing">Chưa cài đặt</string>
     <string name="song_share_chooser_title">Chia sẻ bài hát</string>
     <string name="song_share_edit_background">Chỉnh sửa nền</string>
     <string name="song_share_editor_hint_words">Chạm vào chữ để tạo kiểu, chạm mũi tên để di chuyển bài hát, kéo hoặc chụm để di chuyển nền</string>
-    <string name="song_share_seconds">%1$ds</string>
     <string name="song_share_style_title">Chia sẻ</string>
     <string name="song_share_style_subtitle">Chọn kiểu</string>
     <string name="song_share_style_card">Kiểu thẻ</string>
@@ -990,7 +935,6 @@
     <string name="song_share_style_too_many">Quá nhiều từ cho kiểu này</string>
     <string name="song_share_as_video">Chia sẻ dưới dạng video</string>
     <string name="song_share_as_video_hint">Bài hát phát và lời chạy theo</string>
-    <string name="song_share_caption">%1$s · %2$s</string>
     <string name="yt_sync_exclude_title">Không gửi nhạc đã nhập lên YouTube</string>
     <string name="yt_sync_exclude_desc">Bài hát và danh sách phát từ Spotify và các ứng dụng khác chỉ ở lại trên điện thoại này</string>
     <string name="yt_sync_undo_title">Hoàn tác lần đồng bộ gần nhất</string>
@@ -1006,7 +950,6 @@
     <plurals name="yt_sync_undo_failed">
         <item quantity="other">Đã hoàn tác, nhưng %1$d lượt thích chưa gỡ được khỏi YouTube. Hãy thử lại sau.</item>
     </plurals>
-    <string name="module_youtube_name">YouTube Music</string>
     <string name="module_youtube_desc">Đồng bộ lượt thích, thư viện, danh sách phát và lịch sử</string>
     <string name="about_song_provided_by">cung cấp bởi %1$s</string>
     <string name="about_song_nothing_yet">%1$s chưa có thông tin nào về bài hát này.</string>
@@ -1043,7 +986,6 @@
     <string name="recent_searches">Tìm kiếm gần đây</string>
     <string name="recent_searches_clear">Xóa</string>
     <string name="recent_search_song">Bài hát · %1$s</string>
-    <string name="recent_search_album">Album · %1$s</string>
     <string name="recent_search_playlist">Danh sách phát · %1$s</string>
     <string name="recent_search_artist">Nghệ sĩ</string>
     <string name="recent_search_remove">Xóa khỏi tìm kiếm gần đây</string>

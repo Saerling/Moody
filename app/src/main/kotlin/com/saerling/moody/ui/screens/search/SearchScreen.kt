@@ -78,7 +78,6 @@ import com.saerling.moody.LocalPlayerAwareWindowInsets
 import com.saerling.moody.LocalPlayerConnection
 import com.saerling.moody.R
 import com.saerling.moody.constants.PauseSearchHistoryKey
-import com.saerling.moody.constants.ProfilePicUriKey
 import com.saerling.moody.db.entities.SearchHistory
 import com.saerling.moody.models.toMediaMetadata
 import com.saerling.moody.playback.queues.YouTubeQueue
@@ -90,7 +89,8 @@ import com.saerling.moody.viewmodels.coverKey
 import com.saerling.moody.viewmodels.OnlineSearchSuggestionViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import com.saerling.moody.ui.component.navigateToTab
+import com.saerling.moody.ui.screens.moody.MoodyTitle
+import com.saerling.moody.ui.screens.moody.PlaceKeysRow
 import com.saerling.moody.ui.component.RemoteFocus
 
 /** set on the search page's entry to open its field with the keyboard up */
@@ -101,6 +101,9 @@ fun NavController.requestSearchFocus() {
     runCatching { getBackStackEntry(Screens.Search.route) }.getOrNull()
         ?.savedStateHandle?.set(SearchFocusKey, true)
 }
+
+// los botones de arriba, el título y su aire
+private val SearchHeadHeight = 120.dp
 
 @Composable
 fun SearchScreen(
@@ -131,7 +134,6 @@ fun SearchScreen(
     val playerConnection = LocalPlayerConnection.current
     val pauseSearchHistory by rememberPreference(PauseSearchHistoryKey, defaultValue = false)
     val offlineMode by rememberPreference(com.saerling.moody.constants.OfflineModeKey, defaultValue = false)
-    val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
 
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue())
@@ -286,8 +288,13 @@ fun SearchScreen(
             progressProvider = progressProvider,
             pureBlack = pureBlack,
             title = stringResource(R.string.search),
-            trailing = {
-                SearchAvatar(imageUrl = profilePicStr.ifBlank { null }, onClick = { navController.navigateToTab("settings") })
+            titleBlockHeight = SearchHeadHeight,
+            titleContent = {
+                Column {
+                    PlaceKeysRow(navController)
+                    Spacer(Modifier.height(16.dp))
+                    Text(stringResource(R.string.search), style = MoodyTitle, maxLines = 1)
+                }
             },
         ) {
             SearchField(
@@ -355,7 +362,7 @@ private fun SearchBrowseContent(
     viewModel: MoodAndGenresViewModel = hiltViewModel(),
     // tiles in a row: two upright, three in the wider pane on its side
     columns: Int = 2,
-    topPadding: Dp = searchTopBarHeight(withTitle = true),
+    topPadding: Dp = searchTopBarHeight(withTitle = true, titleBlockHeight = SearchHeadHeight),
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
     val bottomInset = LocalPlayerAwareWindowInsets.current

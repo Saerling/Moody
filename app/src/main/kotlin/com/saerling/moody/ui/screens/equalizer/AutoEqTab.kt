@@ -34,7 +34,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.CircularProgressIndicator
+import com.saerling.moody.ui.component.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -109,7 +109,7 @@ fun AutoEqTab(viewModel: AudioLabViewModel, eq: EqSettings) {
     LabCard(padding = 12.dp) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.eqx_freq_response), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp,
-                letterSpacing = 1.2.sp, color = LabColors.Secondary, modifier = Modifier.weight(1f))
+                letterSpacing = 0.sp, color = LabColors.Secondary, modifier = Modifier.weight(1f))
             Legend(OriginalColor, stringResource(R.string.eqx_legend_original))
             Spacer(Modifier.width(10.dp))
             Legend(TargetColor, stringResource(R.string.eqx_legend_target))

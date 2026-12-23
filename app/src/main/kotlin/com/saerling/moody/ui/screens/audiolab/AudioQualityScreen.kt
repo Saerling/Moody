@@ -303,7 +303,7 @@ private fun ProviderCaption(logo: Int?, name: String, status: String, on: Boolea
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
-            Text(status, fontFamily = InterFontFamily, fontSize = 11.sp, lineHeight = 14.sp, color = LabColors.Secondary)
+            Text(status, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 14.sp, color = LabColors.Secondary)
         }
     }
 }
@@ -345,7 +345,7 @@ internal fun QualityRow(title: String, description: String, selected: Boolean, e
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
-            Text(description, fontFamily = InterFontFamily, fontSize = 11.sp, lineHeight = 14.sp, color = LabColors.Secondary)
+            Text(description, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 14.sp, color = LabColors.Secondary)
         }
         Spacer(Modifier.width(10.dp))
         Box(

@@ -1,21 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- the outline mark in dark strokes for light icon backgrounds, ic_launcher_monochrome recoloured -->
+<!-- el signo de Moody: un domo que sube y baja, nueve veces (scripts/marca/signo.py), solo el trazo, en tinta -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="292"
-    android:viewportHeight="292">
-    <group
-        android:translateX="28.5"
-        android:translateY="28.5">
-        <path
-            android:pathData="M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
-            android:fillColor="#00000000"
-            android:strokeColor="#212121"
-            android:strokeWidth="19"
-            android:strokeLineJoin="round" />
-        <path
-            android:pathData="M113.0 97.0 L110.7 97.3 L108.5 97.7 L106.3 98.5 L104.2 99.4 L102.2 100.6 L100.4 102.0 L98.7 103.6 L97.2 105.4 L95.9 107.3 L94.9 109.3 L94.0 111.5 L93.4 113.7 L93.1 116.0 L93.0 118.3 L93.2 120.6 L93.6 122.9 L94.2 125.1 L95.1 127.2 L96.3 129.2 L97.6 131.1 L99.1 132.8 L100.9 134.4 L102.7 135.7 L104.7 136.9 L106.9 137.8 L109.1 138.4 L111.4 138.8 L113.7 139.0 L116.0 138.9 L118.2 138.6 L120.5 138.0 L122.6 137.1 L124.7 136.1 L126.6 134.8 L128.4 133.3 L130.0 131.7 L131.4 129.8 L132.5 127.8 L133.5 125.8 L134.2 123.6 L132.8 124.5 L131.3 125.4 L129.6 126.0 L128.0 126.5 L126.3 126.9 L124.5 127.0 L122.8 127.0 L121.0 126.7 L119.3 126.3 L117.7 125.8 L116.1 125.0 L114.6 124.2 L113.2 123.1 L111.9 121.9 L110.7 120.6 L109.7 119.2 L108.8 117.7 L108.1 116.1 L107.6 114.4 L107.2 112.7 L107.0 111.0 L107.0 109.2 L107.2 107.5 L107.5 105.8 L108.1 104.1 L108.7 102.5 L109.6 101.0 L110.6 99.5 L111.7 98.2Z"
-            android:fillColor="#212121" />
-    </group>
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33.96 45.32A5.99 10.75 0 0 1 45.94 45.32ZM48.01 34.58A5.99 10.75 0 0 0 59.99 34.58ZM62.06 45.32A5.99 10.75 0 0 1 74.04 45.32ZM33.96 48.63A5.99 10.75 0 0 0 45.94 48.63ZM48.01 59.37A5.99 10.75 0 0 1 59.99 59.37ZM62.06 48.63A5.99 10.75 0 0 0 74.04 48.63ZM33.96 73.42A5.99 10.75 0 0 1 45.94 73.42ZM48.01 62.68A5.99 10.75 0 0 0 59.99 62.68ZM62.06 73.42A5.99 10.75 0 0 1 74.04 73.42Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#141416"
+        android:strokeWidth="1.3"
+        android:strokeLineJoin="round" />
 </vector>

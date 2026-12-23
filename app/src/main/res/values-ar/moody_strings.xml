@@ -108,7 +108,6 @@
     <string name="similar_content_desc">إضافة المزيد من الأغاني المشابهة تلقائيًا عند الوصول إلى نهاية قائمة الانتظار</string>
     <string name="min_playback_duration_title">الحد الأدنى لمدة التشغيل</string>
     <string name="min_playback_duration_description">الحد الأدنى لمدة تشغيل الأغنية قبل اعتبارها مُشغّلة</string>
-    <string name="percentage_format">%d%%</string>
     <string name="minimum_playback_duration">الحد الأدنى لمدة التشغيل</string>
     <string name="auto_download_on_like">التنزيل أوتوماتيكي عند الإعجاب</string>
     <string name="auto_download_on_like_desc">تنزيل الأغاني تلقائيًا عند الاعجاب بها</string>
@@ -155,7 +154,6 @@
     <string name="swipe_sensitivity_desc">ضبط مدى حساسية إيماءات التمرير لتغيير الأغاني</string>
     <string name="clear_image_cache_dialog">هل أنت متأكد أنك تريد مسح كافة الصور المخزنة مؤقتًا؟</string>
     <string name="disable">تعطيل</string>
-    <string name="sensitivity_percentage">%1$d%%</string>
     <string name="subscribe">اشتراك</string>
     <string name="subscribed">مشترك</string>
     <string name="new_mini_player_design">تصميم جديد للمشغل المصغر</string>
@@ -312,17 +310,14 @@
     <string name="wrapped_end_creating_playlist">جارٍ الإنشاء...</string>
     <string name="wrapped_end_playlist_saved">تم حفظ قائمة التشغيل</string>
     <string name="wrapped_logo_content_description">شعار متروليست</string>
-    <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">ملخصك السنوي جاهز!</string>
     <string name="wrapped_ready_subtitle">حان الوقت لمعرفة ما أحببته في هذا السنة.</string>
     <string name="wrapped_thank_you">شكرًا لاستماعكم</string>
-    <string name="wrapped_special_thanks">Gracias por escuchar Moody.</string>
     <string name="wrapped_close">اغلاق ملخص السنة</string>
     <string name="wrapped_top_artist_image_content_description">صورة الفنان الرئيسي</string>
     <string name="wrapped_top_artist_listening_time">لقد استمعت إليهم لمدة %d دقيقة</string>
     <string name="wrapped_top_song_title">أغنيتك الأكثر استماعاً هي</string>
     <string name="wrapped_top_song_listening_time">لقد استمعت لمدة %d دقيقة</string>
-    <string name="wrapped_intro_title">Moody</string>
     <string name="wrapped_playlist_title">ملخصك السنوي لـ %s</string>
     <string name="wrapped_create_playlist">إنشاء قائمة تشغيل</string>
     <string name="wrapped_playlist_saved">تم حفظ قائمة التشغيل</string>

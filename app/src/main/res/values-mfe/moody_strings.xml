@@ -29,7 +29,6 @@
     <string name="allows_for_sync_witch_youtube">Note: Sa paramet la permet senkronizasyon ek YouTube Music. Ou PA pu resi resanze li apre.</string>
     <string name="generating_image">Generate zimage</string>
     <string name="please_wait">Patienté silvouple</string>
-    <string name="cancel">Cancel</string>
     <string name="share_lyrics">Partaz bann parole</string>
     <string name="share_as_text">Partaz antan ki text</string>
     <string name="share_as_image">Partaz antan ki zimaz</string>
@@ -97,8 +96,6 @@
     <string name="show_top_playlist">Afis playlist \"Top\"</string>
     <string name="show_cached_playlist">Afis playlist \"Inn cache\"</string>
     <string name="show_uploaded_playlist">Afis playlist \"Inn Upload\"</string>
-    <string name="google">Google</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Login ar token</string>
     <string name="token_hidden">Click pu afis token</string>
     <string name="token_shown">Click ankor pu kopié ou edit</string>
@@ -112,7 +109,6 @@
     <string name="choose_from_library">Soizir depi library</string>
     <string name="remove_custom_image">Tir zimaz personalizé</string>
     <string name="general">Zeneral</string>
-    <string name="proxy">Proxy</string>
     <string name="top_result">Bann meyer rezilta</string>
     <string name="other_results">Lezot</string>
     <string name="download_playlist_desc">Download tou sante pu zwe offline</string>

@@ -51,7 +51,6 @@
     <string name="playback_usb_prefer">USB DAC\'i tercih et</string>
     <string name="playback_usb_passthrough">USB DAC doğrudan geçiş</string>
     <string name="playback_hires">Hi-res çıkış</string>
-    <string name="playback_hifi">Hi-fi resampler</string>
     <string name="settings_app_behaviour">Uygulama davranışı</string>
     <string name="settings_local_section">Yerel ayarlar</string>
     <string name="settings_player_behaviour">Oynatıcı davranışı</string>
@@ -79,7 +78,6 @@
     <string name="customise_swipe_caption">kaydır, sonra kullanmak için birine dokun</string>
     <string name="customise_player_caption">özelleştirmeye girmek için dokun</string>
     <string name="customise_play_first">Oynatıcıyı özelleştirmek için önce bir şarkı çal</string>
-    <string name="customise_px">%1$dpx</string>
     <string name="customise_element_blur">Öğe bulanıklığı</string>
     <string name="customise_element_blur_desc">Sözler, kapak yakınlaştırma, başlıklar, menüler ve sayfa kaydırmaları</string>
     <string name="customise_animation_follows">Telefonunun animasyon hızını takip eder</string>

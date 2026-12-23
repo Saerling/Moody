@@ -83,7 +83,6 @@
     <string name="customise_swipe_caption">geser, lalu ketuk salah satu untuk memakainya</string>
     <string name="customise_player_caption">ketuk untuk masuk ke kustomisasi</string>
     <string name="customise_play_first">Putar lagu dulu untuk membuka kustomisasi pemutar</string>
-    <string name="customise_px">%1$dpx</string>
     <string name="customise_element_blur">Blur elemen</string>
     <string name="customise_element_blur_desc">Lirik, zoom sampul, judul, menu, dan geser halaman</string>
     <string name="customise_animation_follows">Mengikuti kecepatan animasi ponsel</string>

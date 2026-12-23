@@ -101,6 +101,12 @@ constructor(
     val likedSongs = database.likedSongs(SongSortType.CREATE_DATE, true)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    // los números de la biblioteca, contados en la base: antes se cargaba cada canción con sus artistas solo para contarla
+    val songsCount = database.librarySongsCount().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val artistsCount = database.libraryArtistsCount().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val likedCount = database.likedSongsCount().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val downloadedCount = database.downloadedSongsCount().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
     /** The import under way, if any - the banner at the top of the Library turns into its progress bar. */
     val importProgress: StateFlow<ImportProgress> = importService.progress
 

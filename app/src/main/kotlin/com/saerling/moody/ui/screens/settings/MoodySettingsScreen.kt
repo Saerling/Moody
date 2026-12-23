@@ -456,7 +456,7 @@ fun MoodySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         // moody's groups: sound, then the app and how it looks, then what it connects to
-                        Text(stringResource(R.string.moody_group_sound).uppercase(), style = com.saerling.moody.ui.screens.moody.MoodyLabel, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                        Text(stringResource(R.string.moody_group_sound), style = com.saerling.moody.ui.screens.moody.MoodySection, modifier = Modifier.padding(top = 20.dp, bottom = 4.dp))
                         CategoryBubble(
                             title = stringResource(R.string.settings_audio_lab_category),
                             iconRes = R.drawable.equalizer,
@@ -478,7 +478,7 @@ fun MoodySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             onClick = { open(NowPlayingSettingsRoute) }
                         )
 
-                        Text(stringResource(R.string.moody_group_app).uppercase(), style = com.saerling.moody.ui.screens.moody.MoodyLabel, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                        Text(stringResource(R.string.moody_group_app), style = com.saerling.moody.ui.screens.moody.MoodySection, modifier = Modifier.padding(top = 20.dp, bottom = 4.dp))
                         CategoryBubble(
                             title = stringResource(R.string.settings_app_behaviour),
                             iconRes = R.drawable.settings,
@@ -500,7 +500,7 @@ fun MoodySettingsScreen(navController: NavController, pane: SettingsPane? = null
                             onClick = { open("storage_settings") }
                         )
 
-                        Text(stringResource(R.string.moody_group_connections).uppercase(), style = com.saerling.moody.ui.screens.moody.MoodyLabel, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                        Text(stringResource(R.string.moody_group_connections), style = com.saerling.moody.ui.screens.moody.MoodySection, modifier = Modifier.padding(top = 20.dp, bottom = 4.dp))
                         CategoryBubble(
                             title = stringResource(R.string.integrations),
                             iconRes = R.drawable.integration,
@@ -616,15 +616,15 @@ internal fun CategoryBubble(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
+            .heightIn(min = 52.dp)
             .pressBounce(source)
             .clip(RoundedCornerShape(com.saerling.moody.ui.theme.Moody.RadiusL))
-            .background(if (selected) com.saerling.moody.ui.theme.Moody.DeepBlue else com.saerling.moody.ui.theme.Moody.Surface)
+            .background(if (selected) com.saerling.moody.ui.theme.Moody.Raised else Color.Transparent)
             .clickable(interactionSource = source, indication = null, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = if (selected) 12.dp else 0.dp, vertical = 6.dp),
     ) {
         Box(
-            modifier = Modifier.size(36.dp).clip(CircleShape).background(com.saerling.moody.ui.theme.Moody.Raised),
+            modifier = Modifier.size(36.dp).clip(CircleShape).background(com.saerling.moody.ui.theme.Moody.Surface),
             contentAlignment = Alignment.Center,
         ) {
             Icon(painter = painterResource(iconRes), contentDescription = null, tint = com.saerling.moody.ui.theme.Moody.Ink, modifier = Modifier.size(20.dp))

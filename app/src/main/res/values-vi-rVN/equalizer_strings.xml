@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="eqx_title">Bộ chỉnh âm</string>
-    <string name="eqx_back">Audio Lab</string>
     <string name="eqx_tab_graph">Đồ thị</string>
     <string name="eqx_tab_bands">Dải tần</string>
-    <string name="eqx_tab_autoeq">AutoEQ</string>
     <string name="eqx_status_off">Tắt</string>
     <string name="eqx_custom">Tùy chỉnh</string>
     <string name="eqx_status_on_flat">Bật · Phẳng</string>
@@ -17,7 +15,6 @@
     <string name="eqx_reset">Đặt lại</string>
     <string name="eqx_save">Lưu</string>
     <string name="eqx_output">Đầu ra</string>
-    <string name="eqx_preamp">Preamp</string>
     <string name="eqx_auto_preamp">Preamp tự động</string>
     <string name="eqx_auto_preamp_lowering">Giảm %1$s dB, bộ giới hạn sẽ xử lý phần còn lại</string>
     <string name="eqx_auto_preamp_nothing">Không cần giảm, bộ giới hạn sẽ xử lý mọi đỉnh âm</string>
@@ -51,7 +48,6 @@
     <string name="eqx_filter_bands">Số dải lọc</string>
     <string name="eqx_bands_count">%1$d dải</string>
     <string name="eqx_correct_up_to">Hiệu chỉnh đến</string>
-    <string name="eqx_bass">Bass</string>
     <string name="eqx_tilt">Độ nghiêng</string>
     <string name="eqx_use_autoeq_fit">Dùng cấu hình gốc của AutoEq</string>
     <string name="eqx_remove">Xóa</string>
@@ -64,21 +60,12 @@
     <string name="eqx_clear">Xóa</string>
     <string name="eqx_profiles_count">%1$d hồ sơ</string>
     <string name="eqx_preset_flat">Phẳng</string>
-    <string name="eqx_preset_acoustic">Acoustic</string>
     <string name="eqx_preset_bass_boost">Tăng bass</string>
     <string name="eqx_preset_bass_cut">Giảm bass</string>
     <string name="eqx_preset_classical">Cổ điển</string>
-    <string name="eqx_preset_dance">Dance</string>
     <string name="eqx_preset_deep">Trầm sâu</string>
     <string name="eqx_preset_electronic">Điện tử</string>
-    <string name="eqx_preset_hiphop">Hip-Hop</string>
-    <string name="eqx_preset_jazz">Jazz</string>
     <string name="eqx_preset_loudness">Độ lớn âm</string>
-    <string name="eqx_preset_lounge">Lounge</string>
-    <string name="eqx_preset_piano">Piano</string>
-    <string name="eqx_preset_pop">Pop</string>
-    <string name="eqx_preset_rnb">R&amp;B</string>
-    <string name="eqx_preset_rock">Rock</string>
     <string name="eqx_preset_small_speakers">Loa nhỏ</string>
     <string name="eqx_preset_spoken">Giọng nói</string>
     <string name="eqx_preset_treble_boost">Tăng treble</string>

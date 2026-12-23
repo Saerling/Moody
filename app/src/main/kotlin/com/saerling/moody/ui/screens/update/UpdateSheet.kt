@@ -416,8 +416,8 @@ private fun StatusRow(
             Text(
                 action,
                 fontSize = 13.sp,
-                fontFamily = FontFamily.Monospace,
-                letterSpacing = 0.6.sp,
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                letterSpacing = 0.sp,
                 modifier = Modifier
                     .pressBounce(interaction)
                     .clip(CircleShape)

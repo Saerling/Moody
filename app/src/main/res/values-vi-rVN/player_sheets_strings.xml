@@ -9,7 +9,6 @@
     <string name="ps_device_other_devices">Thiết bị khác trong mạng của bạn</string>
     <string name="ps_device_cast_device">Thiết bị Cast</string>
     <string name="ps_device_casting_here">Đang phát tại đây · nhấn để dừng truyền</string>
-    <string name="ps_device_cast">Cast</string>
     <string name="ps_device_pair_new">Ghép nối thiết bị mới</string>
     <string name="ps_device_opens_bluetooth">Mở cài đặt Bluetooth</string>
     <string name="ps_device_this_phone">Điện thoại này</string>
@@ -228,7 +227,6 @@
     <string name="ps_studio_type_label">Nhập nhãn</string>
     <string name="ps_studio_music_name">Tên bài hát</string>
     <string name="ps_studio_artist">Nghệ sĩ</string>
-    <string name="ps_studio_album">Album</string>
     <string name="ps_studio_music_artist">Tên bài hát và nghệ sĩ</string>
     <string name="ps_studio_nothing">Không có</string>
     <string name="ps_studio_nothing_desc">nhãn trống</string>
@@ -321,7 +319,6 @@
     <string name="ps_share_move_song_under">Chuyển bài hát xuống dưới lời</string>
     <string name="ps_ipod_music">Nhạc</string>
     <string name="ps_ipod_now_playing">Đang phát</string>
-    <string name="ps_ipod_cover_flow">Cover Flow</string>
     <string name="ps_ipod_playlists">Danh sách phát</string>
     <string name="ps_ipod_artists">Nghệ sĩ</string>
     <string name="ps_ipod_albums">Album</string>

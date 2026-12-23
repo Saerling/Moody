@@ -50,7 +50,6 @@
     <string name="playlist_is_empty">Playlistul este gol</string>
     <string name="delete_playlist_confirm">Sigur vrei să ștergi playlistul \"%s\"?</string>
     <string name="retry">Reîncearcă</string>
-    <string name="radio">Radio</string>
     <string name="shuffle">Amestecă</string>
     <string name="reset">Resetează</string>
     <string name="details">Detalii</string>
@@ -81,14 +80,12 @@
     <string name="tempo_and_pitch">Tempo și tonalitate</string>
     <string name="sort_by_create_date">Data adăugării</string>
     <string name="sort_by_name">Nume</string>
-    <string name="sort_by_artist">Artist</string>
     <string name="sort_by_year">An</string>
     <string name="sort_by_song_count">Numărul melodiilor</string>
     <string name="sort_by_length">Lungime</string>
     <string name="sort_by_play_time">Timpul redării</string>
     <string name="sort_by_custom">Ordine personalizată</string>
     <string name="media_id">ID media</string>
-    <string name="mime_type">MIME type</string>
     <string name="codecs">Codecuri</string>
     <string name="bitrate">Rată de biți</string>
     <string name="sample_rate">Rată de eșantionare</string>
@@ -167,7 +164,6 @@
     </plurals>
     <string name="error_no_stream">Niciun stream disponibil</string>
     <string name="error_no_internet">Fără conexiune la rețea</string>
-    <string name="error_timeout">Timeout</string>
     <string name="error_unknown">Eroare necunoscută</string>
     <string name="action_like">Apreciază</string>
     <string name="action_like_all">Apreciază tot</string>
@@ -196,7 +192,6 @@
     <string name="dark_theme_follow_system">Urmează sistemul</string>
     <string name="pure_black">Negru pur</string>
     <string name="customize_navigation_tabs">Personalizează filele de navigare</string>
-    <string name="player">Player</string>
     <string name="player_text_alignment">Alinierea textului din player</string>
     <string name="lyrics_text_position">Poziția textului versurilor</string>
     <string name="left">Stânga</string>
@@ -239,7 +234,6 @@
     <string name="stop_music_on_task_clear">Oprește muzica la terminarea sarcinii</string>
     <string name="equalizer">Egalizator</string>
     <string name="storage">Stocare</string>
-    <string name="cache">Cache</string>
     <string name="image_cache">Cache imagini</string>
     <string name="song_cache">Cache melodii</string>
     <string name="max_cache_size">Dimensiunea maximă a cache-ului</string>
