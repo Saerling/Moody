@@ -49,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -105,7 +106,7 @@ private val PagePadding = 20.dp
 
 private fun statsText(
     size: Float,
-    weight: FontWeight = FontWeight.Bold,
+    weight: FontWeight = FontWeight.Medium,
     color: Color = StatsInk,
     tracking: Float = -0.02f * size,
 ) = TextStyle(fontFamily = InterFontFamily, fontWeight = weight, fontSize = size.sp, letterSpacing = tracking.sp, color = color)
@@ -122,6 +123,10 @@ fun StatsScreen(navController: NavController) {
     val sheets = LocalBottomSheetPageState.current
     val (profilePicUri) = rememberPreference(ProfilePicUriKey, "")
     val today = remember { LocalDate.now() }
+
+    val since = remember { java.time.LocalDateTime.now() }
+    val thisWeek by remember(database) { database.listenedBetween(since.minusDays(7), since.plusYears(1)) }.collectAsState(initial = 0L)
+    val lastWeek by remember(database) { database.listenedBetween(since.minusDays(14), since.minusDays(7)) }.collectAsState(initial = 0L)
 
     var kind by rememberSaveable { mutableStateOf(StatsRange.Kind.Month) }
     var year by rememberSaveable { mutableStateOf(today.year) }
@@ -188,7 +193,7 @@ fun StatsScreen(navController: NavController) {
                                 .fillMaxWidth()
                                 .height(54.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF666666))
+                                .background(ChipBg)
                                 .clickable {
                                     kind = choice.kind
                                     year = choice.year
@@ -220,7 +225,7 @@ fun StatsScreen(navController: NavController) {
                                 .padding(horizontal = PagePadding)
                                 .graphicsLayer { alpha = 1f - collapse },
                     ) {
-                        Text(androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_replay), style = statsText(44f, tracking = -1.6f).copy(fontFamily = com.saerling.moody.ui.theme.MoodyDisplay, fontWeight = FontWeight.ExtraBold))
+                        Text(androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_replay), style = com.saerling.moody.ui.screens.moody.MoodyTitle)
                         Spacer(Modifier.width(8.dp))
                         Text(
                             stringResource(R.string.rc_stats_year_recap_link, year),
@@ -233,6 +238,7 @@ fun StatsScreen(navController: NavController) {
                         )
                     }
                 }
+                item(key = "week") { com.saerling.moody.ui.screens.moody.Semana(thisWeek, lastWeek) }
                 item(key = "ruler") {
                     val available = remember(periods) { periods.toSet() }
                     StatsRuler(

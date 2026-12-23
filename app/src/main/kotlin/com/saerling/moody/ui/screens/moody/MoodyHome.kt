@@ -287,24 +287,7 @@ fun MoodyHome(navController: NavController, viewModel: HomeViewModel = hiltViewM
         }
         // tu semana, con su aro: cuánto llevas frente a la anterior. abre las estadísticas y el replay
         item(key = "replay") {
-            val now = thisWeek ?: 0L
-            val before = lastWeek
-            val ratio = if (before > 0) (now.toFloat() / before).coerceIn(0f, 1f) else if (now > 0) 1f else 0f
-            val source = rememberBounceSource()
-            Row(
-                Modifier.fillMaxWidth().pressBounce(source)
-                    .clickable(interactionSource = source, indication = null) { navController.navigate("stats") }
-                    .padding(horizontal = Moody.Edge, vertical = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(listened(now / 60_000), style = MoodyTitle.copy(fontSize = 52.sp, lineHeight = 56.sp), maxLines = 1)
-                    Text(stringResource(R.string.moody_of_music_this_week), style = MoodyPhrase, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(stringResource(R.string.moody_last_week, listened(before / 60_000)), style = MoodyMeta, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Ring(ratio, Moody.Accent, 76.dp)
-            }
+            Semana(thisWeek ?: 0L, lastWeek) { navController.navigate("stats") }
         }
         if (tiles.isNotEmpty()) item(key = "tiles") {
             Column(Modifier.padding(start = Moody.Edge, end = Moody.Edge, top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -696,6 +679,27 @@ internal fun RoundIcon(icon: Int, label: String, onClick: () -> Unit) {
         Modifier.size(48.dp).clip(CircleShape).background(Moody.Surface).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(painterResource(icon), label, tint = Moody.Ink, modifier = Modifier.size(22.dp)) }
+}
+
+/** cuánto se oyó esta semana, con el aro frente a la anterior */
+@Composable
+internal fun Semana(now: Long, before: Long, onClick: (() -> Unit)? = null) {
+    val ratio = if (before > 0) (now.toFloat() / before).coerceIn(0f, 1f) else if (now > 0) 1f else 0f
+    val source = rememberBounceSource()
+    Row(
+        Modifier.fillMaxWidth()
+            .then(if (onClick != null) Modifier.pressBounce(source).clickable(interactionSource = source, indication = null, onClick = onClick) else Modifier)
+            .padding(horizontal = Moody.Edge, vertical = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(listened(now / 60_000), style = MoodyTitle.copy(fontSize = 52.sp, lineHeight = 56.sp), maxLines = 1)
+            Text(stringResource(R.string.moody_of_music_this_week), style = MoodyPhrase, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.moody_last_week, listened(before / 60_000)), style = MoodyMeta, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Ring(ratio, Moody.Accent, 76.dp)
+    }
 }
 
 /** el aro de la semana: se llena una vez, al aparecer */

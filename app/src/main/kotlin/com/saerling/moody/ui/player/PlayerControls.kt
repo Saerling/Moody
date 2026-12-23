@@ -180,13 +180,13 @@ fun PlayerTransportRow(
         // smaller ones, where the same dp covers a smaller share of a now-wider viewport. Sized
         // against the row instead, clamped so they never grow silly or drop below a comfortable
         // touch target.
-        val buttonSize = (maxWidth * 0.21f).coerceIn(64.dp, 96.dp)
-        // moody's hardware keys (the classic row only): square skip keys and a wide blue play key with an edge
+        // la fila de moody: un botón redondo y claro para reproducir, y saltar en los dibujos de los lados, sin fondo
         val moodyKeys = !flagshipGlyph
-        val iconSize = if (moodyKeys) buttonSize * 0.5f else buttonSize * 0.73f
-        val gap = if (moodyKeys) (maxWidth * 0.06f).coerceIn(14.dp, 28.dp) else (maxWidth * 0.09f).coerceIn(22.dp, 40.dp)
-        val skipKey = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Ink.copy(alpha = 0.12f) else Color.Transparent
-        val skipShape = RoundedCornerShape(if (moodyKeys) 18.dp else 100.dp)
+        val buttonSize = if (moodyKeys) 60.dp else (maxWidth * 0.21f).coerceIn(64.dp, 96.dp)
+        val iconSize = if (moodyKeys) 30.dp else buttonSize * 0.73f
+        val gap = if (moodyKeys) (maxWidth * 0.08f).coerceIn(20.dp, 32.dp) else (maxWidth * 0.09f).coerceIn(22.dp, 40.dp)
+        val skipKey = Color.Transparent
+        val skipShape = RoundedCornerShape(50)
 
         Row(
             horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
@@ -220,13 +220,13 @@ fun PlayerTransportRow(
                         playerConnection.togglePlayPause()
                     }
                 },
-                tint = if (moodyKeys) com.saerling.moody.ui.theme.Moody.OnAccent else Color.White,
+                tint = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Night else Color.White,
                 iconSize = iconSize,
                 flagshipGlyph = flagshipGlyph,
-                containerColor = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Accent else Color.Transparent,
-                shape = if (moodyKeys) RoundedCornerShape(24.dp) else RoundedCornerShape(50),
-                keyShadow = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Plum else null,
-                modifier = if (moodyKeys) Modifier.width(buttonSize * 1.25f).height(buttonSize) else Modifier.size(buttonSize)
+                containerColor = if (moodyKeys) com.saerling.moody.ui.theme.Moody.Ink else Color.Transparent,
+                shape = RoundedCornerShape(50),
+                keyShadow = null,
+                modifier = Modifier.size(buttonSize)
             )
 
             AnimatedPressScaleSkipButton(
