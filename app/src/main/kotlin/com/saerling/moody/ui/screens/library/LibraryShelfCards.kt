@@ -219,7 +219,7 @@ private fun ShelfPlayActionBar(data: ShelfTabData) {
                 if (data.songs.isNotEmpty()) {
                     playerConnection?.playQueue(
                         ListQueue(
-                            title = data.kind.label,
+                            title = androidx.compose.ui.res.stringResource(if (data.kind == LibraryShelfKind.Local) com.saerling.moody.R.string.moody_shelf_local else com.saerling.moody.R.string.cached),
                             items = data.songs.map { it.toMediaItem() },
                             startIndex = 0,
                         ),
@@ -235,7 +235,7 @@ private fun ShelfPlayActionBar(data: ShelfTabData) {
                 if (data.songs.isNotEmpty()) {
                     playerConnection?.playQueue(
                         ListQueue(
-                            title = data.kind.label,
+                            title = androidx.compose.ui.res.stringResource(if (data.kind == LibraryShelfKind.Local) com.saerling.moody.R.string.moody_shelf_local else com.saerling.moody.R.string.cached),
                             items = data.songs.shuffled().map { it.toMediaItem() },
                             startIndex = 0,
                         ),

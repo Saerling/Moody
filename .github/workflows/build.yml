@@ -25,9 +25,11 @@ jobs:
     env:
       MOODY_BUILD: ${{ github.run_number }}
       MOODY_KEYSTORE_PASSWORD: ${{ secrets.MOODY_KEYSTORE_PASSWORD }}
+      # con "[compilar]" solo se revisa que el código compile, sin APK (unos minutos en vez de veinte)
+      SOLO_COMPILAR: ${{ contains(github.event.head_commit.message, '[compilar]') }}
       # con "[sin publicar]" en el mensaje se compila sin sacar versión
       # en main y con la clave de firma se publica en Releases; si no, el APK queda como artefacto
-      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.MOODY_KEYSTORE_PASSWORD != '' && !contains(github.event.head_commit.message, '[sin publicar]') }}
+      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.MOODY_KEYSTORE_PASSWORD != '' && !contains(github.event.head_commit.message, '[sin publicar]') && !contains(github.event.head_commit.message, '[compilar]') }}
     steps:
       - uses: actions/checkout@v5
 
@@ -58,7 +60,12 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
+      - name: Revisar que compile
+        if: env.SOLO_COMPILAR == 'true'
+        run: ./gradlew compileUniversalGmsReleaseKotlin --no-configuration-cache --console=plain --warning-mode summary
+
       - name: Set up Rust for Android
+        if: env.SOLO_COMPILAR != 'true'
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
@@ -66,12 +73,14 @@ jobs:
           cargo install cargo-ndk --locked
 
       - name: Cache Rust build
+        if: env.SOLO_COMPILAR != 'true'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: native/spotify
 
       # el núcleo de Spotify (librespot); sin él el módulo Spotify solo dice que no está disponible
       - name: Build Spotify core
+        if: env.SOLO_COMPILAR != 'true'
         working-directory: native/spotify
         run: |
           export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
@@ -79,6 +88,7 @@ jobs:
           ls -la ../../app/src/main/jniLibs/*
 
       - name: Build release APK
+        if: env.SOLO_COMPILAR != 'true'
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -110,6 +120,7 @@ jobs:
           echo "::warning::Falta el secreto MOODY_KEYSTORE_PASSWORD (ver scripts/crear-clave.sh), no se publicó la versión para el actualizador."
 
       - name: Upload APK
+        if: env.SOLO_COMPILAR != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: moody

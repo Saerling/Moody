@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="eqx_filters_count">
+        <item quantity="one">%1$d filtro</item>
+        <item quantity="many">%1$d filtros</item>
+        <item quantity="other">%1$d filtros</item>
+    </plurals>
+    <plurals name="lib_song_count">
+        <item quantity="one">%1$d canción</item>
+        <item quantity="many">%1$d canciones</item>
+        <item quantity="other">%1$d canciones</item>
+    </plurals>
+    <plurals name="lib_imported_songs_subtitle">
+        <item quantity="one">%1$d canción importada de %2$s.</item>
+        <item quantity="many">%1$d canciones importadas de %2$s.</item>
+        <item quantity="other">%1$d canciones importadas de %2$s.</item>
+    </plurals>
+    <plurals name="lib_local_repaired">
+        <item quantity="one">Se arregló el nombre, la letra o la portada de %1$d canción</item>
+        <item quantity="many">Se arreglaron los nombres, letras o portadas de %1$d canciones</item>
+        <item quantity="other">Se arreglaron los nombres, letras o portadas de %1$d canciones</item>
+    </plurals>
+    <plurals name="lib_picker_add_songs">
+        <item quantity="one">Agregar %1$d canción</item>
+        <item quantity="many">Agregar %1$d canciones</item>
+        <item quantity="other">Agregar %1$d canciones</item>
+    </plurals>
+    <plurals name="lib_picker_remove_songs">
+        <item quantity="one">Quitar %1$d canción</item>
+        <item quantity="many">Quitar %1$d canciones</item>
+        <item quantity="other">Quitar %1$d canciones</item>
+    </plurals>
+    <plurals name="scrobble_plays_waiting">
+        <item quantity="one">%d por enviar</item>
+        <item quantity="many">%d por enviar</item>
+        <item quantity="other">%d por enviar</item>
+    </plurals>
+    <plurals name="video_mode_seek_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="many">%d segundos</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+    <plurals name="yt_sync_undo_failed">
+        <item quantity="one">Deshecho, pero 1 me gusta no se pudo quitar de YouTube. Intenta más tarde.</item>
+        <item quantity="many">Deshecho, pero %1$d me gusta no se pudieron quitar de YouTube. Intenta más tarde.</item>
+        <item quantity="other">Deshecho, pero %1$d me gusta no se pudieron quitar de YouTube. Intenta más tarde.</item>
+    </plurals>
+    <plurals name="settings_blend_ahead_value">
+        <item quantity="one">%d canción</item>
+        <item quantity="many">%d canciones</item>
+        <item quantity="other">%d canciones</item>
+    </plurals>
+    <plurals name="onb_songs">
+        <item quantity="one">%1$,d canción</item>
+        <item quantity="many">%1$,d canciones</item>
+        <item quantity="other">%1$,d canciones</item>
+    </plurals>
+    <plurals name="onb_playlists">
+        <item quantity="one">%1$,d lista</item>
+        <item quantity="many">%1$,d listas</item>
+        <item quantity="other">%1$,d listas</item>
+    </plurals>
+    <plurals name="onb_plays">
+        <item quantity="one">%1$,d reproducción</item>
+        <item quantity="many">%1$,d reproducciones</item>
+        <item quantity="other">%1$,d reproducciones</item>
+    </plurals>
+    <plurals name="pc_detail_songs">
+        <item quantity="one">%1$d canción</item>
+        <item quantity="many">%1$d canciones</item>
+        <item quantity="other">%1$d canciones</item>
+    </plurals>
+    <plurals name="pc_detail_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <plurals name="pc_artist_songs_in_library">
+        <item quantity="one">%1$d canción en tu biblioteca</item>
+        <item quantity="many">%1$d canciones en tu biblioteca</item>
+        <item quantity="other">%1$d canciones en tu biblioteca</item>
+    </plurals>
+    <plurals name="pc_resync_looking_playlists">
+        <item quantity="one">Buscando canciones nuevas en %1$d lista…</item>
+        <item quantity="many">Buscando canciones nuevas en %1$d listas…</item>
+        <item quantity="other">Buscando canciones nuevas en %1$d listas…</item>
+    </plurals>
+    <plurals name="pc_resync_need_link">
+        <item quantity="one">%1$d importación vieja necesita su enlace, resincronízala desde su menú.</item>
+        <item quantity="many">%1$d importaciones viejas necesitan su enlace, resincronízalas desde sus menús.</item>
+        <item quantity="other">%1$d importaciones viejas necesitan su enlace, resincronízalas desde sus menús.</item>
+    </plurals>
+    <plurals name="ps_share_lines_selected">
+        <item quantity="one">%1$d línea elegida</item>
+        <item quantity="many">%1$d líneas elegidas</item>
+        <item quantity="other">%1$d líneas elegidas</item>
+    </plurals>
+    <plurals name="profile_unit_songs">
+        <item quantity="one">Canción</item>
+        <item quantity="many">Canciones</item>
+        <item quantity="other">Canciones</item>
+    </plurals>
+    <plurals name="profile_unit_minutes">
+        <item quantity="one">Min</item>
+        <item quantity="many">Min</item>
+        <item quantity="other">Min</item>
+    </plurals>
+    <plurals name="profile_unit_hours">
+        <item quantity="one">Hora</item>
+        <item quantity="many">Horas</item>
+        <item quantity="other">Horas</item>
+    </plurals>
+    <plurals name="rc_stats_fact_songs">
+        <item quantity="one">%1$d canción</item>
+        <item quantity="many">%1$d canciones</item>
+        <item quantity="other">%1$d canciones</item>
+    </plurals>
+    <plurals name="rc_stats_fact_artists">
+        <item quantity="one">%1$d artista</item>
+        <item quantity="many">%1$d artistas</item>
+        <item quantity="other">%1$d artistas</item>
+    </plurals>
+    <plurals name="rc_stats_fact_albums">
+        <item quantity="one">%1$d álbum</item>
+        <item quantity="many">%1$d álbumes</item>
+        <item quantity="other">%1$d álbumes</item>
+    </plurals>
+    <plurals name="rc_stats_fact_plays">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <plurals name="rc_stats_artist_row">
+        <item quantity="one">%1$s · %2$d vez</item>
+        <item quantity="many">%1$s · %2$d veces</item>
+        <item quantity="other">%1$s · %2$d veces</item>
+    </plurals>
+    <plurals name="rc_stats_artist_summary">
+        <item quantity="one">%1$s de música y %2$d vez en %3$s</item>
+        <item quantity="many">%1$s de música y %2$d veces en %3$s</item>
+        <item quantity="other">%1$s de música y %2$d veces en %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_row">
+        <item quantity="one">%1$s · %2$d vez · %3$s</item>
+        <item quantity="many">%1$s · %2$d veces · %3$s</item>
+        <item quantity="other">%1$s · %2$d veces · %3$s</item>
+    </plurals>
+    <plurals name="rc_stats_song_summary">
+        <item quantity="one">%1$s de música, %2$d vez</item>
+        <item quantity="many">%1$s de música, %2$d veces</item>
+        <item quantity="other">%1$s de música, %2$d veces</item>
+    </plurals>
+    <plurals name="rc_story_hours">
+        <item quantity="one">hora</item>
+        <item quantity="many">horas</item>
+        <item quantity="other">horas</item>
+    </plurals>
+    <plurals name="rc_story_minutes">
+        <item quantity="one">minuto</item>
+        <item quantity="many">minutos</item>
+        <item quantity="other">minutos</item>
+    </plurals>
+    <plurals name="rc_story_plays">
+        <item quantity="one">%1$d vez</item>
+        <item quantity="many">%1$d veces</item>
+        <item quantity="other">%1$d veces</item>
+    </plurals>
+    <plurals name="cipher_manual_refreshes_left">
+        <item quantity="one">Queda %1$d actualización manual</item>
+        <item quantity="many">Quedan %1$d actualizaciones manuales</item>
+        <item quantity="other">Quedan %1$d actualizaciones manuales</item>
+    </plurals>
+    <plurals name="song_edit_lyrics_lines">
+        <item quantity="one">%1$s · %2$d línea</item>
+        <item quantity="many">%1$s · %2$d líneas</item>
+        <item quantity="other">%1$s · %2$d líneas</item>
+    </plurals>
+    <plurals name="storage_export_done">
+        <item quantity="one">%d canción exportada</item>
+        <item quantity="many">%d canciones exportadas</item>
+        <item quantity="other">%d canciones exportadas</item>
+    </plurals>
+    <plurals name="storage_export_skipped">
+        <item quantity="one">%d canción no estaba completa y se saltó</item>
+        <item quantity="many">%d canciones no estaban completas y se saltaron</item>
+        <item quantity="other">%d canciones no estaban completas y se saltaron</item>
+    </plurals>
+    <plurals name="n_apk_found">
+        <item quantity="one">%d APK encontrado</item>
+        <item quantity="many">%d APK encontrados</item>
+        <item quantity="other">%d APK encontrados</item>
+    </plurals>
+    <plurals name="sleep_timer_preset_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="many">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+</resources>

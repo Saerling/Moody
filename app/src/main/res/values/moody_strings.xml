@@ -1277,4 +1277,13 @@
     <string name="moody_theme_black">Black</string>
     <string name="moody_theme_soft">Soft</string>
     <string name="moody_theme_nord">Nord</string>
+    <string name="moody_search_all_songs">Search all songs</string>
+    <string name="moody_recommended_here">Recommended for this playlist</string>
+    <string name="moody_nothing_matches">Nothing here matches “%1$s”</string>
+    <string name="moody_whats_new_in">What changed in %1$s</string>
+    <string name="moody_page_failed">Couldn\'t load this page. Tap to try again</string>
+    <string name="moody_coming_soon">Coming soon</string>
+    <string name="moody_playing_from">Playing from %1$s</string>
+    <string name="moody_replay">Replay</string>
+    <string name="moody_shelf_local">Local and downloaded</string>
 </resources>

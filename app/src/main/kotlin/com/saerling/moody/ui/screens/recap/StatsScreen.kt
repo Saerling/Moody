@@ -220,7 +220,7 @@ fun StatsScreen(navController: NavController) {
                                 .padding(horizontal = PagePadding)
                                 .graphicsLayer { alpha = 1f - collapse },
                     ) {
-                        Text("Replay", style = statsText(44f, tracking = -1.6f).copy(fontFamily = com.saerling.moody.ui.theme.MoodyDisplay, fontWeight = FontWeight.ExtraBold))
+                        Text(androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_replay), style = statsText(44f, tracking = -1.6f).copy(fontFamily = com.saerling.moody.ui.theme.MoodyDisplay, fontWeight = FontWeight.ExtraBold))
                         Spacer(Modifier.width(8.dp))
                         Text(
                             stringResource(R.string.rc_stats_year_recap_link, year),

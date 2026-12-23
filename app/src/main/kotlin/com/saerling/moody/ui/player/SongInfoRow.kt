@@ -403,7 +403,7 @@ private fun PlayingSourceChip(mediaId: String, alpha: () -> Float, onOpen: ((Str
             ProviderLogo(providerId = shown.providerId, name = name, size = 18.dp)
             Spacer(Modifier.width(6.dp))
             Text(
-                text = "Sonando desde $label",
+                text = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_playing_from, label),
                 style = TextStyle(
                     color = Color.White.copy(alpha = 0.85f),
                     fontFamily = InterFontFamily,

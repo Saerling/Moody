@@ -628,7 +628,7 @@ private fun BioCard(name: String, bio: String, onClick: () -> Unit) {
     ArtistCard(onClick = onClick) {
         Column(modifier = Modifier.fillMaxSize()) {
             Text(
-                text = "About $name",
+                text = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.artist_about, name),
                 style = CardLabelStyle,
                 color = Color.White,
                 maxLines = 1,

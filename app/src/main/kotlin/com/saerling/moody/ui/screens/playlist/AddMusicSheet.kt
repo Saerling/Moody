@@ -67,11 +67,11 @@ import timber.log.Timber
 private enum class AddMusicTab { Suggested, Library }
 
 /**
- * Pushes the "Add music" sheet for a playlist, as in the mock: a search over every song (your
+ * Pushes the androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.lib_picker_add_music) sheet for a playlist, as in the mock: a search over every song (your
  * library and YouTube), chips for suggestions and your library, and Done pinned below. It goes on
  * the sheet stack, so back closes only this sheet and you land on whatever was showing before.
  *
- * @param startInLibrary open on "In library": an empty playlist has nothing to base suggestions on.
+ * @param startInLibrary open on androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.artist_in_your_library): an empty playlist has nothing to base suggestions on.
  */
 fun PopupSheetState.showAddMusicSheet(playlistId: String, startInLibrary: Boolean) {
     var sheet: PopupSheetHandle? = null
@@ -187,7 +187,7 @@ private fun AddMusicContent(playlistId: String, startInLibrary: Boolean, picks: 
             .fillMaxHeight(),
     ) {
         Text(
-            text = "Add music",
+            text = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.lib_picker_add_music),
             color = Color.White,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
@@ -200,7 +200,7 @@ private fun AddMusicContent(playlistId: String, startInLibrary: Boolean, picks: 
         SheetSearchField(
             value = query,
             onValueChange = { query = it },
-            placeholder = "Search all songs",
+            placeholder = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_search_all_songs),
         )
 
         Spacer(Modifier.height(12.dp))
@@ -213,7 +213,7 @@ private fun AddMusicContent(playlistId: String, startInLibrary: Boolean, picks: 
                 .horizontalScroll(rememberScrollState()),
         ) {
             AddMusicChip(
-                text = "Recommended for this playlist",
+                text = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_recommended_here),
                 selected = needle.isEmpty() && tab == AddMusicTab.Suggested,
                 onClick = {
                     query = ""
@@ -221,7 +221,7 @@ private fun AddMusicContent(playlistId: String, startInLibrary: Boolean, picks: 
                 },
             )
             AddMusicChip(
-                text = "In library",
+                text = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.artist_in_your_library),
                 selected = needle.isEmpty() && tab == AddMusicTab.Library,
                 onClick = {
                     query = ""
