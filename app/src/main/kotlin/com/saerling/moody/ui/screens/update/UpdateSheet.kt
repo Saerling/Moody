@@ -416,7 +416,7 @@ private fun StatusRow(
             Text(
                 action,
                 fontSize = 13.sp,
-                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
                 letterSpacing = 0.sp,
                 modifier = Modifier
                     .pressBounce(interaction)

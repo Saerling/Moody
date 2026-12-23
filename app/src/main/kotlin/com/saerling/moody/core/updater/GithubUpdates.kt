@@ -156,7 +156,8 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
         }
         val json = connection.inputStream.bufferedReader().use { it.readText() }
         val releases = JSONArray(json)
-        val appArch = runCatching { BuildConfig.ARCHITECTURE }.getOrDefault("universal")
+        // cada versión trae moody.apk (solo celulares de 64 bits, casi todos: pesa mucho menos) y moody_completo.apk
+        val ligero = android.os.Build.SUPPORTED_ABIS.firstOrNull() == "arm64-v8a"
 
         buildList {
             for (i in 0 until releases.length()) {
@@ -173,49 +174,13 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                 val displayVersion = if (fullVer.buildNumber > 0) "${fullVer.name} (${fullVer.buildNumber})" else fullVer.name
 
                 val assets = release.optJSONArray("assets")
-                var selectedUrl: String? = null
-                var selectedName: String? = null
-                var selectedSize = 0L
-
-                var universalUrl: String? = null
-                var universalName: String? = null
-                var universalSize = 0L
-
-                var fallbackUrl: String? = null
-                var fallbackName: String? = null
-                var fallbackSize = 0L
-
-                if (assets != null) {
-                    for (a in 0 until assets.length()) {
-                        val asset = assets.getJSONObject(a)
-                        val name = asset.optString("name").orEmpty()
-                        if (!name.endsWith(".apk", ignoreCase = true)) continue
-                        val url = asset.optString("browser_download_url").orEmpty()
-                        val size = asset.optLong("size", 0L)
-
-                        if (appArch.isNotBlank() && appArch != "universal" && name.contains(appArch, ignoreCase = true)) {
-                            selectedUrl = url
-                            selectedName = name
-                            selectedSize = size
-                        } else if (name.contains("universal", ignoreCase = true)) {
-                            universalUrl = url
-                            universalName = name
-                            universalSize = size
-                        } else if (fallbackUrl == null) {
-                            fallbackUrl = url
-                            fallbackName = name
-                            fallbackSize = size
-                        }
-                    }
-                }
-
-                val apkUrl = selectedUrl ?: universalUrl ?: fallbackUrl
-                val apkName = selectedName ?: universalName ?: fallbackName
-                val apkSize = when {
-                    selectedUrl != null -> selectedSize
-                    universalUrl != null -> universalSize
-                    else -> fallbackSize
-                }
+                val apks = (0 until (assets?.length() ?: 0)).map { assets!!.getJSONObject(it) }
+                    .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
+                // si la versión no trae el que toca, sirve cualquiera
+                val apk = apks.firstOrNull { it.optString("name").contains("completo", ignoreCase = true) != ligero } ?: apks.firstOrNull()
+                val apkUrl = apk?.optString("browser_download_url")?.takeIf { it.isNotBlank() }
+                val apkName = apk?.optString("name")
+                val apkSize = apk?.optLong("size", 0L) ?: 0L
 
                 add(
                     ParsedRelease(

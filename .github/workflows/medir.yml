@@ -24,11 +24,11 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p dist
-          bajar() { gh release download "$1" -R "$GITHUB_REPOSITORY" -p 'moody-completo.apk' -O "$2" || gh release download "$1" -R "$GITHUB_REPOSITORY" -p moody.apk -O "$2"; }
+          bajar() { gh release download "$1" -R "$GITHUB_REPOSITORY" -p 'moody_completo.apk' -O "$2" || gh release download "$1" -R "$GITHUB_REPOSITORY" -p moody.apk -O "$2"; }
           bajar "$ANTES" dist/antes.apk
           L="antes=dist/antes.apk"
           if [ "$DESPUES" = ultima ]; then
-            RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --branch main --status success -L 1 --json databaseId -q '.[0].databaseId')
+            RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=moody&per_page=1" -q '.artifacts[0].workflow_run.id')
             gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n moody -D dist/ultima
             L="$L despues=$(ls dist/ultima/*completo*.apk dist/ultima/*.apk | head -1)"
           elif [ -n "$DESPUES" ]; then bajar "$DESPUES" dist/despues.apk; L="$L despues=dist/despues.apk"; fi

@@ -295,7 +295,7 @@ private fun SelectedHeadphone(
 @Composable
 private fun FormGlyph(form: HeadphoneForm) {
     Box(
-        modifier = Modifier.size(40.dp).clip(CircleShape).background(Color(0xFF2C2C2E)),
+        modifier = Modifier.size(40.dp).clip(CircleShape).background(com.saerling.moody.ui.theme.Moody.Raised),
         contentAlignment = Alignment.Center,
     ) {
         Icon(painterResource(R.drawable.headset_applemusic), null, tint = Color.White, modifier = Modifier.size(20.dp))

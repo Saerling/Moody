@@ -372,10 +372,10 @@ private fun InfoRows(rows: List<Pair<String, String>>) {
             Row {
                 Text(
                     key.uppercase(),
-                    fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, lineHeight = 15.sp, letterSpacing = 0.sp,
+                    fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, lineHeight = 15.sp, letterSpacing = 0.sp,
                     color = LabColors.Faint, modifier = Modifier.width(104.dp),
                 )
-                Text(value, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, lineHeight = 15.sp, color = Color(0xFFD1D1D6))
+                Text(value, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, lineHeight = 15.sp, color = Color(0xFFD1D1D6))
             }
         }
     }

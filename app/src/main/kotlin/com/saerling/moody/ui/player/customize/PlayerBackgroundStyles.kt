@@ -93,7 +93,7 @@ fun PlayerBackgroundPreview(
         )
         return
     }
-    Box(modifier = modifier.background(Color(0xFF1A1A1C))) {
+    Box(modifier = modifier.background(com.saerling.moody.ui.theme.Moody.Surface)) {
         CoverGradientBackdrop(
             thumbnailUrl = thumbnailUrl,
             width = width,

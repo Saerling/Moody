@@ -26,7 +26,7 @@ fun BetaBadge(
         label,
         color = color,
         fontSize = 11.sp,
-        fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+        fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
         letterSpacing = 0.sp,
         modifier = modifier
             .border(1.dp, color.copy(alpha = 0.8f), CircleShape)

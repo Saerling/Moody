@@ -865,9 +865,9 @@ val PlayerCoverStyleKey = stringPreferencesKey("playerCoverStyle")
  * nothing softening it, so squared reads far better there. This is only the *default* - an
  * explicit choice in Player customise still wins on every device.
  */
-// moody: the cover is a rounded card over the cover-tinted ground, as in the redesign
+// moody: la carátula a sangre, que se deshace en el fondo, como en el diseño de la portada
 val DefaultPlayerCoverStyle: PlayerCoverStyle
-    get() = PlayerCoverStyle.SQUARED
+    get() = if (android.os.Build.VERSION.SDK_INT >= 31) PlayerCoverStyle.EDGE_TO_EDGE else PlayerCoverStyle.SQUARED
 
 val ShowBigDiscStylesKey = booleanPreferencesKey("showBigDiscStyles")
 

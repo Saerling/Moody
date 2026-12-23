@@ -216,7 +216,7 @@ fun SubSettingsScaffold(
                     .padding(top = HeaderTopPadding)
                     .size(BackButtonSize)
                     .clip(CircleShape)
-                    .background(Color(0xFF2C2C2E))
+                    .background(com.saerling.moody.ui.theme.Moody.Raised)
                     .clickable(onClick = onBack),
                 contentAlignment = Alignment.Center
             ) {
@@ -315,7 +315,7 @@ fun SubSettingsScaffold(
                         shape = RoundedCornerShape(lerpDp(26.dp, BackButtonSize / 2, collapse.value))
                         clip = true
                     }
-                    .background(Color(0xFF2C2C2E))
+                    .background(com.saerling.moody.ui.theme.Moody.Raised)
             ) {
                 if (!iconTappable && !searchOverlayVisible) {
                     Box(
@@ -387,7 +387,7 @@ fun SubSettingsSearchBar(
             .fillMaxWidth()
             .height(52.dp)
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
-            .background(Color(0xFF1C1C1E))
+            .background(com.saerling.moody.ui.theme.Moody.Surface)
             .padding(horizontal = 20.dp),
         contentAlignment = Alignment.CenterStart
     ) {

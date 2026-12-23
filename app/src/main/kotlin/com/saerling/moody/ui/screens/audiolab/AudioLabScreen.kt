@@ -291,7 +291,7 @@ private fun SmallHubCard(
             Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White)
             Text(
                 status,
-                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = Color(0xFF8A8A8E),
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, color = Color(0xFF8A8A8E),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -308,7 +308,7 @@ private fun StatusLine(status: String, on: Boolean, modifier: Modifier = Modifie
         Spacer(Modifier.width(8.dp))
         Text(
             status,
-            fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = Color(0xFF8A8A8E),
+            fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, color = Color(0xFF8A8A8E),
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }

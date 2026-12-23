@@ -67,9 +67,9 @@ internal fun LabCardFace(
     Column(modifier.fillMaxSize().padding(12.dp)) {
         if (topStart != null || topEnd != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                topStart?.let { Text(it, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = LabCardInk, maxLines = 1) }
+                topStart?.let { Text(it, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, color = LabCardInk, maxLines = 1) }
                 Spacer(Modifier.weight(1f))
-                topEnd?.let { Text(it, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum", fontSize = 12.sp, color = LabCardInk, maxLines = 1) }
+                topEnd?.let { Text(it, fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontSize = 12.sp, color = LabCardInk, maxLines = 1) }
             }
         }
         if (label != null) {

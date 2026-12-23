@@ -269,12 +269,12 @@ private val SettingsIndex = listOf(
     SettingsEntry("Force playback", "Experimental", "experimental_settings", "fallback skip error stream failed youtube"),
 )
 
-internal val BubbleColor = Color(0xFF1C1C1E)
+internal val BubbleColor: Color get() = com.saerling.moody.ui.theme.Moody.Surface
 
 // the header holds the moody mark with the big "Settings" under it, taller than search's title-only header
 private val SettingsTitleBlockHeight = 88.dp
 private val SettingsMarkSize = 32.dp
-internal val IconBgColor = Color(0xFF333338)
+internal val IconBgColor: Color get() = com.saerling.moody.ui.theme.Moody.Raised
 
 @Composable
 fun MoodySettingsScreen(navController: NavController, pane: SettingsPane? = null) {

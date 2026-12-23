@@ -289,7 +289,8 @@ class PlayerConnection(
                         )
                     }
                 } catch (_: Exception) {}
-                kotlinx.coroutines.delay(66L)
+                // en pausa la posición no avanza: basta mirar de vez en cuando por si alguien la movió
+                kotlinx.coroutines.delay(if (attachedPlayer?.isPlaying == true) 66L else 250L)
             }
         }.distinctUntilChanged().stateIn(
             scope,

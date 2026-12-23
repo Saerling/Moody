@@ -104,7 +104,7 @@ internal val ProfileNameStyle = TextStyle(
 )
 
 internal val ProfileTagStyle = TextStyle(
-    fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+    fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 12.sp,
     letterSpacing = (-0.05).em,

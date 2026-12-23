@@ -802,7 +802,8 @@ suspend fun checkForUpdate(
                     for (j in 0 until assets.length()) {
                         val asset = assets.getJSONObject(j)
                         val assetName = asset.getString("name")
-                        if (assetName == "moody.apk") {
+                        val mio = if (android.os.Build.SUPPORTED_ABIS.firstOrNull() == "arm64-v8a") "moody.apk" else "moody_completo.apk"
+                        if (assetName == mio || assetName == "moody.apk" && j == assets.length() - 1) {
                             val apkSizeInBytes = asset.getLong("size")
                             apkSizeInMB = String.format("%.1f", apkSizeInBytes / (1024.0 * 1024.0))
                             apkDownloadUrl = asset.getString("browser_download_url")

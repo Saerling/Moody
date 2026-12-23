@@ -270,6 +270,7 @@ internal fun markOnboardedOnThisInstall(context: android.content.Context) {
 
 // set once the redesign has cleared the old design choices
 private val MoodyRedesignKey = androidx.datastore.preferences.core.booleanPreferencesKey("moodyRedesignV3")
+private val MoodyPortadaKey = androidx.datastore.preferences.core.booleanPreferencesKey("moodyPortada")
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -457,6 +458,7 @@ class MainActivity : ComponentActivity() {
         systemScaleObserver = com.saerling.moody.ui.utils.AppMotion.followSystemScale(this)
         moveOffOldLyricsShaderSwitch()
         applyMoodyRedesign()
+        aplicarDisenoDePortada()
         followLookSettings()
 
         lifecycleScope.launch {
@@ -1567,9 +1569,26 @@ class MainActivity : ComponentActivity() {
                 prefs[com.saerling.moody.constants.AppFontKey] = "moody"
                 prefs[com.saerling.moody.constants.PureBlackKey] = true
                 prefs[com.saerling.moody.constants.HomeStyleKey] = com.saerling.moody.constants.HomeStyle.LISTEN_NOW.name
-                prefs[com.saerling.moody.constants.PlayerCoverStyleKey] = com.saerling.moody.constants.PlayerCoverStyle.SQUARED.name
+                prefs.remove(com.saerling.moody.constants.PlayerCoverStyleKey)
                 prefs[com.saerling.moody.constants.PlayerBackgroundStyleKey] = com.saerling.moody.constants.PlayerBackgroundStyle.AMBIENT.name
                 prefs[MoodyRedesignKey] = true
+            }
+        }
+    }
+
+    /**
+     * una sola vez, al llegar el diseño de la portada: la carátula del reproductor pasa a sangre y la letra a la de
+     * moody, porque lo guardado del diseño anterior seguiría tapando el nuevo. lo demás queda como estaba, y las dos
+     * se pueden volver a cambiar en ajustes.
+     */
+    private fun aplicarDisenoDePortada() {
+        if (dataStore[MoodyPortadaKey] == true) return
+        lifecycleScope.launch(Dispatchers.IO) {
+            dataStore.edit { prefs ->
+                if (prefs[MoodyPortadaKey] == true) return@edit
+                prefs[com.saerling.moody.constants.AppFontKey] = "moody"
+                prefs.remove(com.saerling.moody.constants.PlayerCoverStyleKey)
+                prefs[MoodyPortadaKey] = true
             }
         }
     }

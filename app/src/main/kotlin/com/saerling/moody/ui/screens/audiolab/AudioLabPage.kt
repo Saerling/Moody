@@ -234,7 +234,7 @@ fun LabGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(30.dp))
-            .background(Color(0xFF1A1A1C))
+            .background(com.saerling.moody.ui.theme.Moody.Surface)
             .padding(12.dp),
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
         content = content,
@@ -295,7 +295,7 @@ private fun LabHeader(
             Spacer(Modifier.height(8.dp))
             Text(
                 subtitle,
-                fontFamily = com.saerling.moody.ui.theme.InterFontFamily, fontFeatureSettings = "tnum",
+                fontFamily = com.saerling.moody.ui.theme.InterFontFamily,
                 fontSize = 12.sp,
                 letterSpacing = 0.sp,
                 color = Color(0xFF8A8A8E),
@@ -312,7 +312,7 @@ private fun LabBadge(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color(0xFF2C2C2E))
+            .background(com.saerling.moody.ui.theme.Moody.Raised)
             .border(1.5.dp, Color(0xFFFFF59D), RoundedCornerShape(50))
             .padding(horizontal = 12.dp, vertical = 3.dp),
     ) {
