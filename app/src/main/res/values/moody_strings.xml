@@ -1286,4 +1286,7 @@
     <string name="moody_playing_from">Playing from %1$s</string>
     <string name="moody_replay">Replay</string>
     <string name="moody_shelf_local">Local and downloaded</string>
+    <string name="moody_search_in">Search in %1$s</string>
+    <string name="moody_sign_tap">What is playing</string>
+    <string name="moody_week_empty">Your week of music starts here</string>
 </resources>

@@ -72,8 +72,8 @@ internal val StatsInk: Color get() = com.saerling.moody.ui.theme.Moody.Ink
 internal val StatsInkSecondary: Color get() = com.saerling.moody.ui.theme.Moody.Ink2
 internal val StatsInkMuted: Color get() = com.saerling.moody.ui.theme.Moody.Ink3
 private val Grid: Color get() = com.saerling.moody.ui.theme.Moody.Raised
-private val BarRest = Color(0xFF3A3A3A)
-private val TooltipBg = Color(0xFF2C2C2C)
+private val BarRest: Color get() = com.saerling.moody.ui.theme.Moody.Line
+private val TooltipBg: Color get() = com.saerling.moody.ui.theme.Moody.Raised
 
 /** Categorical order for genres on the dark card (validated: CVD ΔE ≥ 8.4, normal ≥ 19.3 adjacent). */
 internal val GenreColors = listOf(Color(0xFF3987E5), Color(0xFFD95926), Color(0xFF199E70), Color(0xFFC98500), Color(0xFFD55181))
@@ -161,7 +161,7 @@ internal fun ListeningLine(
         if (shown in values.indices && grow.value > 0.98f) {
             val p = pt(shown)
             if (touched >= 0) drawLine(StatsInkMuted, Offset(p.x, top), Offset(p.x, bottom), strokeWidth = 1.dp.toPx())
-            drawCircle(Color(0xFF0F0F0F), radius = 6.dp.toPx(), center = p)
+            drawCircle(com.saerling.moody.ui.theme.Moody.Night, radius = 6.dp.toPx(), center = p)
             drawCircle(StatsAccent, radius = 4.dp.toPx(), center = p)
             drawTooltip(measurer, "${nameOf(shown)} · ${shortDuration(values[shown])}", p)
         }
@@ -265,8 +265,8 @@ internal fun RankList(
                         model = row.image?.resize(160, 160),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        placeholder = ColorPainter(Color(0xFF2A2A2A)),
-                        error = ColorPainter(Color(0xFF2A2A2A)),
+                        placeholder = ColorPainter(com.saerling.moody.ui.theme.Moody.Raised),
+                        error = ColorPainter(com.saerling.moody.ui.theme.Moody.Raised),
                         modifier = Modifier
                             .size(40.dp)
                             .clip(if (circle) CircleShape else RoundedCornerShape(8.dp)),

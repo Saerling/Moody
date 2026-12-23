@@ -106,7 +106,7 @@ fun ModuleBrowserScreen(
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Color.Black),
+        modifier = Modifier.fillMaxSize().background(com.saerling.moody.ui.theme.Moody.Night),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = top + 12.dp, bottom = 140.dp),
     ) {
         item(key = "header", contentType = "header") {

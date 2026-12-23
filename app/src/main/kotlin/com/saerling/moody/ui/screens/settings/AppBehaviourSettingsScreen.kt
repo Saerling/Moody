@@ -111,6 +111,7 @@ private fun larpItems(): List<SettingsItem> {
 @Composable
 private fun appearanceItems(): List<SettingsItem> {
     val (pureBlack, onPureBlack) = rememberPreference(com.saerling.moody.constants.PureBlackKey, defaultValue = true)
+    val (nord, onNord) = rememberPreference(com.saerling.moody.constants.NordThemeKey, defaultValue = false)
     val (font, onFont) = rememberPreference(com.saerling.moody.constants.AppFontKey, defaultValue = "moody")
     val choices = com.saerling.moody.ui.theme.UserFont.choices
     val fontLabel = when (font) {
@@ -118,7 +119,7 @@ private fun appearanceItems(): List<SettingsItem> {
         "serif" -> stringResource(R.string.inspo_font_serif)
         "mono" -> stringResource(R.string.inspo_font_mono)
         "inter" -> "Inter"
-        else -> "Atkinson"
+        else -> "Geist"
     }
     return listOf(
         switchItem(
@@ -126,8 +127,8 @@ private fun appearanceItems(): List<SettingsItem> {
             title = stringResource(R.string.inspo_pitch_black),
             description = stringResource(R.string.inspo_pitch_black_desc),
             icon = painterResource(R.drawable.contrast),
-            checked = pureBlack,
-            onCheckedChange = onPureBlack,
+            checked = pureBlack && !nord,
+            onCheckedChange = { if (it) onNord(false); onPureBlack(it) },
         ),
         SettingsItem(
             title = { ValueTitle(stringResource(R.string.inspo_font), fontLabel) },

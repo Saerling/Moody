@@ -70,8 +70,8 @@ import kotlin.math.roundToInt
 import com.saerling.moody.ui.utils.stableStatusBars
 
 /** the backdrop behind the sheet, and the sheet itself */
-private val PageBackdrop = Color(0xFF141416)
-private val SheetColor = Color.Black
+private val PageBackdrop: Color get() = com.saerling.moody.ui.theme.Moody.Surface
+private val SheetColor: Color get() = com.saerling.moody.ui.theme.Moody.Night
 private val SheetCorner = 40.dp
 
 /** past this the sheet's content stops widening, so a tablet reads like a wide phone */
@@ -111,7 +111,7 @@ fun AudioLabPage(
         modifier = modifier
             .fillMaxSize()
             // what shows round the backdrop's edges as it shrinks back
-            .background(Color.Black),
+            .background(com.saerling.moody.ui.theme.Moody.Night),
     ) {
         val wide = maxWidth > ContentMaxWidth + SideMargin * 2
         // on a tablet the title lines up with the sheet's content, not the screen's edge
@@ -340,7 +340,7 @@ private fun TopScrim(scroll: ScrollState, headerHeight: Int, statusTop: Dp) {
                 val reach = headerHeight - (statusTop + 64.dp).toPx()
                 alpha = ((scroll.value - reach) / 48.dp.toPx()).coerceIn(0f, 1f)
             }
-            .background(Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.85f), Color.Transparent))),
+            .background(Brush.verticalGradient(listOf(com.saerling.moody.ui.theme.Moody.Night, com.saerling.moody.ui.theme.Moody.Night.copy(alpha = 0.85f), Color.Transparent))),
     )
 }
 

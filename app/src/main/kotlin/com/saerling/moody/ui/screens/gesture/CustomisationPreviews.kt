@@ -125,7 +125,7 @@ internal fun PlayerStylePreview(style: PlayerStyle) {
         PlayerStyle.BEDSIDE -> Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            modifier = Modifier.fillMaxSize().background(Color.Black),
+            modifier = Modifier.fillMaxSize().background(com.saerling.moody.ui.theme.Moody.Night),
         ) {
             Bar(46.dp, 5.dp, BoneDim)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -135,7 +135,7 @@ internal fun PlayerStylePreview(style: PlayerStyle) {
             }
         }
         // the cover on one side, a stacked clock on black on the other
-        PlayerStyle.BEDSIDE_TILES -> Column(Modifier.fillMaxSize().background(Color.Black)) {
+        PlayerStyle.BEDSIDE_TILES -> Column(Modifier.fillMaxSize().background(com.saerling.moody.ui.theme.Moody.Night)) {
             Box(Modifier.fillMaxWidth().weight(1f).background(ArtFill)) {
                 Column(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 10.dp)) {
                     Bar(64.dp, 7.dp)

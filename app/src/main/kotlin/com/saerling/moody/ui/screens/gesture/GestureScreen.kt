@@ -162,7 +162,7 @@ fun CustomisationScreen(navController: NavController) {
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(com.saerling.moody.ui.theme.Moody.Night)
                 .verticalScroll(scroll),
         ) {
             Column(

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- audio pass: audio lab's page for usb dacs, bluetooth codecs and bit-perfect output -->
-    <string name="audiopass_now_waiting">Its Ready rn. The next song it can take -&gt; straight intto the dac.</string>
-</resources>

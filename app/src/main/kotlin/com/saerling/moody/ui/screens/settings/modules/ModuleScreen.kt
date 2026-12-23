@@ -91,7 +91,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(com.saerling.moody.ui.theme.Moody.Night)
             .coverTintBackground(art, seed = id),
     ) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {

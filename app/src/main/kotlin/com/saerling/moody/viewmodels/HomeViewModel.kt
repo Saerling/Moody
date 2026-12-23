@@ -23,7 +23,6 @@ import com.music.innertube.models.filterAiGenerated
 import com.music.innertube.models.isAiGeneratedText
 import com.music.innertube.models.looksAiGenerated
 import com.music.innertube.pages.ChartsPage
-import com.music.innertube.pages.ExplorePage
 import com.music.innertube.pages.HomePage
 import com.music.innertube.pages.ArtistPage
 import com.music.innertube.utils.completed
@@ -137,7 +136,6 @@ class HomeViewModel @Inject constructor(
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Lazily, emptyList())
     val homePage = MutableStateFlow<HomePage?>(null)
-    val explorePage = MutableStateFlow<ExplorePage?>(null)
     val communityPlaylists = MutableStateFlow<List<CommunityPlaylistItem>?>(null)
     val selectedChip = MutableStateFlow<HomePage.Chip?>(null)
     private val previousHomePage = MutableStateFlow<HomePage?>(null)
@@ -977,8 +975,23 @@ class HomeViewModel @Inject constructor(
         if (wantsExtraRows) return
         wantsExtraRows = true
         viewModelScope.launch(Dispatchers.IO) {
+            loadCachedExtraRows()
             if (context.dataStore.get(OfflineModeKey, false)) return@launch
             supervisorScope { loadExtraRows() }
+        }
+    }
+
+    private suspend fun loadCachedExtraRows() {
+        homeFeedCache.loadCommunityPlaylists()?.let { communityPlaylists.value = it }
+        homeFeedCache.loadAllTimeHits()?.let { allTimeHits.value = it }
+        if (!context.dataStore.get(HideVideoSongsKey, false)) {
+            homeFeedCache.loadLiveShows()?.let { liveShows.value = it }
+            homeFeedCache.loadMusicVideos()?.let { musicVideos.value = it }
+        }
+        homeFeedCache.loadCategories()?.let { cached ->
+            // seeded per kind, so a fresh kind arriving doesn't wipe the cached others
+            cached.groupBy { it.kind }.forEach { (kind, rows) -> categoryParts.putIfAbsent(kind, rows) }
+            if (homeCategories.value == null) homeCategories.value = cached
         }
     }
 
@@ -1017,14 +1030,6 @@ class HomeViewModel @Inject constructor(
                     }
                     homePage.value = page.copy(sections = songVersionsOf(filteredSections))
                     homeFeedCache.saveHomePage(homePage.value!!)
-                }.onFailure { reportException(it) }
-            }
-            launchSafely {
-                YouTube.explore().onSuccess { page ->
-                    explorePage.value = page.copy(
-                        newReleaseAlbums = page.newReleaseAlbums.filterExplicit(hideExplicit)
-                    )
-                    homeFeedCache.saveExplorePage(explorePage.value!!)
                 }.onFailure { reportException(it) }
             }
             if (YouTube.cookie != null) {
@@ -1282,18 +1287,7 @@ class HomeViewModel @Inject constructor(
 
         viewModelScope.launch(Dispatchers.IO) {
             homeFeedCache.loadHomePage()?.let { homePage.value = it }
-            homeFeedCache.loadCommunityPlaylists()?.let { communityPlaylists.value = it }
-            homeFeedCache.loadAllTimeHits()?.let { allTimeHits.value = it }
-            homeFeedCache.loadExplorePage()?.let { explorePage.value = it }
-            if (!context.dataStore.get(HideVideoSongsKey, false)) {
-                homeFeedCache.loadLiveShows()?.let { liveShows.value = it }
-                homeFeedCache.loadMusicVideos()?.let { musicVideos.value = it }
-            }
-            homeFeedCache.loadCategories()?.let { cached ->
-                // seeded per kind, so a fresh kind arriving doesn't wipe the cached others
-                cached.groupBy { it.kind }.forEach { (kind, rows) -> categoryParts.putIfAbsent(kind, rows) }
-                if (homeCategories.value == null) homeCategories.value = cached
-            }
+            if (wantsExtraRows) loadCachedExtraRows()
         }
 
         viewModelScope.launch(Dispatchers.IO) {

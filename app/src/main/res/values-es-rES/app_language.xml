@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_language_follow_device">Follow device language</string>
-    <string name="app_language_incomplete">Some translations are incomplete; missing text appears in English.</string>
-    <string name="settings_recommended_item">Recommended item</string>
-</resources>

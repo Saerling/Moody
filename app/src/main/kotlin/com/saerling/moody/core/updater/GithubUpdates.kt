@@ -156,7 +156,7 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
         }
         val json = connection.inputStream.bufferedReader().use { it.readText() }
         val releases = JSONArray(json)
-        // cada versión trae moody.apk (solo celulares de 64 bits, casi todos: pesa mucho menos) y moody_completo.apk
+        // cada versión trae moody.apk (para cualquiera) y moody_ligero.apk (solo celulares de 64 bits, casi todos: pesa mucho menos)
         val ligero = android.os.Build.SUPPORTED_ABIS.firstOrNull() == "arm64-v8a"
 
         buildList {
@@ -177,7 +177,7 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                 val apks = (0 until (assets?.length() ?: 0)).map { assets!!.getJSONObject(it) }
                     .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
                 // si la versión no trae el que toca, sirve cualquiera
-                val apk = apks.firstOrNull { it.optString("name").contains("completo", ignoreCase = true) != ligero } ?: apks.firstOrNull()
+                val apk = apks.firstOrNull { it.optString("name").contains("ligero", ignoreCase = true) == ligero } ?: apks.firstOrNull()
                 val apkUrl = apk?.optString("browser_download_url")?.takeIf { it.isNotBlank() }
                 val apkName = apk?.optString("name")
                 val apkSize = apk?.optLong("size", 0L) ?: 0L

@@ -91,6 +91,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.TextUnit
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -163,7 +169,7 @@ private enum class Moment(@StringRes val label: Int, val query: String?, val sle
 }
 
 // la portada se ve completa una vez por apertura; de ahí en adelante el inicio abre en sus piezas
-private var portadaVista = false
+private var portadaVistaEn = -1
 
 /** cuánto de la portada está a la vista (0 a 1): la barra de abajo quita su sombra negra encima de la luz */
 internal object PortadaALaVista { var parte by mutableFloatStateOf(0f) }
@@ -179,9 +185,14 @@ fun MoodyHome(navController: NavController, viewModel: HomeViewModel = hiltViewM
     val current by playerConnection.mediaMetadata.collectAsState()
     val isPlaying by playerConnection.isEffectivelyPlaying.collectAsState()
     // lo oído en los últimos 7 días y en los 7 de antes, para la cifra y el aro; lo suma la base, no la pantalla
-    val since = remember { LocalDateTime.now() }
-    val thisWeek by remember(database) { database.listenedBetween(since.minusDays(7), since.plusYears(1)) }.collectAsState(initial = null)
-    val lastWeek by remember(database) { database.listenedBetween(since.minusDays(14), since.minusDays(7)) }.collectAsState(initial = 0L)
+    // se pone al día cada vez que vuelves a la app, para que la semana y el saludo no se queden viejos
+    var since by remember { mutableStateOf(LocalDateTime.now()) }
+    LifecycleResumeEffect(Unit) {
+        if (since.isBefore(LocalDateTime.now().minusMinutes(5))) since = LocalDateTime.now()
+        onPauseOrDispose { }
+    }
+    val thisWeek by remember(database, since) { database.listenedBetween(since.minusDays(7), since.plusYears(1)) }.collectAsState(initial = null)
+    val lastWeek by remember(database, since) { database.listenedBetween(since.minusDays(14), since.minusDays(7)) }.collectAsState(initial = 0L)
 
     fun playSongs(songs: List<Song>, index: Int, title: String) =
         playerConnection.playQueue(ListQueue(title = title, items = songs.map { it.toMediaItem() }, startIndex = index))
@@ -214,10 +225,20 @@ fun MoodyHome(navController: NavController, viewModel: HomeViewModel = hiltViewM
     val screenHeight = with(density) { window.height.toDp() }
     val scope = rememberCoroutineScope()
 
-    val fresh = remember { !portadaVista }
+    val sheet = LocalPlayerBottomSheetState.current
+    val fresh = remember { portadaVistaEn != LaunchGate.aperturas }
     val list = rememberLazyListState(initialFirstVisibleItemIndex = if (fresh) 0 else 1)
     PortadaMotion(list, fresh, window.height)
     ReportLaunchHomeComposed()
+    // tocar Inicio estando en Inicio: sube a las piezas y, si ya estás ahí, a la portada
+    val entry = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current as? androidx.navigation.NavBackStackEntry
+    val asked = remember(entry) { entry?.savedStateHandle?.getStateFlow("scrollToTop", false) }?.collectAsState()
+    LaunchedEffect(asked?.value) {
+        if (asked?.value != true) return@LaunchedEffect
+        entry?.savedStateHandle?.set("scrollToTop", false)
+        val inPieces = list.firstVisibleItemIndex > 1 || list.firstVisibleItemIndex == 1 && list.firstVisibleItemScrollOffset > 0
+        scope.launch { list.animateScrollToItem(if (inPieces) 1 else 0) }
+    }
 
     // prism's shortcuts: liked and downloads first, then your playlists (here and on your accounts) and the albums
     // you played last, two to a row
@@ -247,12 +268,14 @@ fun MoodyHome(navController: NavController, viewModel: HomeViewModel = hiltViewM
             Portada(
                 width = screenWidth,
                 height = screenHeight,
-                minutes = (thisWeek ?: 0L) / 60_000,
+                minutes = thisWeek?.let { it / 60_000 },
+                day = since,
                 greeting = stringResource(greeting),
                 songId = current?.id,
                 songTitle = current?.title,
                 songArtist = current?.artists?.joinToString { it.name },
-                visible = { list.firstVisibleItemIndex == 0 },
+                visible = { list.firstVisibleItemIndex == 0 && (sheet?.progress ?: 0f) < 0.98f },
+                chrome = bottom,
                 onDown = { scope.launch { list.animateScrollToItem(1) } },
             )
         }
@@ -388,7 +411,7 @@ private fun PortadaMotion(list: LazyListState, fresh: Boolean, screenPx: Int) {
     if (fresh) {
         LaunchedEffect(list) {
             LaunchGate.awaitIntro()
-            portadaVista = true
+            portadaVistaEn = LaunchGate.aperturas
             // se deja leer un momento y baja sola; si la tocan antes, se queda con quien la tocó
             val touched = kotlinx.coroutines.withTimeoutOrNull(PortadaMs) { snapshotFlow { list.isScrollInProgress }.first { it } }
             if (touched != true && list.firstVisibleItemIndex == 0) {
@@ -401,7 +424,8 @@ private fun PortadaMotion(list: LazyListState, fresh: Boolean, screenPx: Int) {
         snapshotFlow { list.isScrollInProgress }.drop(1).filter { !it }.collect {
             val offset = list.firstVisibleItemScrollOffset
             if (list.firstVisibleItemIndex == 0 && offset > 0) {
-                if (offset < screenPx * 0.35f) list.animateScrollToItem(0) else list.animateScrollToItem(1)
+                // en su propia corrutina: si el dedo la interrumpe, se cancela ella y no quien vigila la lista
+                launch { if (offset < screenPx * 0.35f) list.animateScrollToItem(0) else list.animateScrollToItem(1) }
             }
         }
     }
@@ -418,12 +442,14 @@ private const val PortadaMs = 2_200L
 private fun Portada(
     width: Dp,
     height: Dp,
-    minutes: Long,
+    minutes: Long?,
+    day: LocalDateTime,
     greeting: String,
     songId: String?,
     songTitle: String?,
     songArtist: String?,
     visible: () -> Boolean,
+    chrome: Dp,
     onDown: () -> Unit,
 ) {
     // la luz solo corre mientras la portada se ve; fuera de ella no pide ni un cuadro
@@ -449,37 +475,49 @@ private fun Portada(
         telling = false
     }
     val haptic = LocalHapticFeedback.current
+    val signName = stringResource(R.string.app_name)
+    val signTap = stringResource(R.string.moody_sign_tap)
     Box(Modifier.fillMaxWidth().height(height).luz { corre.value }) {
         Column(Modifier.statusBarsPadding().padding(start = Moody.Edge, top = 14.dp)) {
             Text(greeting, style = MoodySection.copy(color = Color.White))
-            Text(remember { LocalDateTime.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(Locale.getDefault())).substringBeforeLast(" de 20").substringBeforeLast(", 20") }, style = MoodyMeta.copy(color = Color.White.copy(alpha = 0.78f)))
+            Text(remember(day) { day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(Locale.getDefault())).substringBeforeLast(" de 20").substringBeforeLast(", 20") }, style = MoodyMeta.copy(color = Color.White.copy(alpha = 0.78f)))
         }
         // el signo: 48 % del ancho, con el centro al 32 % del alto
+        // en una pantalla baja (de lado, o partida) todo sube y se achica para no quedar bajo la barra
+        val low = height < 640.dp
+        val signAt = if (low) 0.24f else 0.32f
+        val textAt = if (low) 0.42f else 0.505f
+        val figure = if (low) 48.sp else 92.sp
         val side = minOf(width * 0.48f, height * 0.24f)
         Box(
-            Modifier.align(Alignment.TopCenter).offset(y = height * 0.32f - side * (SignoAlto / SignoAncho) / 2f)
+            Modifier.align(Alignment.TopCenter).offset(y = height * signAt - side * (SignoAlto / SignoAncho) / 2f)
                 .size(side, side * (SignoAlto / SignoAncho)).launchMarkTarget()
-                .clickable(interactionSource = null, indication = null) { haptic.performHapticFeedback(HapticFeedbackType.ContextClick); taps++ },
+                .semantics { contentDescription = signName }
+                .clickable(interactionSource = null, indication = null, role = Role.Button, onClickLabel = signTap) { haptic.performHapticFeedback(HapticFeedbackType.ContextClick); taps++ },
         ) { SignoVivo(event, Modifier.fillMaxSize()) }
         AnimatedContent(
             targetState = telling && songTitle != null,
             transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(160)) },
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = height * 0.505f).fillMaxWidth().padding(horizontal = 24.dp),
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = height * textAt).fillMaxWidth().padding(horizontal = 24.dp),
             label = "portada",
         ) { song ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 val big = MoodyTitle.copy(color = Color.White, textAlign = TextAlign.Center)
                 if (song) {
-                    Text(songTitle.orEmpty(), style = big.copy(fontSize = 52.sp, lineHeight = 56.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(songTitle.orEmpty(), style = big.copy(fontSize = if (low) 32.sp else 52.sp, lineHeight = if (low) 36.sp else 56.sp), maxLines = if (low) 1 else 2, overflow = TextOverflow.Ellipsis)
                     Text(songArtist.orEmpty(), style = MoodyPhrase.copy(color = Color.White, fontSize = 20.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 10.dp))
                 } else {
-                    Text(listened(minutes), style = big.copy(fontSize = 92.sp, lineHeight = 96.sp, letterSpacing = (-0.03).em), maxLines = 1)
-                    Text(stringResource(R.string.moody_of_music_this_week), style = MoodyPhrase.copy(color = Color.White, fontSize = 20.sp))
+                    // mientras la base responde no se inventa un cero, y sin música todavía se dice con palabras
+                    if (minutes != null && minutes > 0) Text(
+                        listened(minutes), style = big.copy(letterSpacing = (-0.03).em, lineHeight = TextUnit.Unspecified), maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 32.sp, maxFontSize = figure, stepSize = 2.sp),
+                    )
+                    if (minutes != null) Text(stringResource(if (minutes > 0) R.string.moody_of_music_this_week else R.string.moody_week_empty), style = MoodyPhrase.copy(color = Color.White, fontSize = 20.sp))
                 }
             }
         }
-        Box(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = 188.dp).size(48.dp).clip(CircleShape)
+        if (height > 520.dp) Box(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = chrome + 20.dp).size(48.dp).clip(CircleShape)
                 .clickable(onClickLabel = stringResource(R.string.moody_go_down), onClick = onDown),
             contentAlignment = Alignment.Center,
         ) { Icon(painterResource(R.drawable.expand_more), stringResource(R.string.moody_go_down), tint = Color.White, modifier = Modifier.size(26.dp)) }
@@ -503,7 +541,7 @@ private fun TopKeys(list: LazyListState, navController: NavController) {
         ) {
             if (inPieces) {
                 Box(
-                    Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).luz().clickable(onClickLabel = stringResource(R.string.moody_go_up)) { scope.launch { list.animateScrollToItem(0) } },
+                    Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).luz().signo(stringResource(R.string.moody_go_up)).clickable(role = Role.Button) { scope.launch { list.animateScrollToItem(0) } },
                     contentAlignment = Alignment.Center,
                 ) { SignoIcono(Modifier.size(23.dp)) }
             }
@@ -512,6 +550,8 @@ private fun TopKeys(list: LazyListState, navController: NavController) {
         }
     }
 }
+
+private fun Modifier.signo(name: String) = semantics { contentDescription = name }
 
 @Composable
 private fun PlaceKeys(navController: NavController) {
@@ -530,7 +570,7 @@ internal fun TabKeys(navController: NavController) {
 internal fun PlaceKeysRow(navController: NavController, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).luz().clickable(onClickLabel = stringResource(R.string.home)) { navController.navigateToTab("home") },
+            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).luz().signo(stringResource(R.string.home)).clickable(role = Role.Button) { navController.navigateToTab("home") },
             contentAlignment = Alignment.Center,
         ) { SignoIcono(Modifier.size(23.dp)) }
         Spacer(Modifier.weight(1f))

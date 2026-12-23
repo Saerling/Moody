@@ -89,7 +89,7 @@ fun YouTubeLoginScreen(navController: NavController) {
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(com.saerling.moody.ui.theme.Moody.Night)
                 .stableStatusBarsPadding()
                 .windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Bottom)),
     ) {

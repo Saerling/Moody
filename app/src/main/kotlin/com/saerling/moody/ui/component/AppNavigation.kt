@@ -352,9 +352,9 @@ internal fun RowScope.NavTab(
                     ),
                     color = com.saerling.moody.ui.theme.Moody.Ink,
                     maxLines = 1,
-                    softWrap = false,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 6.dp).clearAndSetSemantics { }.graphicsLayer {
+                    // con la letra grande del celular la palabra se achica antes que cortarse
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 18.sp, stepSize = 0.5.sp),
+                    modifier = Modifier.padding(horizontal = 4.dp).clearAndSetSemantics { }.graphicsLayer {
                         val l = lit.value
                         alpha = l
                         scaleX = 0.86f + 0.14f * l

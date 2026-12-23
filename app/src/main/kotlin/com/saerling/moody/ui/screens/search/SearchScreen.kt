@@ -103,7 +103,8 @@ fun NavController.requestSearchFocus() {
 }
 
 // los botones de arriba, el título y su aire
-private val SearchHeadHeight = 120.dp
+@Composable
+private fun searchHeadHeight(): Dp = 78.dp + with(androidx.compose.ui.platform.LocalDensity.current) { 42.sp.toDp() }
 
 @Composable
 fun SearchScreen(
@@ -288,7 +289,7 @@ fun SearchScreen(
             progressProvider = progressProvider,
             pureBlack = pureBlack,
             title = stringResource(R.string.search),
-            titleBlockHeight = SearchHeadHeight,
+            titleBlockHeight = searchHeadHeight(),
             titleContent = {
                 Column {
                     PlaceKeysRow(navController)
@@ -362,7 +363,7 @@ private fun SearchBrowseContent(
     viewModel: MoodAndGenresViewModel = hiltViewModel(),
     // tiles in a row: two upright, three in the wider pane on its side
     columns: Int = 2,
-    topPadding: Dp = searchTopBarHeight(withTitle = true, titleBlockHeight = SearchHeadHeight),
+    topPadding: Dp = searchTopBarHeight(withTitle = true, titleBlockHeight = searchHeadHeight()),
 ) {
     val sections by viewModel.moodAndGenres.collectAsState()
     val bottomInset = LocalPlayerAwareWindowInsets.current

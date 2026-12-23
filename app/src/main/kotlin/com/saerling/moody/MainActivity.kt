@@ -1035,7 +1035,7 @@ class MainActivity : ComponentActivity() {
                                                         if (profilePicStr.isNotEmpty()) {
                                                             coil3.compose.AsyncImage(
                                                                 model = if (profilePicStr.startsWith("file://")) profilePicStr else "file://$profilePicStr",
-                                                                contentDescription = "Profile",
+                                                                contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_your_profile),
                                                                 modifier = Modifier
                                                                     .size(32.dp)
                                                                     .clip(CircleShape),

@@ -89,8 +89,14 @@ object LaunchGate {
     @Volatile
     internal var holdHome = false
 
+    /** cuántas veces se ha abierto con presentación en este proceso: cada una vuelve a mostrar la portada */
+    @Volatile
+    internal var aperturas = 0
+        private set
+
     /** a fresh launch from the launcher: the intro will play */
     fun begin() {
+        aperturas++
         holdHome = true
         splashGone.value = false
         introDone.value = false

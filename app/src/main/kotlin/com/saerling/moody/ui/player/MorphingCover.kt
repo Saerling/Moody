@@ -83,6 +83,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.media3.common.Player
@@ -513,13 +515,14 @@ fun MorphingCover(
         val miniArtX = pillFrame.start + (miniHeight - miniArtHeight) / 2
         val miniArtY = (miniHeight - miniArtHeight) / 2
 
-        val miniPlaySize = 36.dp * miniKeyScale
-        val miniSkipSize = 36.dp * miniKeyScale
-        val miniSkipX = maxWidth - pillFrame.end - 12.dp - miniSkipSize
+        // cada botón responde en 48 y se tocan entre sí; los dibujos quedan donde estaban
+        val miniPlaySize = 48.dp * miniKeyScale
+        val miniSkipSize = 48.dp * miniKeyScale
+        val miniSkipX = maxWidth - pillFrame.end - 6.dp - miniSkipSize
         val miniSkipY = (miniHeight - miniSkipSize) / 2
-        val miniPlayX = miniSkipX - 8.dp - miniPlaySize
+        val miniPlayX = miniSkipX - miniPlaySize
         val miniPlayY = (miniHeight - miniPlaySize) / 2
-        val miniPrevX = miniPlayX - 8.dp - miniSkipSize
+        val miniPrevX = miniPlayX - miniSkipSize
 
         val miniTextX = miniArtX + miniArtWidth + 12.dp
         val firstButtonX = if (pillFrame.withPrevious) miniPrevX else miniPlayX
@@ -597,7 +600,7 @@ fun MorphingCover(
         }
     }
 
-    val miniPlaySize = 36.dp * miniKeyScale
+    val miniPlaySize = 48.dp * miniKeyScale
 
     val longPressEnabled by remember {
         derivedStateOf { progressProvider() > 0.9f && lyricsProgressProvider() < 0.1f }
@@ -1181,7 +1184,7 @@ fun MorphingCover(
                     alpha = (1f - (p / 0.5f)).coerceIn(0f, 1f)
                 }
         ) {
-            MiniPlayerButton(onClick = { playerConnection?.togglePlayPause() }) {
+            MiniPlayerButton(androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.remote_play_pause), onClick = { playerConnection?.togglePlayPause() }) {
                 val tint = MaterialTheme.colorScheme.onSurface
                 // replay pops in for a finished song; play and pause swap with the flagship's squash
                 AnimatedContent(
@@ -1220,6 +1223,7 @@ fun MorphingCover(
             val skipScope = rememberCoroutineScope()
             val skipCycle = remember { SkipCycleState() }
             MiniPlayerButton(
+                androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.remote_next),
                 onClick = {
                     skipScope.launch { skipCycle.step() }
                     playerConnection?.let { connection ->
@@ -1263,6 +1267,7 @@ private fun MiniPreviousButton(progressProvider: () -> Float, endpointsPx: Morph
             }
     ) {
         MiniPlayerButton(
+            androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.remote_previous),
             onClick = {
                 scope.launch { cycle.step() }
                 playerConnection?.seekToPrevious()
@@ -1274,13 +1279,12 @@ private fun MiniPreviousButton(progressProvider: () -> Float, endpointsPx: Morph
 }
 
 /**
- * The round highlight behind a pressed mini player button: the nav bar's highlight colour, 4dp
- * past the 36dp button, so the skip button's sits 8dp in from the pill's end like the cover does.
+ * The round highlight behind a pressed mini player button: the nav bar's highlight colour, as big as the button.
  */
 private val MiniButtonHighlight = RoundedHighlight(
     cornerRadius = 22.dp,
-    spillX = 4.dp,
-    spillY = 4.dp,
+    spillX = 0.dp,
+    spillY = 0.dp,
     color = ChromeHighlightColor,
 )
 
@@ -1295,6 +1299,7 @@ private val MiniIconSwap = (fadeIn(tween(160)) + scaleIn(tween(220, easing = Fas
 // one of the mini player's buttons: a round highlight comes up under the finger and the button squishes with it
 @Composable
 private fun MiniPlayerButton(
+    label: String,
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
 ) {
@@ -1303,6 +1308,7 @@ private fun MiniPlayerButton(
         modifier = Modifier
             .fillMaxSize()
             .pressBounce(interactionSource)
+            .semantics { contentDescription = label }
             .clickable(
                 interactionSource = interactionSource,
                 indication = MiniButtonHighlight,

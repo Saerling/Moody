@@ -195,4 +195,34 @@
         <item quantity="many">%d min</item>
         <item quantity="other">%d min</item>
     </plurals>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Conectado a %1$s y a %2$d celular más</item>
+        <item quantity="many">Conectado a %1$s y a %2$d celulares más</item>
+        <item quantity="other">Conectado a %1$s y a %2$d celulares más</item>
+    </plurals>
+    <plurals name="tv_ledger_songs">
+        <item quantity="one">%d canción</item>
+        <item quantity="many">%d canciones</item>
+        <item quantity="other">%d canciones</item>
+    </plurals>
+    <plurals name="tv_ledger_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <plurals name="tv_song_count">
+        <item quantity="one">%d canción</item>
+        <item quantity="many">%d canciones</item>
+        <item quantity="other">%d canciones</item>
+    </plurals>
+    <plurals name="tv_sync_minutes_ago">
+        <item quantity="one">Sincronizada hace un minuto</item>
+        <item quantity="many">Sincronizada hace %d minutos</item>
+        <item quantity="other">Sincronizada hace %d minutos</item>
+    </plurals>
+    <plurals name="tv_sync_copying">
+        <item quantity="one">Copiando una canción a esta TV…</item>
+        <item quantity="many">Copiando %d canciones a esta TV…</item>
+        <item quantity="other">Copiando %d canciones a esta TV…</item>
+    </plurals>
 </resources>

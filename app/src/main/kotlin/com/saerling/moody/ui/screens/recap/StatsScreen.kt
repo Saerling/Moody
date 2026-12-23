@@ -210,7 +210,7 @@ fun StatsScreen(navController: NavController) {
             }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(com.saerling.moody.ui.theme.Moody.Night)) {
         Box(modifier = Modifier.fillMaxSize().glassRoot(glassState, isActive = { collapse > 0f })) {
             LazyColumn(
                 state = listState,
@@ -331,7 +331,7 @@ fun StatsScreen(navController: NavController) {
                 ProgressiveGlassBackground(
                     state = glassState,
                     maxBlurRadius = { 50f * collapse },
-                    foundationColor = Color.Black.copy(alpha = 0.5f),
+                    foundationColor = com.saerling.moody.ui.theme.Moody.Night.copy(alpha = 0.5f),
                     direction = BlurDirection.BottomToTop,
                     steps = 3,
                     modifier = Modifier.fillMaxSize(),
@@ -343,10 +343,10 @@ fun StatsScreen(navController: NavController) {
             Box(
                 Modifier.fillMaxSize().background(
                     if (progressiveBar) {
-                        Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.7f), Color.Transparent))
+                        Brush.verticalGradient(listOf(com.saerling.moody.ui.theme.Moody.Night, com.saerling.moody.ui.theme.Moody.Night.copy(alpha = 0.7f), Color.Transparent))
                     } else {
                         androidx.compose.ui.graphics.SolidColor(
-                            Color.Black.copy(alpha = com.saerling.moody.ui.component.FlatBarScrimAlpha),
+                            com.saerling.moody.ui.theme.Moody.Night.copy(alpha = com.saerling.moody.ui.component.FlatBarScrimAlpha),
                         )
                     },
                 ),
@@ -929,7 +929,7 @@ private fun ColumnScope.StatsPicker(
                         .padding(vertical = 5.dp)
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (on) Color(0xFF4A4A4A) else com.saerling.moody.ui.theme.Moody.Raised)
+                        .background(if (on) com.saerling.moody.ui.theme.Moody.Ink3 else com.saerling.moody.ui.theme.Moody.Raised)
                         .then(
                             if (on) {
                                 Modifier.border(
@@ -942,7 +942,7 @@ private fun ColumnScope.StatsPicker(
                         ).clickable { k = value }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                Box(Modifier.size(28.dp).clip(CircleShape).background(Color(0xFFD9D9D9)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(28.dp).clip(CircleShape).background(com.saerling.moody.ui.theme.Moody.Ink), contentAlignment = Alignment.Center) {
                     if (on) Box(Modifier.size(12.dp).clip(CircleShape).background(com.saerling.moody.ui.theme.Moody.Raised))
                 }
                 Spacer(Modifier.width(14.dp))
@@ -955,7 +955,7 @@ private fun ColumnScope.StatsPicker(
                 .padding(vertical = 18.dp)
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Color(0xFF555555)),
+                .background(com.saerling.moody.ui.theme.Moody.Raised),
         )
         Text(stringResource(R.string.rc_stats_what_year), style = statsText(36f, tracking = -1.4f))
         Wheel(items = years, selected = y, label = { "$it" }, onSelected = { y = it })
@@ -1009,7 +1009,7 @@ private fun <T> Wheel(
                     .align(Alignment.Center)
                     .fillMaxWidth()
                     .height(rowH)
-                    .border(BorderStroke(1.dp, Color(0xFF8A8A8A)), CircleShape),
+                    .border(BorderStroke(1.dp, com.saerling.moody.ui.theme.Moody.Ink3), CircleShape),
         )
         androidx.compose.foundation.lazy.LazyColumn(
             state = state,

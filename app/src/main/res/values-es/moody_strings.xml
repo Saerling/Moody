@@ -643,4 +643,7 @@
     <string name="moody_playing_from">Sonando desde %1$s</string>
     <string name="moody_replay">Resumen</string>
     <string name="moody_shelf_local">Del celular y descargado</string>
+    <string name="moody_search_in">Buscar en %1$s</string>
+    <string name="moody_sign_tap">Ver qué suena</string>
+    <string name="moody_week_empty">Tu semana de música empieza aquí</string>
 </resources>

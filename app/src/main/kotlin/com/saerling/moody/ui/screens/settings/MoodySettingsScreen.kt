@@ -340,7 +340,7 @@ fun MoodySettingsScreen(navController: NavController, pane: SettingsPane? = null
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(com.saerling.moody.ui.theme.Moody.Night),
     ) {
         Box(
             modifier = Modifier

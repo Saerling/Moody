@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="column_label">Columna %d</string>
+    <string name="discord_status">Estado</string>
+    <string name="discord_status_online">En línea</string>
+    <string name="discord_button_text_variables">Variables: {nombre_de_la_canción}, {nombre_del_artista}, {nombre_del_álbum}</string>
+    <string name="app_language_follow_device">Seguir el idioma del celular</string>
+    <string name="app_language_incomplete">Algunas traducciones están incompletas; lo que falta sale en inglés.</string>
+    <string name="settings_recommended_item">Ajuste recomendado</string>
+</resources>

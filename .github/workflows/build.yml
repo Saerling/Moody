@@ -98,24 +98,26 @@ jobs:
         run: |
           ./gradlew assembleUniversalGmsRelease --no-configuration-cache --console=plain --warning-mode summary
           mkdir -p dist
-          cp app/build/outputs/apk/universalGms/release/*.apk dist/moody_completo.apk
+          cp app/build/outputs/apk/universalGms/release/*.apk dist/moody.apk
 
       # el mismo APK sin las partes de otros procesadores: es el que baja la app en un celular de 64 bits
       - name: APK liviano para celulares de 64 bits
         if: env.SOLO_COMPILAR != 'true'
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          cp dist/moody_completo.apk base.apk
+          cp dist/moody.apk base.apk
           zip -q -d base.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/armeabi-v7a/*'
           "$BT/zipalign" -f -P 16 4 base.apk alineado.apk
           if [ -n "$MOODY_KEYSTORE_PASSWORD" ]; then
             CLAVE="$MOODY_KEYSTORE_PASSWORD" "$BT/apksigner" sign --ks app/keystore/release.keystore --ks-type pkcs12 --ks-key-alias moody \
-              --ks-pass env:CLAVE --key-pass env:CLAVE --v4-signing-enabled false --out dist/moody.apk alineado.apk
+              --ks-pass env:CLAVE --key-pass env:CLAVE --v4-signing-enabled false --out dist/moody_ligero.apk alineado.apk
           else
-            "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --v4-signing-enabled false --out dist/moody.apk alineado.apk
+            "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --v4-signing-enabled false --out dist/moody_ligero.apk alineado.apk
           fi
-          "$BT/apksigner" verify --print-certs dist/moody.apk | head -3
-          "$BT/apksigner" verify --print-certs dist/moody_completo.apk | head -3
+          # los dos deben estar bien firmados y con la misma clave, o no se publica
+          huella() { "$BT/apksigner" verify --print-certs "$1" | grep -m1 'SHA-256 digest'; }
+          A=$(huella dist/moody.apk); B=$(huella dist/moody_ligero.apk)
+          echo "$A"; [ -n "$A" ] && [ "$A" = "$B" ] || { echo "::error::las firmas no coinciden"; exit 1; }
           ls -l dist
 
       - name: Publish release (the app finds it and updates itself)
@@ -127,7 +129,7 @@ jobs:
             echo "Cambios:"
             git log -1 --pretty=format:'%s%n%n%b' | sed '/^Co-Authored-By/d;/^Claude-Session/d'
           } > notes.md
-          gh release create "moody-$MOODY_BUILD" dist/moody.apk dist/moody_completo.apk \
+          gh release create "moody-$MOODY_BUILD" dist/moody.apk dist/moody_ligero.apk \
             --title "Moody 8.5.0 build#$MOODY_BUILD" \
             --notes-file notes.md \
             --target "$GITHUB_SHA"

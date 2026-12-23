@@ -1430,7 +1430,7 @@ interface DatabaseDao {
     @Query("SELECT COUNT(1) FROM song WHERE inLibrary IS NOT NULL")
     fun librarySongsCount(): Flow<Int>
 
-    @Query("SELECT COUNT(1) FROM song WHERE inLibrary IS NOT NULL AND isDownloaded")
+    @Query("SELECT COUNT(1) FROM song WHERE isDownloaded = 1")
     fun downloadedSongsCount(): Flow<Int>
 
     @Query("SELECT COUNT(DISTINCT artistId) FROM song_artist_map JOIN song ON song_artist_map.songId = song.id WHERE song.inLibrary IS NOT NULL")

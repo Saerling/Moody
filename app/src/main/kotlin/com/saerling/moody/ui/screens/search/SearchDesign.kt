@@ -429,7 +429,7 @@ fun SearchAvatar(
         if (model != null) {
             AsyncImage(
                 model = model,
-                contentDescription = "Profile",
+                contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_your_profile),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )

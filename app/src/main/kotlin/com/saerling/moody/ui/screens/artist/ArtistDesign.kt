@@ -607,7 +607,7 @@ private fun ReleaseCard(
                 }
                 CircleAction(
                     icon = if (isPlaying) R.drawable.ic_untitled_pause else R.drawable.ic_untitled_play,
-                    contentDescription = "Play",
+                    contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.play),
                     onClick = onPlay,
                 )
                 if (release.album != null) {
@@ -692,7 +692,7 @@ internal fun ArtistShelfTitle(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.more_horiz),
-                        contentDescription = "More",
+                        contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_more),
                         tint = Color.White.copy(alpha = 0.78f),
                         modifier = Modifier.size(18.dp),
                     )
@@ -716,7 +716,7 @@ internal fun ArtistShelfTitle(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = "See all",
+                        contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_see_all),
                         tint = Color.White.copy(alpha = 0.6f),
                         modifier = Modifier.size(18.dp),
                     )
@@ -799,7 +799,7 @@ internal fun ArtistTopBar(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
-                    contentDescription = "Back",
+                    contentDescription = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.back_button_desc),
                     tint = Color.White,
                     modifier = Modifier
                         .size(16.dp)

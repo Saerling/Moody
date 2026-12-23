@@ -101,7 +101,7 @@ fun SectionDetailScreen(
     val title = when (sectionId) {
         "speed_dial" -> stringResource(R.string.speed_dial)
         "quick_picks" -> stringResource(R.string.quick_picks)
-        "forgotten_favorites" -> stringResource(R.string.dont_forget_these_songs)
+        "forgotten_favorites" -> stringResource(R.string.moody_forgotten)
         "history" -> stringResource(R.string.home_history)
         "recently_played" -> stringResource(R.string.recently_played)
         "most_played" -> stringResource(R.string.home_most_played)
@@ -223,7 +223,7 @@ fun SectionDetailScreen(
     GeneratedPlaylistPage(
         title = title,
         coverUrl = coverUrl,
-        stats = if (songCount > 0) generatedStats(songCount, totalSeconds) else "${items.size} items",
+        stats = if (songCount > 0) generatedStats(songCount, totalSeconds) else androidx.compose.ui.res.pluralStringResource(com.saerling.moody.R.plurals.lib_song_count, items.size, items.size),
         lazyListState = lazyListState,
         contentPadding = LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Bottom)
             .union(WindowInsets.ime).asPaddingValues(),
@@ -232,10 +232,10 @@ fun SectionDetailScreen(
         onShuffleClick = { playAll(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search in $title",
+        searchPlaceholder = androidx.compose.ui.res.stringResource(com.saerling.moody.R.string.moody_search_in, title),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
-        creator = accountName,
+        creator = accountName.takeIf { it != "Guest" }.orEmpty(),
     ) {
         if (visible.isEmpty() && query.text.isNotBlank()) {
             item(key = "no_results") { GeneratedNoResults(query.text) }

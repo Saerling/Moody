@@ -15,8 +15,8 @@
     <string name="mood_and_genres">Estado de ánimo y géneros</string>
     <string name="account">Cuenta</string>
     <string name="quick_picks">Selecciones rápidas</string>
-    <string name="quick_picks_empty">Escuche canciones para generar sus selecciones rápidas</string>
-    <string name="forgotten_favorites">Favoritos olvidados</string>
+    <string name="quick_picks_empty">Oye unas canciones y aquí salen tus selecciones rápidas</string>
+    <string name="forgotten_favorites">Vuelve a estas</string>
     <string name="keep_listening">Seguir escuchando</string>
     <string name="similar_to">Similares a</string>
     <string name="new_release_albums">Álbumes recién lanzados</string>
@@ -48,7 +48,7 @@
     <string name="library_album_empty">Los álbumes de la biblioteca aparecerán aquí</string>
     <string name="library_playlist_empty">Tus listas de reproducción aparecerán aquí</string>
     <string name="from_your_library">De tu biblioteca</string>
-    <string name="liked_songs">Canciones que te gustan</string>
+    <string name="liked_songs">Canciones que me gustan</string>
     <string name="downloaded_songs">Canciones descargadas</string>
     <string name="playlist_is_empty">La lista de reproducción está vacía</string>
     <string name="remove_download_playlist_confirm">¿Realmente quiere quitar todas las canciones de la lista de reproducción «%s» del almacenamiento de canciones descargadas?</string>
@@ -263,7 +263,7 @@
     <string name="backup_create_failed">No se ha podido crear la copia de seguridad</string>
     <string name="restore_failed">Error al restaurar la copia de seguridad</string>
     <string name="discord_integration">Integración con Discord</string>
-    <string name="discord_information">Moody utiliza la biblioteca KizzyRPC para establecer el estado de su cuenta de Discord. Esto implica el uso de la conexión Discord Gateway, lo que podría considerarse una violación de las condiciones del servicio de Discord. Sin embargo, no se conocen casos de cuentas de usuario suspendidas por este motivo. Úselo bajo su propio riesgo.\n\nMoody solo extraerá su ficha; todo lo demás se almacena localmente.</string>
+    <string name="discord_information">Moody utiliza la biblioteca KizzyRPC para establecer el estado de tu cuenta de Discord. Esto implica el uso de la conexión Discord Gateway, lo que podría considerarse una violación de las condiciones del servicio de Discord. Sin embargo, no se conocen casos de cuentas de usuario suspendidas por este motivo. Úselo bajo su propio riesgo.\n\nMoody solo extraerá su ficha; todo lo demás se almacena localmente.</string>
     <string name="dismiss">Descartar</string>
     <string name="options">Opciones</string>
     <string name="preview">Vista previa</string>
@@ -276,7 +276,7 @@
     <string name="translation_models">Modelos de traducción</string>
     <string name="clear_translation_models">Borrar modelos de traducción</string>
     <string name="listen_history">Historial de reproducciones</string>
-    <string name="your_youtube_playlists">Sus listas de reproducción de YouTube</string>
+    <string name="your_youtube_playlists">Tus listas de YouTube</string>
     <string name="remove_all_from_library">Quitar todo de la biblioteca</string>
     <string name="search_history">Historial de búsqueda</string>
     <string name="disable_screenshot">Desactivar captura de pantalla</string>
