@@ -12,6 +12,10 @@ DATOS=/data/data/$PKG
 AQUI=$(cd "$(dirname "$0")" && pwd)
 python3 "$AQUI/sembrar.py" archivos "$OUT/muestra"
 adb root >/dev/null 2>&1; adb wait-for-device; sleep 3
+# sin avisos de «no responde» de otras apps encima de las capturas, y con el sistema ya asentado
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell cmd package disable-user --user 0 com.google.android.googlequicksearchbox >/dev/null 2>&1; sleep 25
+[ -s "$OUT/muestra/settings.preferences_pb" ] || { echo "::error::faltan los datos de muestra"; exit 1; }
 HZ=$(adb shell getconf CLK_TCK | tr -d '\r'); HZ=${HZ:-100}
 
 ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
@@ -87,6 +91,7 @@ for par in "$@"; do
   tap 'Tarde larga|Calle vacía|Volver a pie' && sleep 6 && shot "$TAG-sonando"
   adb shell input tap 400 2120; sleep 5; shot "$TAG-reproductor"
   adb shell input keyevent 4; sleep 2; T=1 tap 'Inicio|Home'; sleep 3; shot "$TAG-inicio-sonando"
+  tap '.*de música esta semana.*|.*music this week.*|.*[Ee]sta semana.*|Replay' && sleep 5 && shot "$TAG-resumen"; adb shell input keyevent 4; sleep 2
   adb shell input keyevent 127; sleep 2
   adb shell input keyevent 3; sleep 2
   # arranque en frío: mediana de 7
