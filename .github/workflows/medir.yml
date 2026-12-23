@@ -17,7 +17,7 @@ jobs:
   medir:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions: { contents: read, actions: read }
+    permissions: { contents: write, actions: read }
     steps:
       - uses: actions/checkout@v5
       - name: Bajar los APK
@@ -44,8 +44,17 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: false
+          ram-size: 6144M
+          heap-size: 576M
+          cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash scripts/ci/medir.sh salida $LISTA
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: medidas, path: salida, retention-days: 14 }
+      # y una copia de una sola versión en la rama «medidas», para poder verlas sin entrar a GitHub Actions
+      - if: always()
+        run: |
+          cd salida; for f in *.png; do [ -s "$f" ] && convert "$f" -resize 540x -quality 86 "${f%.png}.jpg" 2>/dev/null && rm "$f"; done; rm -f *-registro.txt.gz; ls
+          git init -q -b medidas . && git add -A && git -c user.name=moody -c user.email=moody@users.noreply.github.com commit -qm "Medidas $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" medidas
