@@ -45,7 +45,7 @@ jobs:
           heap-size: 576M
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
-          script: ENCIMA=1 bash scripts/ci/medir.sh salida $LISTA
+          script: LIMPIA=1 ENCIMA=1 bash scripts/ci/medir.sh salida $LISTA
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: encima, path: salida, retention-days: 14 }

@@ -57,7 +57,7 @@ for par in "$@"; do
   TAG=${par%%=*}; APK=${par#*=}
   echo "######## $TAG ($APK)"
   # con ENCIMA=1 la segunda se instala sobre la primera, como cuando la app se actualiza sola
-  [ -n "${ENCIMA:-}" ] || adb uninstall $PKG 2>&1 | tail -1
+  [ -n "${ENCIMA:-}" ] && [ -z "${LIMPIA:-}" ] || adb uninstall $PKG 2>&1 | tail -1
   adb install -g "$APK" || continue
   adb shell cmd locale set-app-locales $PKG --user 0 --locales es-CO
   adb shell cmd package compile -m speed-profile -f $PKG >/dev/null 2>&1
