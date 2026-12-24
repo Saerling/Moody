@@ -20,7 +20,7 @@ HZ=$(adb shell getconf CLK_TCK | tr -d '\r'); HZ=${HZ:-100}
 
 vuelca() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
 # si otra app del emulador saca su aviso de «no responde», se quita antes de seguir
-ui() { vuelca; if grep -q "responding" "$OUT/ui.xml"; then tap 'Close app|Wait'; sleep 2; vuelca; fi; }
+ui() { vuelca; if grep -qE "responding|no responde" "$OUT/ui.xml"; then tap 'Close app|Wait|Cerrar app|Esperar'; sleep 2; vuelca; fi; if grep -q 'text="Entendido"' "$OUT/ui.xml"; then tap 'Entendido'; sleep 2; vuelca; fi; }
 delante() { adb shell dumpsys activity activities | grep -m1 -i ResumedActivity | grep -q "$PKG" || { nota no_estaba_delante "$1"; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8; }; ui; }
 # si el emulador mismo se murió, no tiene sentido seguir
 muerto() { adb get-state 2>/dev/null | grep -q device && return 1; sleep 10; adb get-state 2>/dev/null | grep -q device && return 1; echo "::error::el emulador se cayó en $1"; sudo dmesg | tail -15; free -m; pgrep -af qemu | cut -c1-120; exit 1; }
