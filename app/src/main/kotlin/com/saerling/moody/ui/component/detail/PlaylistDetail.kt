@@ -159,7 +159,7 @@ import com.saerling.moody.ui.component.RemoteFocus
 // pages. serif for titles, geist for the rest; the play pill is the page's one filled
 // action, every other round button is a dark key with a hairline
 internal val PlaylistInset = 36.dp
-internal val PlaylistTracking = (-0.06).em
+internal val PlaylistTracking = (-0.015).em
 internal val PillContent: Color get() = Moody.Night
 internal val PillFill: Color get() = Moody.Ink
 internal val CircleFill: Color get() = Moody.Surface.copy(alpha = 0.82f)

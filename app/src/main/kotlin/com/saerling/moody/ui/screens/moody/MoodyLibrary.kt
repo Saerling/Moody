@@ -43,7 +43,7 @@ import com.saerling.moody.importer.account.AccountService
 import com.saerling.moody.importer.account.AutoSyncStatus
 import com.saerling.moody.importer.account.AutoSyncStore
 import com.saerling.moody.ui.component.AppSwitch
-import com.saerling.moody.ui.screens.settings.importsync.ImportProgressRoute
+import com.saerling.moody.ui.screens.settings.importsync.ImportSyncRoute
 import com.saerling.moody.ui.screens.settings.importsync.rememberYouTubeSignedIn
 import com.saerling.moody.ui.theme.Moody
 import com.saerling.moody.ui.utils.pressBounce
@@ -102,7 +102,7 @@ fun MoodyLibrary(navController: NavController, viewModel: LibraryHomeViewModel =
             val card = sources[i]
             PlaceRow(card.source.label, card.songCount) { navController.navigate("library/imported/${card.source.key}") }
         }
-        item(key = "import") { PlaceRow(stringResource(R.string.moody_import), 0) { navController.navigate(ImportProgressRoute) } }
+        item(key = "import") { PlaceRow(stringResource(R.string.moody_import), 0) { navController.navigate(ImportSyncRoute) } }
         if (autoServices.isNotEmpty() || ytSignedIn) {
             item(key = "auto_title") { SectionTitle(stringResource(R.string.moody_autosync_title)) }
             if (ytSignedIn) item(key = "auto_youtube") { YouTubeSyncRow() }
