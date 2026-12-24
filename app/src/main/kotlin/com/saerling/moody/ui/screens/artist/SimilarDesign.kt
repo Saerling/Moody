@@ -158,7 +158,7 @@ internal fun SimilarPage(
     groups: SimilarGroups?,
     deepLoading: Boolean,
     artistsTitle: String,
-    playlistsTitle: String = com.saerling.moody.i18n.dicho("Listas destacadas", "Featured Playlist"),
+    playlistsTitle: String = com.saerling.moody.i18n.dicho("Listas destacadas", "Featured playlists"),
     songsTitle: String = com.saerling.moody.i18n.dicho("Canciones destacadas", "Featured songs"),
     albumsTitle: String = com.saerling.moody.i18n.dicho("Lo nuevo de ellos", "New from them"),
 ) {
