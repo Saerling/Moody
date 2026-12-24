@@ -70,7 +70,7 @@ for par in "$@"; do
   for f in "$OUT"/muestra/*.png "$OUT"/muestra/*.wav; do adb push "$f" $DATOS/files/muestra/ >/dev/null; done
   adb push "$OUT/muestra/settings.preferences_pb" $DATOS/files/datastore/settings.preferences_pb >/dev/null
   adb shell touch $DATOS/no_backup/setup_wizard_completed
-  arregla() { adb shell "chown -R $U:$U $DATOS/files $DATOS/no_backup $DATOS/databases 2>/dev/null; restorecon -R $DATOS"; }
+  arregla() { adb shell "chown -R $U:$U $DATOS/files $DATOS/no_backup $DATOS/databases 2>/dev/null; restorecon -RF $DATOS"; }
   arregla
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
   adb exec-out screencap -p > "$OUT/$TAG-vacia.png"
