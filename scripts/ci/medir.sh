@@ -53,7 +53,8 @@ nota() { echo "$TAG|$1|$2" | tee -a "$OUT/medidas.txt"; }
 for par in "$@"; do
   TAG=${par%%=*}; APK=${par#*=}
   echo "######## $TAG ($APK)"
-  adb uninstall $PKG >/dev/null 2>&1
+  # con ENCIMA=1 la segunda se instala sobre la primera, como cuando la app se actualiza sola
+  [ -n "${ENCIMA:-}" ] || adb uninstall $PKG 2>&1 | tail -1
   adb install -g "$APK" || continue
   adb shell cmd locale set-app-locales $PKG --user 0 --locales es-CO
   adb shell cmd package compile -m speed-profile -f $PKG >/dev/null 2>&1
@@ -70,6 +71,10 @@ for par in "$@"; do
   arregla
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
   adb exec-out screencap -p > "$OUT/$TAG-vacia.png"
+  if [ -n "${ENCIMA:-}" ] && [ -n "${YA:-}" ]; then
+    sleep 5; adb exec-out screencap -p > "$OUT/$TAG-encima.png"; adb logcat -d -b crash,main,system | grep -E "MoodyCrash|AndroidRuntime|DEBUG  " | cut -c1-260 | head -90
+    echo "encima: pid=$(adb shell pidof $PKG)"; continue
+  fi; YA=1
   # si no aguanta ni abierta, se cuenta por qué y no se mide nada
   [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] || { echo "::error::$TAG se cierra al abrir"; adb logcat -d -b crash,main,system | grep -E "MoodyCrash|AndroidRuntime|DEBUG  |libc  " | cut -c1-260 | head -90; exit 1; }
   adb shell am force-stop $PKG; sleep 1
@@ -82,6 +87,7 @@ for par in "$@"; do
   for k in 1 2 3 4 5 6 7 8 9; do sleep 0.4; adb exec-out screencap -p > "$OUT/$TAG-apertura$k.png"; done
   adb get-state >/dev/null 2>&1 || { echo "::error::el emulador se cayó"; break; }
   sleep 9; shot "$TAG-portada"
+  [ -n "${ENCIMA:-}" ] && { adb shell am force-stop $PKG; continue; }
   shot "$TAG-inicio"
   adb shell input swipe 540 1700 540 500 500; sleep 3; shot "$TAG-inicio2"
   adb shell input swipe 540 1700 540 500 500; sleep 3; shot "$TAG-inicio3"
