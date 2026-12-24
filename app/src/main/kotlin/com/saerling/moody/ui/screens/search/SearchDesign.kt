@@ -665,7 +665,8 @@ fun MoodTile(
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 15.sp,
+                // una palabra larga («Concentración») se achica un poco antes que partirse
+                fontSize = if (title.split(' ').maxOf { it.length } > 11) 13.sp else 15.sp,
                 fontWeight = FontWeight.SemiBold,
 
                 lineHeight = 17.sp,
