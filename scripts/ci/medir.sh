@@ -22,7 +22,9 @@ vuelca() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /
 # si otra app del emulador saca su aviso de «no responde», se quita antes de seguir
 ui() { vuelca; if grep -q "responding" "$OUT/ui.xml"; then tap 'Close app|Wait'; sleep 2; vuelca; fi; }
 delante() { adb shell dumpsys activity activities | grep -m1 -i ResumedActivity | grep -q "$PKG" || { nota no_estaba_delante "$1"; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8; }; ui; }
-shot() { ui; adb exec-out screencap -p > "$OUT/$1.png"; cp "$OUT/ui.xml" "$OUT/$1.xml" 2>/dev/null; echo "== $1: $(grep -o 'text="[^"]\+"' "$OUT/ui.xml" | sed 's/text=//' | tr '\n' ' ' | head -c 300)"; }
+# si el emulador mismo se murió, no tiene sentido seguir
+muerto() { adb get-state 2>/dev/null | grep -q device && return 1; sleep 10; adb get-state 2>/dev/null | grep -q device && return 1; echo "::error::el emulador se cayó en $1"; sudo dmesg | tail -15; free -m; pgrep -af qemu | cut -c1-120; exit 1; }
+shot() { muerto "$1"; ui; adb exec-out screencap -p > "$OUT/$1.png"; cp "$OUT/ui.xml" "$OUT/$1.xml" 2>/dev/null; echo "== $1: $(grep -o 'text="[^"]\+"' "$OUT/ui.xml" | sed 's/text=//' | tr '\n' ' ' | head -c 300)"; }
 # toca el centro del primer nodo cuyo texto o descripción coincide (el último con T=1, útil para la barra)
 tap() {
   local b n
