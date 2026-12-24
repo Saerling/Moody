@@ -151,7 +151,7 @@ internal fun LazyListScope.libraryShelfCards(
                     onClick = { navController.navigate("auto_playlist/$key") },
                 ),
                 LibraryCardEntry(
-                    title = stringResource(R.string.lib_playlist),
+                    title = stringResource(R.string.playlists),
                     count = data.playlists.size,
                     covers = data.playlists.take(2).flatMap { it.thumbnails },
                     onClick = { navController.navigate("library/$key/playlists") },
@@ -163,7 +163,7 @@ internal fun LazyListScope.libraryShelfCards(
                     onClick = { navController.navigate("library/$key/albums") },
                 ),
                 LibraryCardEntry(
-                    title = stringResource(R.string.lib_artist),
+                    title = stringResource(R.string.artists),
                     count = data.artists.size,
                     covers = data.artists.take(4).map { it.artist.thumbnailUrl },
                     onClick = { navController.navigate("library/$key/artists") },

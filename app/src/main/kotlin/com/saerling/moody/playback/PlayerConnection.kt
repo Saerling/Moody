@@ -271,10 +271,14 @@ class PlayerConnection(
     // mainactivity turns this off while the app is hidden, the poll below rests then instead of recomposing the player for nobody
     val isUiVisible = MutableStateFlow(true)
 
+    /** cambia con cada aviso del reproductor (saltos, pausas, canción nueva) */
+    private val playerNews = MutableStateFlow(0)
+
     val progressState: kotlinx.coroutines.flow.StateFlow<com.saerling.moody.ui.player.models.ProgressState> =
         kotlinx.coroutines.flow.callbackFlow {
             while (true) {
                 isUiVisible.first { it }
+                val news = playerNews.value
                 try {
                     val p = attachedPlayer
                     if (p != null) {
@@ -289,12 +293,13 @@ class PlayerConnection(
                         )
                     }
                 } catch (_: Exception) {}
-                // en pausa la posición no avanza: basta mirar de vez en cuando por si alguien la movió
-                kotlinx.coroutines.delay(if (attachedPlayer?.isPlaying == true) 66L else 250L)
+                // en pausa la posición no avanza: se espera a que el reproductor avise de algo, sin preguntarle a cada rato
+                if (attachedPlayer?.isPlaying == true) kotlinx.coroutines.delay(66L)
+                else kotlinx.coroutines.withTimeoutOrNull(5_000L) { playerNews.first { it != news } }
             }
         }.distinctUntilChanged().stateIn(
             scope,
-            SharingStarted.Lazily,
+            SharingStarted.WhileSubscribed(2_000L),
             com.saerling.moody.ui.player.models.ProgressState(),
         )
 
@@ -694,6 +699,10 @@ class PlayerConnection(
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Error in seekToPrevious")
         }
+    }
+
+    override fun onEvents(player: Player, events: Player.Events) {
+        playerNews.value++
     }
 
     override fun onPlaybackStateChanged(state: Int) {

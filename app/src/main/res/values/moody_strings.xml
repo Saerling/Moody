@@ -1290,4 +1290,8 @@
     <string name="moody_sign_tap">What is playing</string>
     <string name="moody_week_empty">Your week of music starts here</string>
     <string name="moody_see_more">See all</string>
+    <string name="lab_title_first">Audio</string>
+    <string name="lab_title_second">Lab</string>
+    <string name="moody_cached_note">Songs already heard that play without internet</string>
+    <string name="moody_local_note">Your files and downloads</string>
 </resources>

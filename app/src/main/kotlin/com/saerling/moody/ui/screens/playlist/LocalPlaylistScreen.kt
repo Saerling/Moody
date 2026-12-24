@@ -8,6 +8,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -534,7 +535,7 @@ fun LocalPlaylistScreen(
                 EmptyPlaceholder(
                     icon = R.drawable.music_note,
                     text = stringResource(R.string.playlist_is_empty),
-                    modifier = Modifier.animateItem()
+                    modifier = Modifier.heightIn(min = 520.dp).animateItem(),
                 )
             }
         } else if (!isSearching) {

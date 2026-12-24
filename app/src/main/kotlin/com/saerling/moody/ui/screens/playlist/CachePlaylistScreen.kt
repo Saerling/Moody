@@ -3,6 +3,7 @@
 package com.saerling.moody.ui.screens.playlist
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -210,7 +211,7 @@ fun CachePlaylistScreen(
     ) {
         if (sortedSongs.isEmpty()) {
             item(key = "empty_placeholder") {
-                EmptyPlaceholder(icon = R.drawable.music_note, text = stringResource(R.string.playlist_is_empty))
+                EmptyPlaceholder(icon = R.drawable.music_note, text = stringResource(R.string.playlist_is_empty), modifier = Modifier.heightIn(min = 520.dp))
             }
         } else if (filteredSongs.isEmpty()) {
             item(key = "no_results") { GeneratedNoResults(query.text) }

@@ -33,8 +33,13 @@ fun LibraryRecentlyAddedScreen(
     val viewModel: LibraryHomeViewModel = hiltViewModel()
     // with the lifecycle: the Cached shelf looks at the cache every couple of seconds while watched
     val songs by (shelf?.let(viewModel::shelf)?.songs ?: viewModel.songs).collectAsStateWithLifecycle()
-    val recentlyAdded = stringResource(R.string.library_recently_added)
-    val queueTitle = shelf?.label ?: recentlyAdded
+    val queueTitle = stringResource(
+        when (shelf) {
+            LibraryShelfKind.Cached -> R.string.cached
+            LibraryShelfKind.Local -> R.string.moody_on_this_phone
+            null -> R.string.lib_recent_title
+        },
+    )
     val playerConnection = LocalPlayerConnection.current ?: return
 
     val entries = remember(songs) {
@@ -61,8 +66,14 @@ fun LibraryRecentlyAddedScreen(
     }
 
     LibraryGridScreen(
-        title = stringResource(R.string.lib_recent_title),
-        subtitle = stringResource(R.string.lib_recent_subtitle),
+        title = queueTitle,
+        subtitle = stringResource(
+            when (shelf) {
+                LibraryShelfKind.Cached -> R.string.moody_cached_note
+                LibraryShelfKind.Local -> R.string.moody_local_note
+                null -> R.string.lib_recent_subtitle
+            },
+        ),
         searchPlaceholder = stringResource(R.string.lib_recent_search),
         entries = entries,
         onOpen = { entry -> play(songs.indexOfFirst { it.id == entry.id }.coerceAtLeast(0), shuffle = false) },

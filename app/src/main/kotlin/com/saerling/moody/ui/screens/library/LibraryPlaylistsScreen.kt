@@ -45,7 +45,7 @@ fun LibraryPlaylistsScreen(
     val resources = LocalContext.current.resources
 
     LibraryEntityListScreen(
-        title = stringResource(R.string.lib_playlist),
+        title = stringResource(R.string.playlists),
         subtitle = when {
             source != null -> stringResource(R.string.lib_playlists_imported_subtitle, source.label)
             shelf == LibraryShelfKind.Local -> stringResource(R.string.lib_playlists_local_subtitle)

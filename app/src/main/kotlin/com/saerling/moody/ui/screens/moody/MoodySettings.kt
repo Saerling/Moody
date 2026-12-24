@@ -136,7 +136,7 @@ fun MoodySettings(navController: NavController) {
     )
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Moody.Night),
+        modifier = Modifier.fillMaxSize().background(Moody.Night).bajoLaHora(),
         contentPadding = PaddingValues(top = top + 16.dp, bottom = bottom + 24.dp),
     ) {
         item(key = "head") {

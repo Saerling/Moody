@@ -181,7 +181,7 @@ internal val PlaylistCreatorStyle = TextStyle(
     fontWeight = FontWeight.Medium,
     fontSize = 16.sp,
     lineHeight = 20.sp,
-    letterSpacing = (-0.04).em,
+    letterSpacing = (-0.015).em,
 )
 internal val PlaylistStatsStyle = TextStyle(
     fontFamily = MoodyText,
@@ -1362,7 +1362,7 @@ fun <T : Enum<T>> PlaylistSortControl(
                 .padding(vertical = 4.dp)
         ) {
             Text(
-                text = label(current).lowercase(),
+                text = label(current),
                 style = PlaylistStatsStyle.copy(fontSize = 12.sp),
                 color = Color.White.copy(alpha = 0.72f),
             )

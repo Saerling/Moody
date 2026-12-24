@@ -71,6 +71,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import com.saerling.moody.ui.utils.stableStatusBars
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -309,7 +311,8 @@ fun MoodyHome(navController: NavController, viewModel: HomeViewModel = hiltViewM
             }
         }
         // tu semana, con su aro: cuánto llevas frente a la anterior. abre las estadísticas y el replay
-        item(key = "replay") {
+        // sin nada oído en dos semanas no hay qué comparar: la portada ya lo dice con palabras
+        if ((thisWeek ?: 0L) > 0L || lastWeek > 0L) item(key = "replay") {
             Semana(thisWeek ?: 0L, lastWeek) { navController.navigate("stats") }
         }
         if (tiles.isNotEmpty()) item(key = "tiles") {
@@ -533,10 +536,10 @@ private fun TopKeys(list: LazyListState, navController: NavController) {
         // sombra del fondo bajo la barra de estado, solo cuando pasa contenido por debajo
         Box(
             Modifier.matchParentSize().graphicsLayer { alpha = if (list.firstVisibleItemIndex > 1 || list.firstVisibleItemIndex == 1 && list.firstVisibleItemScrollOffset > 200) 1f else 0f }
-                .drawBehind { drawRect(Brush.verticalGradient(0f to Moody.Night, 0.55f to Moody.Night.copy(alpha = 0.86f), 1f to Color.Transparent)) },
+                .drawBehind { drawRect(Brush.verticalGradient(0f to Moody.Night, 0.72f to Moody.Night.copy(alpha = 0.96f), 1f to Color.Transparent)) },
         )
         Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(start = Moody.Edge, end = 8.dp, top = 8.dp, bottom = 16.dp),
+            Modifier.fillMaxWidth().statusBarsPadding().padding(start = Moody.Edge, end = 8.dp, top = 8.dp, bottom = 28.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (inPieces) {
@@ -548,6 +551,18 @@ private fun TopKeys(list: LazyListState, navController: NavController) {
             Spacer(Modifier.weight(1f))
             PlaceKeys(navController)
         }
+    }
+}
+
+/** lo que pasa por debajo de la hora se apaga en el fondo, para que las dos se lean */
+@Composable
+internal fun Modifier.bajoLaHora(): Modifier {
+    val top = androidx.compose.foundation.layout.WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
+    val night = Moody.Night
+    return drawWithContent {
+        drawContent()
+        val h = (top + 10.dp).toPx()
+        drawRect(Brush.verticalGradient(0f to night, 0.7f to night.copy(alpha = 0.92f), 1f to Color.Transparent, endY = h), size = size.copy(height = h))
     }
 }
 

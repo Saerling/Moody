@@ -348,12 +348,12 @@ internal fun RowScope.NavTab(
                     text = stringResource(screen.titleId),
                     style = androidx.compose.ui.text.TextStyle(
                         fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
-                        fontSize = 18.sp,
+                        // con la letra grande del celular la palabra crece hasta donde cabe
+                        fontSize = 18.sp * androidx.compose.ui.platform.LocalDensity.current.fontScale.let { minOf(it, 1.2f) / it },
                     ),
                     color = com.saerling.moody.ui.theme.Moody.Ink,
                     maxLines = 1,
-                    // con la letra grande del celular la palabra se achica antes que cortarse
-                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 18.sp, stepSize = 0.5.sp),
+                    softWrap = false,
                     modifier = Modifier.padding(horizontal = 4.dp).clearAndSetSemantics { }.graphicsLayer {
                         val l = lit.value
                         alpha = l

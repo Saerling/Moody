@@ -107,11 +107,10 @@ private val CardPadding = 20.dp
 private val PageMaxWidth = 680.dp
 
 private val PageTitleStyle = TextStyle(
-    fontFamily = InterFontFamily,
-    fontWeight = FontWeight.Bold,
-    fontSize = 34.sp,
-    lineHeight = 38.sp,
-    letterSpacing = (-0.04).em,
+    fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
+    fontSize = 36.sp,
+    lineHeight = 42.sp,
+    letterSpacing = (-0.015).em,
 )
 
 @Composable

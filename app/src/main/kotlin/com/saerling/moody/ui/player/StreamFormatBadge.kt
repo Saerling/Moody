@@ -38,8 +38,8 @@ fun StreamFormatBadge(
     val fontSize = with(LocalDensity.current) { (height * 0.5f).toSp() }
     // moody: a filled chip in mono, green for lossless (flac, alac, wav, pcm), neutral for the rest
     val lossless = Regex("FLAC|ALAC|WAV|PCM|AIFF|DSD", RegexOption.IGNORE_CASE).containsMatchIn(text)
-    val ink = if (lossless) com.saerling.moody.ui.theme.Moody.Green else color
-    val fill = if (lossless) com.saerling.moody.ui.theme.Moody.Green.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.1f)
+    val ink = if (lossless) Color.White.copy(alpha = 0.92f) else color
+    val fill = if (lossless) Color.White.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.1f)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier

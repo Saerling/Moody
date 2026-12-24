@@ -11,7 +11,7 @@
     <string name="eqx_title">Ecualizador</string>
     <string name="player_menu_equalizer">Ecualizador</string>
     <string name="ps_action_equalizer">Ecualizador</string>
-    <string name="lab_audio_effect">Efecto de sonido</string>
+    <string name="lab_audio_effect">Efectos</string>
     <string name="lab_audio_quality">Calidad del sonido</string>
     <string name="audio_quality_title">Calidad del sonido</string>
     <string name="lab_transition">Transición</string>
@@ -183,7 +183,7 @@
     <string name="stage_width">Ancho</string>
     <string name="fx_pre_delay">Retardo previo</string>
     <string name="fx_low_cut">Corte de graves</string>
-    <string name="aq_title_second">Calidad</string>
+    <string name="aq_title_second">del audio</string>
     <string name="audiopass_info_quality">Calidad</string>
     <string name="song_share_quality">Calidad</string>
     <string name="pc_stat_quality">Calidad</string>
@@ -982,9 +982,9 @@
     <string name="lib_playlists_all_subtitle">Aquí están todas las listas de tu biblioteca.</string>
     <string name="lib_playlists_search">Busca una lista por su nombre</string>
     <string name="lib_songs_search">Busca una canción por título o artista</string>
-    <string name="lib_recent_title">Agregado</string>
+    <string name="lib_recent_title">Añadido hace poco</string>
     <string name="module_info_added">Agregado</string>
-    <string name="lib_recent_subtitle">Hace poco</string>
+    <string name="lib_recent_subtitle">Lo último que guardaste o descargaste</string>
     <string name="lib_recent_search">Busca aquí una canción, por su letra o su artista</string>
     <string name="lib_imported_unknown_source">una fuente desconocida</string>
     <string name="lib_imported_search">Busca una canción importada de %1$s</string>
@@ -2448,7 +2448,7 @@
     <string name="app_icon_color_pink">Rosa</string>
     <string name="app_icon_color_graphite">Grafito</string>
     <string name="app_icon_color_cream">Crema</string>
-    <string name="customise_customize_it">personalízalo</string>
+    <string name="customise_customize_it">Personalízalo</string>
     <string name="customise_square">cuadrado</string>
     <string name="customise_more_rounded">más redondeado</string>
     <string name="customise_playlist_styles">Estilos de lista</string>

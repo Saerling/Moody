@@ -73,9 +73,8 @@ fun SettingsGroup(
         title?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 8.dp, top = 8.dp)
+                style = com.saerling.moody.ui.screens.moody.MoodySection,
+                modifier = Modifier.padding(bottom = 10.dp, top = 12.dp)
             )
         }
 

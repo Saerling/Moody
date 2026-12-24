@@ -35,7 +35,7 @@ fun LibraryArtistsScreen(
     val resources = LocalContext.current.resources
 
     LibraryEntityListScreen(
-        title = stringResource(R.string.lib_artist),
+        title = stringResource(R.string.artists),
         subtitle = stringResource(
             when (shelf) {
                 LibraryShelfKind.Local -> R.string.lib_artists_local_subtitle

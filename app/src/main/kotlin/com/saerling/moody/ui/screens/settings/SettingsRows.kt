@@ -36,9 +36,8 @@ internal fun SettingsSection(title: String?, items: List<SettingsItem>) {
     if (title != null) {
         Text(
             text = title,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
+            style = com.saerling.moody.ui.screens.moody.MoodySection,
+            modifier = Modifier.padding(top = 12.dp, bottom = 10.dp),
         )
     }
     SettingsGroup(style = SettingsGroupStyle.Grouped, items = items)

@@ -337,8 +337,7 @@ fun PreferenceGroupTitle(
 ) {
     Text(
         text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
+        style = com.saerling.moody.ui.screens.moody.MoodySection,
         modifier = modifier.padding(16.dp),
     )
 }

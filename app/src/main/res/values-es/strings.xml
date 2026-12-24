@@ -32,7 +32,7 @@
     <string name="search_library">Buscar en la biblioteca…</string>
     <string name="filter_library">Biblioteca</string>
     <string name="filter_liked">Me gusta</string>
-    <string name="filter_downloaded">Descargado</string>
+    <string name="filter_downloaded">Descargados</string>
     <string name="filter_all">Todo</string>
     <string name="filter_songs">Canciones</string>
     <string name="filter_videos">Vídeos</string>
@@ -216,7 +216,7 @@
     <string name="content_country">País de contenido predeterminado</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="enable_proxy">Activar «proxy»</string>
-    <string name="proxy_type">Tipo de «proxy»</string>
+    <string name="proxy_type">Tipo de proxy</string>
     <string name="proxy_url">URL del «proxy»</string>
     <string name="restart_to_take_effect">Reinicie para aplicar los cambios</string>
     <string name="player_and_audio">Reproductor y sonido</string>

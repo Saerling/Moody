@@ -87,7 +87,7 @@ fun MoodyLibrary(navController: NavController, viewModel: LibraryHomeViewModel =
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Moody.Night),
+        modifier = Modifier.fillMaxSize().background(Moody.Night).bajoLaHora(),
         contentPadding = PaddingValues(bottom = bottom + 24.dp),
     ) {
         item(key = "keys") { TabKeys(navController) }

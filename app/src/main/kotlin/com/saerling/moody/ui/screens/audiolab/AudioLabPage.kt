@@ -218,11 +218,10 @@ private fun LabBackdrop(scroll: ScrollState, headerHeight: Int, content: @Compos
 fun LabSheetTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        fontFamily = InterFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        letterSpacing = (-0.02).em,
-        color = Color(0xFF8E8E93),
+        fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
+        fontSize = 24.sp,
+        letterSpacing = (-0.015).em,
+        color = com.saerling.moody.ui.theme.Moody.Ink,
         modifier = modifier.padding(start = 4.dp, top = 6.dp, bottom = 12.dp),
     )
 }
@@ -259,11 +258,10 @@ private fun LabHeader(
     ) {
         Text(
             title.first,
-            fontFamily = InterFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
             fontSize = title.firstSize * keep,
-            lineHeight = title.firstSize * keep * 0.95f,
-            letterSpacing = (-0.035).em,
+            lineHeight = title.firstSize * keep * 1f,
+            letterSpacing = (-0.015).em,
             color = if (title.firstDim) Color(0xFF8A8A8E) else Color.White,
             maxLines = 1,
             overflow = TextOverflow.Clip,
@@ -274,11 +272,10 @@ private fun LabHeader(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     title.second,
-                    fontFamily = InterFontFamily,
-                    fontWeight = FontWeight.Bold,
+                    fontFamily = com.saerling.moody.ui.theme.DisplayFontFamily,
                     fontSize = title.secondSize * keep,
-                    lineHeight = title.secondSize * keep * 0.92f,
-                    letterSpacing = (-0.04).em,
+                    lineHeight = title.secondSize * keep * 0.98f,
+                    letterSpacing = (-0.015).em,
                     color = if (title.secondDim) Color(0xFF8A8A8E) else Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,

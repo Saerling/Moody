@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.res.imageResource
@@ -144,7 +145,8 @@ private fun ojosDelSigno(path: Path, centro: Offset, u: Float, abiertos: Float) 
 @Composable
 fun Modifier.luz(corre: () -> Float = { 0f }): Modifier {
     val imagen = ImageBitmap.imageResource(R.drawable.luz)
-    return drawBehind { pintaLuz(imagen, corre()) }
+    // la imagen es más grande que el espacio: sin recorte se derrama sobre lo de abajo
+    return drawBehind { clipRect { pintaLuz(imagen, corre()) } }
 }
 
 private fun DrawScope.pintaLuz(imagen: ImageBitmap, corre: Float) {

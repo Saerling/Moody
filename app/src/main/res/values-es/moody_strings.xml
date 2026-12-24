@@ -17,7 +17,7 @@
     <string name="years">Años</string>
     <string name="continuous">Continuo</string>
     <string name="liked">Canciones que me gustan</string>
-    <string name="offline">Descargado</string>
+    <string name="offline">Descargados</string>
     <string name="my_top">Mi Top</string>
     <string name="cached_playlist">En caché</string>
     <string name="sync_playlist">Sincronizar lista de reproducción</string>
@@ -640,11 +640,16 @@
     <string name="moody_whats_new_in">Qué cambió en la %1$s</string>
     <string name="moody_page_failed">No se pudo cargar esta página. Toca para intentar de nuevo</string>
     <string name="moody_coming_soon">Muy pronto</string>
-    <string name="moody_playing_from">Sonando desde %1$s</string>
+    <string name="moody_playing_from">Fuente: %1$s</string>
     <string name="moody_replay">Resumen</string>
     <string name="moody_shelf_local">Del celular y descargado</string>
     <string name="moody_search_in">Buscar en %1$s</string>
     <string name="moody_sign_tap">Ver qué suena</string>
     <string name="moody_week_empty">Tu semana de música empieza aquí</string>
     <string name="moody_see_more">Ver todo</string>
+    <string name="lab_title_first">Laboratorio</string>
+    <string name="lab_title_second">de audio</string>
+    <string name="aq_title_first">Calidad</string>
+    <string name="moody_cached_note">Lo que ya oíste y suena sin internet</string>
+    <string name="moody_local_note">Tus archivos y lo que descargaste</string>
 </resources>

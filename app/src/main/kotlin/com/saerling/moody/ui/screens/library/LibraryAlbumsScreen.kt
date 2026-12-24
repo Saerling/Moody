@@ -111,6 +111,8 @@ private fun ShelfAlbumsScreen(
     val albums by viewModel.shelf(shelf).albums.collectAsStateWithLifecycle()
     val playerConnection = LocalPlayerConnection.current ?: return
 
+    val queueTitle = stringResource(if (shelf == com.saerling.moody.viewmodels.LibraryShelfKind.Cached) R.string.cached else R.string.moody_on_this_phone)
+
     val entries = remember(albums) {
         albums.map {
             LibraryGridEntry(
@@ -127,7 +129,7 @@ private fun ShelfAlbumsScreen(
         val songs = albums.flatMap { it.songs }
         if (songs.isEmpty()) return
         val ordered = if (shuffle) songs.shuffled() else songs
-        playerConnection.playQueue(ListQueue(title = shelf.label, items = ordered.map { it.toMediaItem() }))
+        playerConnection.playQueue(ListQueue(title = queueTitle, items = ordered.map { it.toMediaItem() }))
     }
 
     LibraryGridScreen(

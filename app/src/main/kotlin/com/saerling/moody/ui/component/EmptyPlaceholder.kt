@@ -27,6 +27,7 @@ fun EmptyPlaceholder(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         modifier =
         modifier
             .fillMaxSize()
@@ -35,15 +36,15 @@ fun EmptyPlaceholder(
         Image(
             painter = painterResource(icon),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
-            modifier = Modifier.size(64.dp),
+            colorFilter = ColorFilter.tint(com.saerling.moody.ui.theme.Moody.Ink3),
+            modifier = Modifier.size(40.dp),
         )
 
         Spacer(Modifier.height(12.dp))
 
         Text(
             text = text,
-            style = MaterialTheme.typography.bodyLarge,
+            style = com.saerling.moody.ui.screens.moody.MoodyPhrase,
         )
     }
 }
