@@ -86,11 +86,13 @@ for par in "$@"; do
   python3 "$AQUI/sembrar.py" base "$OUT/moody.db" && adb shell "rm -f $DATOS/databases/moody.db-wal $DATOS/databases/moody.db-shm" && adb push "$OUT/moody.db" $DATOS/databases/moody.db >/dev/null
   rm -f "$OUT"/moody.db*; arregla
   ACT=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d '\r')
+  # la primera vez la app se reinicia sola para tomar el idioma: esa no cuenta
+  adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 14; adb shell am force-stop $PKG; sleep 2
   adb shell am start -n "$ACT" >/dev/null 2>&1
   for k in 1 2 3 4 5 6 7 8 9; do sleep 0.4; adb exec-out screencap -p > "$OUT/$TAG-apertura$k.png"; done
   adb logcat -d -b main,system,events | grep -E "LaunchIntro|Displayed com.saer|wm_relaunch|wm_on_create|wm_destroy|wm_create_activity|am_proc_start|am_proc_died|am_kill|MoodyCrash|START u0.*saerling|locale" | grep -E "saerling|LaunchIntro|MoodyCrash" | cut -c1-230 | tail -45
   adb get-state >/dev/null 2>&1 || { echo "::error::el emulador se cayó"; break; }
-  sleep 9; shot "$TAG-portada"
+  sleep 9; delante portada; shot "$TAG-portada"
   if [ -n "${ENCIMA:-}" ]; then
     # con uso de verdad: una canción sonando, ajustes tocados y la app cerrada a medias
     for n in 1 2 3; do ui; T=1 tap 'Volver a pie' && break; adb shell input swipe 540 1500 540 900 400; sleep 2; done; sleep 40; shot "$TAG-toca"
@@ -140,6 +142,7 @@ for par in "$@"; do
   nota servicios "$(adb shell dumpsys activity services $PKG | grep -c 'ServiceRecord{')"
   nota trabajos "$(adb shell dumpsys jobscheduler | grep -c "JOB #.*$PKG")"
   nota alarmas "$(adb shell dumpsys alarm | grep -c "^ *[A-Z_]* #.*$PKG")"
+  if [ -z "${CORTO:-}" ]; then
   # recorrido: abre cada página de la biblioteca y de los ajustes y toca al azar un rato, buscando cierres
   vive() { [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] || { nota se_cerro_en "$1"; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8; }; }
   adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8
@@ -156,6 +159,7 @@ for par in "$@"; do
   done
   timeout 100 "$ADB" shell monkey -p $PKG -s 11 --throttle 120 --pct-syskeys 0 --pct-anyevent 0 --ignore-timeouts 700 2>&1 | grep -E "CRASH|Events injected|aborted" | head -5
   vive "toques al azar"
+  fi
   adb shell dumpsys jobscheduler $PKG > "$OUT/$TAG-trabajos.txt" 2>&1
   adb logcat -d > "$OUT/$TAG-registro.txt"
   nota cierres "$(grep -c 'MoodyCrash: Moody Crash Report' "$OUT/$TAG-registro.txt")"

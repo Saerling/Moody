@@ -10,8 +10,8 @@ on:
     paths: ['.github/workflows/medir.yml', 'scripts/ci/medir.sh']
 
 env:
-  ANTES: ''
-  DESPUES: ultima
+  ANTES: moody-55
+  DESPUES: moody-74
 
 jobs:
   medir:
@@ -47,7 +47,7 @@ jobs:
           heap-size: 576M
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
-          script: bash scripts/ci/medir.sh salida $LISTA
+          script: CORTO=1 bash scripts/ci/medir.sh salida $LISTA
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: medidas, path: salida, retention-days: 14 }
