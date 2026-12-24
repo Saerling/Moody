@@ -32,7 +32,7 @@ def archivos(d):
     w.writeframes(seg * 214); w.close()
     # el archivo de ajustes de DataStore (protobuf): solo lo que salta la bienvenida
     campo = lambda n, b: bytes([n << 3 | 2, len(b)]) + b
-    pares = [("setupCompleted", b"\x08\x01"), ("isFirstRun", b"\x08\x00"), ("username", campo(5, b"Juan"))]
+    pares = [("setupCompleted", b"\x08\x01"), ("isFirstRun", b"\x08\x00"), ("hideUpdateNotice", b"\x08\x01"), ("username", campo(5, b"Juan"))]
     open(f"{d}/settings.preferences_pb", "wb").write(b"".join(campo(1, campo(1, k.encode()) + campo(2, v)) for k, v in pares))
 
 
