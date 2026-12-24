@@ -18,8 +18,11 @@ adb shell cmd package disable-user --user 0 com.google.android.googlequicksearch
 [ -s "$OUT/muestra/settings.preferences_pb" ] || { echo "::error::faltan los datos de muestra"; exit 1; }
 HZ=$(adb shell getconf CLK_TCK | tr -d '\r'); HZ=${HZ:-100}
 
-ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; ui; cp "$OUT/ui.xml" "$OUT/$1.xml" 2>/dev/null; echo "== $1: $(grep -o 'text="[^"]\+"' "$OUT/ui.xml" | sed 's/text=//' | tr '\n' ' ' | head -c 300)"; }
+vuelca() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+# si otra app del emulador saca su aviso de «no responde», se quita antes de seguir
+ui() { vuelca; if grep -q "responding" "$OUT/ui.xml"; then tap 'Close app|Wait'; sleep 2; vuelca; fi; }
+delante() { adb shell dumpsys activity activities | grep -m1 -i ResumedActivity | grep -q "$PKG" || { nota no_estaba_delante "$1"; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 8; }; ui; }
+shot() { ui; adb exec-out screencap -p > "$OUT/$1.png"; cp "$OUT/ui.xml" "$OUT/$1.xml" 2>/dev/null; echo "== $1: $(grep -o 'text="[^"]\+"' "$OUT/ui.xml" | sed 's/text=//' | tr '\n' ' ' | head -c 300)"; }
 # toca el centro del primer nodo cuyo texto o descripción coincide (el último con T=1, útil para la barra)
 tap() {
   local b n
@@ -87,10 +90,11 @@ for par in "$@"; do
   adb shell input swipe 540 500 540 1900 300; sleep 2; adb shell input swipe 540 1700 540 900 400; sleep 2; ui
   # una canción de muestra: se toca su fila y luego el reproductor pequeño
   T=1 tap 'Tu biblioteca|Biblioteca|Your Library|Library'; sleep 4; ui
+  delante canciones; T=1 tap 'Tu biblioteca|Biblioteca|Your Library|Library'; sleep 3; ui
   tap 'Canciones|Songs' && sleep 5 && shot "$TAG-canciones"
   tap 'Tarde larga|Calle vacía|Volver a pie' && sleep 6 && shot "$TAG-sonando"
-  adb shell input tap 400 2120; sleep 5; shot "$TAG-reproductor"
-  adb shell input keyevent 4; sleep 2; T=1 tap 'Inicio|Home'; sleep 3; shot "$TAG-inicio-sonando"
+  delante reproductor; adb shell input tap 400 2050; sleep 5; shot "$TAG-reproductor"
+  adb shell input keyevent 4; sleep 2; delante inicio; T=1 tap 'Inicio|Home'; sleep 3; shot "$TAG-inicio-sonando"
   tap '.*de música esta semana.*|.*music this week.*|.*[Ee]sta semana.*|Replay' && sleep 5 && shot "$TAG-resumen"; adb shell input keyevent 4; sleep 2
   adb shell input keyevent 127; sleep 2
   adb shell input keyevent 3; sleep 2
@@ -122,8 +126,10 @@ for par in "$@"; do
               "Ajustes|Configuración|Settings=Personalizar;Gestos;Laboratorio de audio;Calidad en streaming;Ecualizador;Transición entre canciones;Reproducción;Módulos;Last.fm, Discord y Spotify;Importar;Proxy;Reproduciendo|Sonando ahora;Actualizaciones;Almacenamiento y copias;General;Experimental;Todos los ajustes"; do
     pest=${par2%%=*}; IFS=';' read -ra sitios <<< "${par2#*=}"
     for x in "${sitios[@]}"; do
-      ui; T=1 tap "$pest" || { adb shell input keyevent 4; sleep 2; ui; T=1 tap "$pest"; }; sleep 2; ui
-      tap "$x" || { adb shell input swipe 540 1700 540 700 300; sleep 1; ui; tap "$x"; } || { adb shell input swipe 540 1700 540 500 300; sleep 1; ui; tap "$x"; } || { echo "sin $x"; continue; }
+      adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 1; ui
+      T=1 tap "$pest" || { adb shell input keyevent 4; sleep 1; adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 4; ui; T=1 tap "$pest"; } || { adb exec-out screencap -p > "$OUT/$TAG-perdido.png"; echo "sin pestaña $pest: $(grep -oE '(text|content-desc)="[^"]+"' "$OUT/ui.xml" | tr '\n' ' ' | head -c 400)"; }
+      sleep 2; ui
+      tap "$x" || { adb shell input swipe 540 1700 540 700 300; sleep 1; ui; tap "$x"; } || { adb shell input swipe 540 1700 540 500 300; sleep 1; ui; tap "$x"; } || { echo "sin $x: $(grep -oE '(text|content-desc)="[^"]+"' "$OUT/ui.xml" | sed 's/^[^=]*=//' | tr '\n' ' ' | head -c 300)"; continue; }
       sleep 4; adb exec-out screencap -p > "$OUT/$TAG-sitio-$(echo "$x" | tr -cd 'A-Za-z' | head -c 18).png"; vive "$x"; adb shell input keyevent 4; sleep 1; vive "atrás de $x"
     done
   done

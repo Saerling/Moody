@@ -10,8 +10,8 @@ on:
     paths: ['.github/workflows/medir.yml', 'scripts/ci/medir.sh']
 
 env:
-  ANTES: moody-55
-  DESPUES: ''
+  ANTES: ''
+  DESPUES: ultima
 
 jobs:
   medir:
@@ -25,8 +25,7 @@ jobs:
         run: |
           mkdir -p dist
           bajar() { gh release download "$1" -R "$GITHUB_REPOSITORY" -p moody.apk -O "$2"; }
-          bajar "$ANTES" dist/antes.apk
-          L="antes=dist/antes.apk"
+          L=""; if [ -n "$ANTES" ]; then bajar "$ANTES" dist/antes.apk; L="antes=dist/antes.apk"; fi
           if [ "$DESPUES" = ultima ]; then
             RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=moody&per_page=1" -q '.artifacts[0].workflow_run.id')
             gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n moody -D dist/ultima

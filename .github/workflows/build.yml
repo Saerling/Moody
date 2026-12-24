@@ -115,7 +115,7 @@ jobs:
             "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --v4-signing-enabled false --out dist/moody_ligero.apk alineado.apk
           fi
           # los dos deben estar bien firmados y con la misma clave, o no se publica
-          huella() { "$BT/apksigner" verify --print-certs "$1" | grep -m1 'SHA-256 digest'; }
+          huella() { "$BT/apksigner" verify --print-certs "$1" | grep -m1 'certificate SHA-256 digest' | grep -oE '[0-9a-f]{64}'; }
           A=$(huella dist/moody.apk); B=$(huella dist/moody_ligero.apk)
           echo "$A"; [ -n "$A" ] && [ "$A" = "$B" ] || { echo "::error::las firmas no coinciden"; exit 1; }
           ls -l dist
