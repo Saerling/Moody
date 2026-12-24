@@ -70,6 +70,8 @@ for par in "$@"; do
   arregla
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
   adb exec-out screencap -p > "$OUT/$TAG-vacia.png"
+  # si no aguanta ni abierta, se cuenta por qué y no se mide nada
+  [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] || { echo "::error::$TAG se cierra al abrir"; adb logcat -d -b crash,main,system | grep -E "MoodyCrash|AndroidRuntime|DEBUG  |libc  " | cut -c1-260 | head -90; exit 1; }
   adb shell am force-stop $PKG; sleep 1
   rm -f "$OUT"/moody.db*
   for f in moody.db moody.db-wal moody.db-shm; do adb pull $DATOS/databases/$f "$OUT/$f" >/dev/null 2>&1; done

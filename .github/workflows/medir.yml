@@ -10,7 +10,7 @@ on:
     paths: ['.github/workflows/medir.yml', 'scripts/ci/medir.sh']
 
 env:
-  ANTES: moody-55
+  ANTES: ''
   DESPUES: ultima
 
 jobs:
