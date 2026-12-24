@@ -44,7 +44,7 @@ jobs:
           ram-size: 6144M
           heap-size: 576M
           cores: 4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics -change-locale es-CO
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
           script: ENCIMA=1 bash scripts/ci/medir.sh salida $LISTA
       - uses: actions/upload-artifact@v4
         if: always()
@@ -57,3 +57,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" encima
 # con una canción sonando antes de actualizar
 # otra vez
+# idioma puesto por el guion

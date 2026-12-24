@@ -12,6 +12,9 @@ DATOS=/data/data/$PKG
 AQUI=$(cd "$(dirname "$0")" && pwd)
 python3 "$AQUI/sembrar.py" archivos "$OUT/muestra"
 adb root >/dev/null 2>&1; adb wait-for-device; sleep 3
+# el celular en español de Colombia, como el de verdad
+adb shell "setprop persist.sys.locale es-CO; stop; sleep 2; setprop sys.boot_completed 0; start"
+for n in $(seq 40); do sleep 3; [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; done; sleep 10; adb shell input keyevent 82
 # sin avisos de «no responde» de otras apps encima de las capturas, y con el sistema ya asentado
 adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd package disable-user --user 0 com.google.android.googlequicksearchbox >/dev/null 2>&1; sleep 25
@@ -85,6 +88,7 @@ for par in "$@"; do
   ACT=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d '\r')
   adb shell am start -n "$ACT" >/dev/null 2>&1
   for k in 1 2 3 4 5 6 7 8 9; do sleep 0.4; adb exec-out screencap -p > "$OUT/$TAG-apertura$k.png"; done
+  adb logcat -d -b main,system,events | grep -E "LaunchIntro|Displayed com.saer|wm_relaunch|wm_on_create|wm_destroy|wm_create_activity|am_proc_start|am_proc_died|am_kill|MoodyCrash|START u0.*saerling|locale" | grep -E "saerling|LaunchIntro|MoodyCrash" | cut -c1-230 | tail -45
   adb get-state >/dev/null 2>&1 || { echo "::error::el emulador se cayó"; break; }
   sleep 9; shot "$TAG-portada"
   if [ -n "${ENCIMA:-}" ]; then

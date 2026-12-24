@@ -46,7 +46,7 @@ jobs:
           ram-size: 6144M
           heap-size: 576M
           cores: 4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics -change-locale es-CO
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
           script: bash scripts/ci/medir.sh salida $LISTA
       - uses: actions/upload-artifact@v4
         if: always()
