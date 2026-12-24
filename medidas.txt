@@ -1,0 +1,35 @@
+antes|apk_bytes|54398331
+antes|instalada_kb|74572
+antes|no_estaba_delante|reproductor
+antes|arranque_ms|1779 (1711 1757 1768 1779 1780 1803 1895 )
+antes|memoria_inicio_kb|152707
+antes|cpu_quieta_60s_ms|310
+antes|cuadros_quieta_60s|0
+antes|desplazar|Total frames rendered: 84
+antes|desplazar|Janky frames: 83 (98.81%)
+antes|desplazar|50th percentile: 93ms
+antes|desplazar|90th percentile: 150ms
+antes|desplazar|95th percentile: 150ms
+antes|cpu_fondo_60s_ms|50
+antes|memoria_fondo_kb|120703
+antes|servicios|1
+antes|trabajos|0
+antes|alarmas|0
+antes|cierres|1
+despues|apk_bytes|53896186
+despues|instalada_kb|74152
+despues|arranque_ms|1696 (1632 1645 1672 1696 1711 1713 1810 )
+despues|memoria_inicio_kb|167451
+despues|cpu_quieta_60s_ms|80
+despues|cuadros_quieta_60s|0
+despues|desplazar|Total frames rendered: 77
+despues|desplazar|Janky frames: 75 (97.40%)
+despues|desplazar|50th percentile: 105ms
+despues|desplazar|90th percentile: 150ms
+despues|desplazar|95th percentile: 150ms
+despues|cpu_fondo_60s_ms|70
+despues|memoria_fondo_kb|129193
+despues|servicios|1
+despues|trabajos|0
+despues|alarmas|0
+despues|cierres|0
