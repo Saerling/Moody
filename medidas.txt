@@ -1,0 +1,4 @@
+antes|apk_bytes|54398331
+antes|instalada_kb|74572
+despues|apk_bytes|53896186
+despues|instalada_kb|74160
