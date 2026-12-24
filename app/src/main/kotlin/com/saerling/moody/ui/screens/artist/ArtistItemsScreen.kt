@@ -134,7 +134,7 @@ fun ArtistItemsScreen(
 
     // "Albums" -> "twenty one pilots albums"; a page titled with the artist's own name says what it holds
     val heading = when {
-        kind == ItemsKind.Songs -> if (artistName.isNotBlank()) "Top $artistName songs" else pageTitle
+        kind == ItemsKind.Songs -> if (artistName.isNotBlank()) com.saerling.moody.i18n.dicho("Lo más oído de $artistName", "Top $artistName songs") else pageTitle
         artistName.isBlank() -> pageTitle
         pageTitle.isBlank() || pageTitle.equals(artistName, ignoreCase = true) -> "$artistName ${kind?.word.orEmpty()}"
         else -> "$artistName ${pageTitle.replaceFirstChar { it.lowercase() }}"

@@ -142,11 +142,11 @@ fun AutoPlaylistScreen(
         "uploaded" -> stringResource(R.string.uploaded_playlist)
         "downloaded" -> stringResource(R.string.offline)
         "local" -> stringResource(R.string.library_tab_local)
-        "local_liked" -> "Local liked songs"
-        "cached" -> "Cached"
-        "cached_liked" -> "Cached liked songs"
-        "songs" -> "All Songs"
-        "recently_added" -> "Recently Added"
+        "local_liked" -> com.saerling.moody.i18n.dicho("Me gusta de este celular", "Local liked songs")
+        "cached" -> com.saerling.moody.i18n.dicho("En caché", "Cached")
+        "cached_liked" -> com.saerling.moody.i18n.dicho("Me gusta en caché", "Cached liked songs")
+        "songs" -> com.saerling.moody.i18n.dicho("Todas las canciones", "All Songs")
+        "recently_added" -> com.saerling.moody.i18n.dicho("Añadido hace poco", "Recently Added")
         else -> viewModel.playlist
     }
 
@@ -461,7 +461,7 @@ fun AutoPlaylistScreen(
                                 label = { type ->
                                     when (type) {
                                         LikedSongSortType.CREATE_DATE -> stringResource(R.string.sort_by_create_date)
-                                        LikedSongSortType.IMPORT_ORDER -> "Import order"
+                                        LikedSongSortType.IMPORT_ORDER -> com.saerling.moody.i18n.dicho("Orden de importación", "Import order")
                                         LikedSongSortType.NAME -> stringResource(R.string.sort_by_name)
                                         LikedSongSortType.ARTIST -> stringResource(R.string.sort_by_artist)
                                         LikedSongSortType.PLAY_TIME -> stringResource(R.string.sort_by_play_time)

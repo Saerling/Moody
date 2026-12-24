@@ -32,8 +32,8 @@ internal object ImportNotices {
         }
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.moody_notification)
-            .setContentTitle("Import finished")
-            .setContentText("Matched $matched of $total songs")
+            .setContentTitle(com.saerling.moody.i18n.dicho("Importación lista", "Import finished"))
+            .setContentText(com.saerling.moody.i18n.dicho("Se encontraron $matched de $total canciones", "Matched $matched of $total songs"))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .build()
@@ -47,14 +47,14 @@ internal object ImportNotices {
     }
 
     private fun oneResynced(done: ImportProgress, resync: ResyncSummary): String {
-        if (resync.failed.isNotEmpty()) return "Couldn't re-sync \"${resync.playlistName}\". ${done.error.orEmpty()}".trim()
+        if (resync.failed.isNotEmpty()) return com.saerling.moody.i18n.dicho("No se pudo volver a sincronizar «${resync.playlistName}». ${done.error.orEmpty()}", "Couldn't re-sync \"${resync.playlistName}\". ${done.error.orEmpty()}").trim()
         val missing = done.unmatched.size
         val result = when {
             resync.added > 0 && missing > 0 ->
-                "Added ${newSongs(resync.added)} to \"${resync.playlistName}\". $missing more couldn't be found on YouTube Music"
-            resync.added > 0 -> "Added ${newSongs(resync.added)} to \"${resync.playlistName}\""
-            missing > 0 -> "Couldn't find the ${newSongs(missing)} on YouTube Music"
-            else -> "\"${resync.playlistName}\" is up to date"
+                com.saerling.moody.i18n.dicho("${newSongs(resync.added)} en «${resync.playlistName}». Otras $missing no están en YouTube Music", "Added ${newSongs(resync.added)} to \"${resync.playlistName}\". $missing more couldn't be found on YouTube Music")
+            resync.added > 0 -> com.saerling.moody.i18n.dicho("${newSongs(resync.added)} en «${resync.playlistName}»", "Added ${newSongs(resync.added)} to \"${resync.playlistName}\"")
+            missing > 0 -> com.saerling.moody.i18n.dicho("No se encontró en YouTube Music: ${newSongs(missing)}", "Couldn't find the ${newSongs(missing)} on YouTube Music")
+            else -> com.saerling.moody.i18n.dicho("«${resync.playlistName}» está al día", "\"${resync.playlistName}\" is up to date")
         }
         return listOfNotNull(result, resync.note).joinToString(". ")
     }
@@ -62,12 +62,12 @@ internal object ImportNotices {
     private fun manyResynced(done: ImportProgress, resync: ResyncSummary): String {
         val read = resync.playlists - resync.failed.size
         val result = when {
-            resync.added > 0 -> "Added ${newSongs(resync.added)} to ${playlists(resync.playlistsChanged)}"
-            done.unmatched.isNotEmpty() -> "Couldn't find the ${newSongs(done.unmatched.size)} on YouTube Music"
-            read > 0 -> if (read == 1) "Your imported playlist is up to date" else "Your $read imported playlists are up to date"
+            resync.added > 0 -> com.saerling.moody.i18n.dicho("${newSongs(resync.added)} en ${playlists(resync.playlistsChanged)}", "Added ${newSongs(resync.added)} to ${playlists(resync.playlistsChanged)}")
+            done.unmatched.isNotEmpty() -> com.saerling.moody.i18n.dicho("No se encontró en YouTube Music: ${newSongs(done.unmatched.size)}", "Couldn't find the ${newSongs(done.unmatched.size)} on YouTube Music")
+            read > 0 -> if (read == 1) com.saerling.moody.i18n.dicho("Tu lista importada está al día", "Your imported playlist is up to date") else com.saerling.moody.i18n.dicho("Tus $read listas importadas están al día", "Your $read imported playlists are up to date")
             else -> null
         }
-        val failed = resync.failed.takeIf { it.isNotEmpty() }?.let { "Couldn't re-sync ${it.joinToString(", ")}" }
+        val failed = resync.failed.takeIf { it.isNotEmpty() }?.let { com.saerling.moody.i18n.dicho("No se sincronizó: ${it.joinToString(", ")}", "Couldn't re-sync ${it.joinToString(", ")}") }
         return listOfNotNull(result, failed).joinToString(". ")
     }
 
@@ -76,7 +76,7 @@ internal object ImportNotices {
         Handler(Looper.getMainLooper()).post { Toast.makeText(context, text, Toast.LENGTH_LONG).show() }
     }
 
-    private fun newSongs(count: Int) = if (count == 1) "1 new song" else "$count new songs"
+    private fun newSongs(count: Int) = if (count == 1) com.saerling.moody.i18n.dicho("1 canción nueva", "1 new song") else com.saerling.moody.i18n.dicho("$count canciones nuevas", "$count new songs")
 
-    private fun playlists(count: Int) = if (count == 1) "1 playlist" else "$count playlists"
+    private fun playlists(count: Int) = if (count == 1) com.saerling.moody.i18n.dicho("1 lista", "1 playlist") else com.saerling.moody.i18n.dicho("$count listas", "$count playlists")
 }

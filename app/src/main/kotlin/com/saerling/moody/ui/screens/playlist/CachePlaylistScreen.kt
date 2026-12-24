@@ -154,7 +154,7 @@ fun CachePlaylistScreen(
         onShuffleClick = { play(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search cached songs",
+        searchPlaceholder = com.saerling.moody.i18n.dicho("Buscar en caché", "Search cached songs"),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
         creator = "Moody",

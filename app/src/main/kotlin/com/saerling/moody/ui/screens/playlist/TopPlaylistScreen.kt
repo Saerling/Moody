@@ -164,7 +164,7 @@ fun TopPlaylistScreen(
         onShuffleClick = { play(shuffled = true) },
         query = query,
         onQueryChange = { query = it },
-        searchPlaceholder = "Search your top songs",
+        searchPlaceholder = com.saerling.moody.i18n.dicho("Buscar en tus más oídas", "Search your top songs"),
         onBackClick = { navController.navigateUp() },
         onBackLongClick = { navController.backToMain() },
         creator = "Moody",

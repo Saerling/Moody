@@ -150,7 +150,7 @@ object LinkImporter {
 
         val warnings = buildList {
             if (type == "playlist" && tracks.size >= SPOTIFY_EMBED_LIMIT) {
-                add("Spotify only shares the first $SPOTIFY_EMBED_LIMIT songs of a playlist through links. For the whole playlist, use the TuneMyMusic CSV option.")
+                add(com.saerling.moody.i18n.dicho("Spotify solo comparte por enlace las primeras $SPOTIFY_EMBED_LIMIT canciones de una lista. Para traerla completa, usa el CSV de TuneMyMusic.", "Spotify only shares the first $SPOTIFY_EMBED_LIMIT songs of a playlist through links. For the whole playlist, use the TuneMyMusic CSV option."))
             }
         }
         val cover = (entity.path("coverArt", "sources") as? JsonArray).orEmpty()
@@ -214,7 +214,7 @@ object LinkImporter {
 
         val warnings = buildList {
             if (declaredCount != null && declaredCount > tracks.size) {
-                add("Apple Music's page only listed ${tracks.size} of $declaredCount songs. For the whole playlist, use the TuneMyMusic CSV option.")
+                add(com.saerling.moody.i18n.dicho("La página de Apple Music solo mostró ${tracks.size} de $declaredCount canciones. Para traer la lista completa, usa el CSV de TuneMyMusic.", "Apple Music's page only listed ${tracks.size} of $declaredCount songs. For the whole playlist, use the TuneMyMusic CSV option."))
             }
         }
         // a template: {w}x{h}, and {c}/{f} for crop and format

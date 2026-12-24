@@ -82,7 +82,7 @@ fun UpdatePromptSheet(
         } else {
             needsPermission = true
             readyToInstall = true
-            error = "Allow \"Install unknown apps\" for Moody, then tap Install here again."
+            error = com.saerling.moody.i18n.dicho("Permite que Moody instale apps y toca Instalar aquí otra vez.", "Allow \"Install unknown apps\" for Moody, then tap Install here again.")
         }
     }
 
@@ -122,7 +122,7 @@ fun UpdatePromptSheet(
             Spacer(modifier = Modifier.height(18.dp))
 
             Text(
-                text = if (userName.isBlank()) "Update available!" else "Update available, $userName!",
+                text = if (userName.isBlank()) com.saerling.moody.i18n.dicho("Hay una versión nueva", "Update available!") else com.saerling.moody.i18n.dicho("Hay una versión nueva, $userName", "Update available, $userName!"),
                 color = Color.White,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
@@ -209,11 +209,11 @@ fun UpdatePromptSheet(
                 enabled = !downloading && release.apkUrl != null,
                 progress = animatedProgress,
                 label = when {
-                    downloading -> "Downloading… ${(animatedProgress * 100).toInt()}%"
-                    release.apkUrl == null -> "No APK in this release"
-                    needsPermission -> "Install here"
-                    readyToInstall -> "Install here"
-                    else -> "Install here"
+                    downloading -> com.saerling.moody.i18n.dicho("Descargando… ${(animatedProgress * 100).toInt()} %", "Downloading… ${(animatedProgress * 100).toInt()}%")
+                    release.apkUrl == null -> com.saerling.moody.i18n.dicho("Esta versión no trae descarga", "No APK in this release")
+                    needsPermission -> com.saerling.moody.i18n.dicho("Instalar aquí", "Install here")
+                    readyToInstall -> com.saerling.moody.i18n.dicho("Instalar aquí", "Install here")
+                    else -> com.saerling.moody.i18n.dicho("Instalar aquí", "Install here")
                 },
                 dimmed = release.apkUrl == null,
                 onClick = {
@@ -230,7 +230,7 @@ fun UpdatePromptSheet(
                             downloading = false
                             result.fold(
                                 onSuccess = { startInstall(it) },
-                                onFailure = { error = it.message ?: "Download failed" },
+                                onFailure = { error = it.message ?: com.saerling.moody.i18n.dicho("No se pudo descargar", "Download failed") },
                             )
                         }
                     }
@@ -250,7 +250,7 @@ fun UpdatePromptSheet(
 
             PromptButton(
                 enabled = !downloading,
-                label = "no thanks remind me in 24 hour",
+                label = com.saerling.moody.i18n.dicho("Ahora no, recuérdame mañana", "no thanks remind me in 24 hour"),
                 dimmed = downloading,
                 onClick = onSnooze,
             )

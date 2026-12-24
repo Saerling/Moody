@@ -99,7 +99,7 @@ class LibraryImportViewModel @Inject constructor(
             LocalFolders.scan(context, tree)
         }
         if (scanned == null) {
-            TopToaster.show("Couldn't keep access to that folder. Try picking it again.", iconRes = R.drawable.library_music)
+            TopToaster.show(com.saerling.moody.i18n.dicho("No se pudo guardar el acceso a esa carpeta. Escógela otra vez.", "Couldn't keep access to that folder. Try picking it again."), iconRes = R.drawable.library_music)
             return false
         }
         // picking a folder again also brings the lyrics and covers beside its songs to the ones already in
@@ -140,7 +140,7 @@ class LibraryImportViewModel @Inject constructor(
             return false
         }
         if (!localImport.importFolderFiles(files)) {
-            TopToaster.show("An import is still running. Try again once it's done.", iconRes = R.drawable.library_music)
+            TopToaster.show(com.saerling.moody.i18n.dicho("Todavía hay una importación en curso. Vuelve a intentarlo cuando termine.", "An import is still running. Try again once it's done."), iconRes = R.drawable.library_music)
             return false
         }
         return true

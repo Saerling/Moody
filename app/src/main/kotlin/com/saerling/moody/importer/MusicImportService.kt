@@ -69,7 +69,7 @@ class MusicImportService @Inject constructor(
             } catch (e: Exception) {
                 Timber.e(e, "Import failed")
                 _progress.update {
-                    it.copy(isRunning = false, isDone = true, currentLabel = "", error = e.message ?: "Import failed")
+                    it.copy(isRunning = false, isDone = true, currentLabel = "", error = e.message ?: com.saerling.moody.i18n.dicho("No se pudo importar", "Import failed"))
                 }
             } finally {
                 steps.sessionId?.let { database.deleteImportSessionIfEmpty(it) }
@@ -159,7 +159,7 @@ class MusicImportService @Inject constructor(
             val reason = when (e) {
                 is LinkImportException, is AccountImportException -> e.message
                 else -> null
-            } ?: "Check your connection and try again."
+            } ?: com.saerling.moody.i18n.dicho("Revisa tu conexión y vuelve a intentarlo.", "Check your connection and try again.")
             _progress.update { progress ->
                 progress.copy(
                     error = reason,

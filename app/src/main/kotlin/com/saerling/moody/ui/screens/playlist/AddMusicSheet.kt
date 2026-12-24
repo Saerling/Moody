@@ -86,9 +86,9 @@ fun PopupSheetState.showAddMusicSheet(playlistId: String, startInLibrary: Boolea
             SheetPillButton(
                 text = when {
                     picks.saving -> "Adding…"
-                    count == 0 -> "Done"
-                    count == 1 -> "Add 1 song"
-                    else -> "Add $count songs"
+                    count == 0 -> com.saerling.moody.i18n.dicho("Listo", "Done")
+                    count == 1 -> com.saerling.moody.i18n.dicho("Agregar 1 canción", "Add 1 song")
+                    else -> com.saerling.moody.i18n.dicho("Agregar $count canciones", "Add $count songs")
                 },
                 enabled = !picks.saving,
                 onClick = {
@@ -274,7 +274,7 @@ private fun LazyListScope.searchResults(
             onlineSongRows("online", online, added, picks)
         }
         results.onlineFailed -> item(key = "online-failed") {
-            SheetNote("Couldn't search online. Check your connection and try again.")
+            SheetNote(com.saerling.moody.i18n.dicho("No se pudo buscar en internet. Revisa tu conexión y vuelve a intentarlo.", "Couldn't search online. Check your connection and try again."))
         }
         results.library.isEmpty() -> item(key = "nothing") {
             SheetNote("Nothing found for “${results.query}”.")
@@ -291,10 +291,10 @@ private fun LazyListScope.suggestedSongs(
         suggestions == null -> item(key = "suggested-bones") { PickRowBones() }
         suggestions.isNotEmpty() -> onlineSongRows("suggested", suggestions, inPlaylist.orEmpty(), picks)
         inPlaylist?.isEmpty() == true -> item(key = "suggested-empty") {
-            SheetNote("Add a few songs first and we'll suggest more that fit.")
+            SheetNote(com.saerling.moody.i18n.dicho("Agrega unas canciones y te sugiero más que vayan bien.", "Add a few songs first and we'll suggest more that fit."))
         }
         else -> item(key = "suggested-failed") {
-            SheetNote("No suggestions right now. Check your connection, or search for a song above.")
+            SheetNote(com.saerling.moody.i18n.dicho("No hay sugerencias por ahora. Revisa tu conexión o busca una canción arriba.", "No suggestions right now. Check your connection, or search for a song above."))
         }
     }
 }
@@ -303,7 +303,7 @@ private fun LazyListScope.librarySongs(library: List<Song>?, added: Set<String>,
     when {
         library == null -> item(key = "library-bones") { PickRowBones() }
         library.isEmpty() -> item(key = "library-empty") {
-            SheetNote("Your library is empty. Search above to find any song.")
+            SheetNote(com.saerling.moody.i18n.dicho("Tu biblioteca está vacía. Busca arriba cualquier canción.", "Your library is empty. Search above to find any song."))
         }
         else -> librarySongRows("library", library, added, picks)
     }

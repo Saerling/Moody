@@ -614,7 +614,7 @@ private fun ReleaseCard(
                     Spacer(Modifier.width(4.dp))
                     CircleAction(
                         icon = if (saved) R.drawable.library_add_check else R.drawable.add,
-                        contentDescription = if (saved) "In your library" else "Add to library",
+                        contentDescription = if (saved) com.saerling.moody.i18n.dicho("En tu biblioteca", "In your library") else com.saerling.moody.i18n.dicho("Agregar a la biblioteca", "Add to library"),
                         onClick = onSave,
                     )
                 }

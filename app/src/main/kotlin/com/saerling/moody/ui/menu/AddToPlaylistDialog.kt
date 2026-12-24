@@ -97,9 +97,9 @@ internal fun announceAddedToPlaylist(
                         context.getString(R.string.pc_added_many, ids.size, name)
                     }
                 } else if (ids.size == 1) {
-                    "Added ${first?.title ?: "song"} to $name"
+                    com.saerling.moody.i18n.dicho("Agregada a $name: ${first?.title.orEmpty()}", "Added ${first?.title ?: "song"} to $name")
                 } else {
-                    "Added ${ids.size} songs to $name"
+                    com.saerling.moody.i18n.dicho("${ids.size} canciones agregadas a $name", "Added ${ids.size} songs to $name")
                 },
             thumbnail = first?.thumbnailUrl,
             iconRes = R.drawable.playlist_add,

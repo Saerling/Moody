@@ -102,7 +102,7 @@ fun ComingSoonScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "$sectionTitle is still a work in progress.",
+                    text = com.saerling.moody.i18n.dicho("$sectionTitle todavía está en camino.", "$sectionTitle is still a work in progress."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                 )

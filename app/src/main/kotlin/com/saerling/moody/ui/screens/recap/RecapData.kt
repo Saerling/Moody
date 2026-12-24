@@ -195,7 +195,7 @@ internal object RecapRepository {
             return RecapSong(
                 id = id,
                 title = song.song.title,
-                artistName = song.artists.joinToString(", ") { it.name }.ifBlank { song.song.albumName ?: "Unknown artist" },
+                artistName = song.artists.joinToString(", ") { it.name }.ifBlank { song.song.albumName ?: com.saerling.moody.i18n.dicho("Artista desconocido", "Unknown artist") },
                 artistThumbnailUrl = song.artists.firstNotNullOfOrNull { it.thumbnailUrl },
                 thumbnailUrl = song.song.thumbnailUrl,
                 playTimeMs = acc.ms,

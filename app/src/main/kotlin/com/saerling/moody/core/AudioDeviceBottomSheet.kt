@@ -1137,7 +1137,7 @@ private fun AudioDeviceRow(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.VolumeUp,
-                        contentDescription = "Volume level",
+                        contentDescription = com.saerling.moody.i18n.dicho("Volumen", "Volume level"),
                         tint = onContainer,
                         modifier = Modifier.size(14.dp)
                     )

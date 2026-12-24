@@ -65,9 +65,9 @@ object TransferRestore {
         note ?: return null
         val missing = note.optInt("missingLocal")
         return if (missing > 0) {
-            "Welcome back! Your library is here, but $missing local ${if (missing == 1) "song wasn't" else "songs weren't"} found on this phone."
+            com.saerling.moody.i18n.dicho("Tu biblioteca ya está aquí. Canciones del celular anterior que no están en este: $missing.", "Welcome back! Your library is here, but $missing local songs weren't found on this phone.")
         } else {
-            "Welcome back! Your whole library is here."
+            com.saerling.moody.i18n.dicho("Tu biblioteca completa ya está aquí.", "Welcome back! Your whole library is here.")
         }
     }
 

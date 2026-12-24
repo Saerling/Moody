@@ -154,7 +154,7 @@ class PlaylistResync @Inject constructor(
         val parsed = LinkImporter.fetch(link)
         val tracks = parsed.playlists.values.firstOrNull().orEmpty()
         val note = if (source == ImportSource.SPOTIFY && tracks.size >= LinkImporter.SPOTIFY_EMBED_LIMIT) {
-            "Spotify only shares a playlist's first ${LinkImporter.SPOTIFY_EMBED_LIMIT} songs by link. Re-sync again to sign in and check the rest."
+            com.saerling.moody.i18n.dicho("Spotify solo comparte por enlace las primeras ${LinkImporter.SPOTIFY_EMBED_LIMIT} canciones. Sincroniza otra vez para iniciar sesión y revisar el resto.", "Spotify only shares a playlist's first ${LinkImporter.SPOTIFY_EMBED_LIMIT} songs by link. Re-sync again to sign in and check the rest.")
         } else {
             parsed.warnings.firstOrNull()
         }
@@ -193,7 +193,7 @@ class PlaylistResync @Inject constructor(
     }
 
     private companion object {
-        const val NOT_IMPORTED = "This playlist didn't come from a music service, so there's nothing to re-sync."
-        const val BUSY = "An import is still running. Try again once it's done."
+        val NOT_IMPORTED get() = com.saerling.moody.i18n.dicho("Esta lista no vino de un servicio de música, así que no hay nada que sincronizar.", "This playlist didn't come from a music service, so there's nothing to re-sync.")
+        val BUSY get() = com.saerling.moody.i18n.dicho("Todavía hay una importación en curso. Vuelve a intentarlo cuando termine.", "An import is still running. Try again once it's done.")
     }
 }

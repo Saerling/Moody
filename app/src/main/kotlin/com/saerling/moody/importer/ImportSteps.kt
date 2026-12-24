@@ -67,7 +67,7 @@ internal class ImportSteps(
     }
 
     private suspend fun importLiked(matcher: TrackMatcher, tracks: List<ImportedTrack>, mirror: Boolean) {
-        val matched = matchAll(matcher, tracks, playlistName = null, label = "Liked songs").distinctBy { it.item.id }
+        val matched = matchAll(matcher, tracks, playlistName = null, label = com.saerling.moody.i18n.dicho("Canciones que te gustan", "Liked songs")).distinctBy { it.item.id }
         if (matched.isEmpty()) return
 
         database.withTransaction {
@@ -91,7 +91,7 @@ internal class ImportSteps(
         // remembered either way: a like that fails now (or before signing in) goes up on the next sync
         PendingYouTubeLikes.add(context, newlyLiked)
         if (mirror && newlyLiked.isNotEmpty()) {
-            progress.update { it.copy(currentLabel = "Liking songs on YouTube") }
+            progress.update { it.copy(currentLabel = com.saerling.moody.i18n.dicho("Marcando tus me gusta en YouTube", "Liking songs on YouTube")) }
             val pushed = mutableListOf<String>()
             newlyLiked.forEach { id ->
                 coroutineContext.ensureActive()
@@ -100,14 +100,14 @@ internal class ImportSteps(
             }
             PendingYouTubeLikes.remove(context, pushed)
             if (pushed.size < newlyLiked.size) {
-                progress.update { it.copy(youtubeFailures = it.youtubeFailures + "Liked songs (${newlyLiked.size - pushed.size} will retry on next sync)") }
+                progress.update { it.copy(youtubeFailures = it.youtubeFailures + com.saerling.moody.i18n.dicho("Canciones que te gustan (${newlyLiked.size - pushed.size} se reintentan la próxima vez)", "Liked songs (${newlyLiked.size - pushed.size} will retry on next sync)")) }
             }
         }
     }
 
     /** an account's whole song library: into the library's songs, and nowhere else */
     private suspend fun importLibrarySongs(matcher: TrackMatcher, tracks: List<ImportedTrack>) {
-        val matched = matchAll(matcher, tracks, playlistName = null, label = "Library songs").distinctBy { it.item.id }
+        val matched = matchAll(matcher, tracks, playlistName = null, label = com.saerling.moody.i18n.dicho("Canciones de la biblioteca", "Library songs")).distinctBy { it.item.id }
         if (matched.isEmpty()) return
         database.withTransaction {
             matched.forEach { insert(it.item.toMediaMetadata()) }
@@ -221,7 +221,7 @@ internal class ImportSteps(
         // already linked to youtube: keep both sides in step
         val browseId = playlist.browseId
         if (browseId != null && signedIn && added.isNotEmpty()) {
-            progress.update { it.copy(currentLabel = "Adding to \"${playlist.name}\" on YouTube") }
+            progress.update { it.copy(currentLabel = com.saerling.moody.i18n.dicho("Agregando a «${playlist.name}» en YouTube", "Adding to \"${playlist.name}\" on YouTube")) }
             YouTube.addVideosToPlaylist(browseId, added).onFailure {
                 progress.update { p -> p.copy(youtubeFailures = p.youtubeFailures + playlist.name) }
             }

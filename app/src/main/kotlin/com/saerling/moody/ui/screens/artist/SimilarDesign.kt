@@ -158,9 +158,9 @@ internal fun SimilarPage(
     groups: SimilarGroups?,
     deepLoading: Boolean,
     artistsTitle: String,
-    playlistsTitle: String = "Featured Playlist",
-    songsTitle: String = "Featured songs",
-    albumsTitle: String = "New from them",
+    playlistsTitle: String = com.saerling.moody.i18n.dicho("Listas destacadas", "Featured Playlist"),
+    songsTitle: String = com.saerling.moody.i18n.dicho("Canciones destacadas", "Featured songs"),
+    albumsTitle: String = com.saerling.moody.i18n.dicho("Lo nuevo de ellos", "New from them"),
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val menuState = LocalMenuState.current
@@ -488,7 +488,7 @@ internal fun StartOfTheLine(modifier: Modifier = Modifier) {
     ) {
         ReceiptLine()
         Text(
-            text = "START OF THE LINE",
+            text = com.saerling.moody.i18n.dicho("Aquí empieza", "START OF THE LINE"),
             style = ReceiptCenterStyle,
             color = Color.White.copy(alpha = 0.78f),
             maxLines = 1,

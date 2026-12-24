@@ -68,7 +68,7 @@ class AccountImportSession(
         AccountService.YOUTUBE_MUSIC -> null
     }
 
-    private val _state = MutableStateFlow<AccountImportState>(AccountImportState.Loading("Getting ready…"))
+    private val _state = MutableStateFlow<AccountImportState>(AccountImportState.Loading(com.saerling.moody.i18n.dicho("Preparando todo…", "Getting ready…")))
     val state: StateFlow<AccountImportState> = _state.asStateFlow()
 
     /** What the user picked, read and ready to import. */
@@ -206,7 +206,7 @@ class AccountImportSession(
 
     private suspend fun loadPlaylists() {
         val lib = library ?: return
-        _state.value = AccountImportState.Loading("Reading your ${service.label} library…")
+        _state.value = AccountImportState.Loading(com.saerling.moody.i18n.dicho("Leyendo tu biblioteca de ${service.label}…", "Reading your ${service.label} library…"))
         try {
             val playlists = lib.playlists()
             val choosing = AccountImportState.Choosing(lib.accountName, playlists, emptySet())
@@ -218,7 +218,7 @@ class AccountImportSession(
             _state.value = AccountImportState.Failed("Couldn't read your ${service.label} library.", signedOut = false)
         } catch (e: AccountImportException) {
             if (e.signedOut) library = null
-            _state.value = AccountImportState.Failed(e.message ?: "Couldn't read your library.", e.signedOut)
+            _state.value = AccountImportState.Failed(e.message ?: com.saerling.moody.i18n.dicho("No se pudo leer tu biblioteca.", "Couldn't read your library."), e.signedOut)
         } catch (e: Exception) {
             Timber.e(e, "${service.label} library read failed")
             _state.value = AccountImportState.Failed("Couldn't read your ${service.label} library.", signedOut = false)
@@ -296,7 +296,7 @@ class AccountImportSession(
 
             if (signedOut) {
                 library = null
-                _state.value = AccountImportState.Failed("${service.label} signed you out while reading. Sign in again.", signedOut = true)
+                _state.value = AccountImportState.Failed(com.saerling.moody.i18n.dicho("${service.label} cerró tu sesión mientras leía. Inicia sesión otra vez.", "${service.label} signed you out while reading. Sign in again."), signedOut = true)
                 return@launch
             }
             _state.value = lastChoosing ?: choosing
@@ -352,13 +352,13 @@ class AccountImportSession(
         } catch (e: CancellationException) {
             currentCoroutineContext().ensureActive()
             Timber.w(e, "${service.label} re-sync read was cut short")
-            _state.value = AccountImportState.Failed("Couldn't read your playlists on ${service.label}.", signedOut = false)
+            _state.value = AccountImportState.Failed(com.saerling.moody.i18n.dicho("No se pudieron leer tus listas de ${service.label}.", "Couldn't read your playlists on ${service.label}."), signedOut = false)
         } catch (e: AccountImportException) {
             if (e.signedOut) library = null
-            _state.value = AccountImportState.Failed(e.message ?: "Couldn't read your playlists.", e.signedOut)
+            _state.value = AccountImportState.Failed(e.message ?: com.saerling.moody.i18n.dicho("No se pudieron leer tus listas.", "Couldn't read your playlists."), e.signedOut)
         } catch (e: Exception) {
             Timber.e(e, "${service.label} re-sync read failed")
-            _state.value = AccountImportState.Failed("Couldn't read your playlists on ${service.label}.", signedOut = false)
+            _state.value = AccountImportState.Failed(com.saerling.moody.i18n.dicho("No se pudieron leer tus listas de ${service.label}.", "Couldn't read your playlists on ${service.label}."), signedOut = false)
         }
     }
 

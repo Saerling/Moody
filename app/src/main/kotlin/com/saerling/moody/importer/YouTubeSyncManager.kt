@@ -66,26 +66,26 @@ class YouTubeSyncManager @Inject constructor(
         scope.launch { _state.value = _state.value.copy(canUndo = SyncUndo.canUndo(context)) }
     }
 
-    fun syncNow() = launchTask("Syncing with YouTube…") {
+    fun syncNow() = launchTask(com.saerling.moody.i18n.dicho("Sincronizando con YouTube…", "Syncing with YouTube…")) {
         requireSignedIn()
         context.dataStore.edit { it[YtSyncHoldKey] = false }
         syncUtils.performFullSyncSuspend(manual = true)
         if (context.dataStore.get(YtPullHistoryKey, false)) {
-            setLabel("Copying YouTube history…")
+            setLabel(com.saerling.moody.i18n.dicho("Copiando el historial de YouTube…", "Copying YouTube history…"))
             val copied = pullHistory()
-            "Synced. $copied ${if (copied == 1) "play" else "plays"} copied from YouTube history."
+            com.saerling.moody.i18n.dicho("Listo. Reproducciones copiadas de tu historial de YouTube: $copied.", "Synced. $copied plays copied from YouTube history.")
         } else {
-            "Synced your likes, library and playlists."
+            com.saerling.moody.i18n.dicho("Tus me gusta, tu biblioteca y tus listas quedaron al día.", "Synced your likes, library and playlists.")
         }
     }
 
-    fun pullHistoryNow() = launchTask("Copying YouTube history…") {
+    fun pullHistoryNow() = launchTask(com.saerling.moody.i18n.dicho("Copiando el historial de YouTube…", "Copying YouTube history…")) {
         requireSignedIn()
         val copied = pullHistory()
-        if (copied == 0) "Nothing new in your YouTube history." else "$copied ${if (copied == 1) "play" else "plays"} copied from YouTube history."
+        if (copied == 0) com.saerling.moody.i18n.dicho("No hay nada nuevo en tu historial de YouTube.", "Nothing new in your YouTube history.") else com.saerling.moody.i18n.dicho("Reproducciones copiadas de tu historial de YouTube: $copied.", "$copied plays copied from YouTube history.")
     }
 
-    fun undoLastSync(withYouTube: Boolean) = launchTask("Undoing the last sync…") {
+    fun undoLastSync(withYouTube: Boolean) = launchTask(com.saerling.moody.i18n.dicho("Deshaciendo la última sincronización…", "Undoing the last sync…")) {
         if (!SyncUndo.canUndo(context)) return@launchTask context.getString(R.string.yt_sync_undo_nothing)
         if (withYouTube) requireSignedIn()
         val failed = SyncUndo.undo(context, database, withYouTube)
@@ -96,7 +96,7 @@ class YouTubeSyncManager @Inject constructor(
         }
     }
 
-    fun uploadLocalPlaylists() = launchTask("Creating playlists on YouTube…") {
+    fun uploadLocalPlaylists() = launchTask(com.saerling.moody.i18n.dicho("Creando tus listas en YouTube…", "Creating playlists on YouTube…")) {
         requireSignedIn()
         val keepOffYouTube = context.dataStore.get(YtExcludeImportsKey, false)
         val locals = database.playlistsByNameAsc().first().filter {
@@ -147,7 +147,7 @@ class YouTubeSyncManager @Inject constructor(
                 message = e.message
             } catch (e: Exception) {
                 Timber.e(e, "YouTube sync task failed")
-                message = "Something went wrong: ${e.message ?: e.javaClass.simpleName}"
+                message = com.saerling.moody.i18n.dicho("Algo falló: ${e.message ?: e.javaClass.simpleName}", "Something went wrong: ${e.message ?: e.javaClass.simpleName}")
             } finally {
                 _state.value = YtSyncState(running = false, message = message, canUndo = SyncUndo.canUndo(context))
             }

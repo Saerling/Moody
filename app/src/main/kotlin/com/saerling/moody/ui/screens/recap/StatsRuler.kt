@@ -140,7 +140,7 @@ internal fun StatsRuler(
         modifier = modifier
             .fillMaxWidth()
             .height(RulerHeight)
-            .semantics { contentDescription = "Showing ${labelOf(selected)}. Drag to pick another." }
+            .semantics { contentDescription = com.saerling.moody.i18n.dicho("Muestra ${labelOf(selected)}. Arrastra para escoger otra.", "Showing ${labelOf(selected)}. Drag to pick another.") }
             .pointerInput(items) {
                 val tracker = VelocityTracker()
                 detectHorizontalDragGestures(

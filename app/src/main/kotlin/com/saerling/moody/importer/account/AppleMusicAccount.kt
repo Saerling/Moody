@@ -69,7 +69,7 @@ private class AppleMusicLibrary(private val headers: Map<String, String>) : Acco
                 id = id,
                 name = name,
                 trackCount = null,
-                subtitle = if (isFavorites) "Imports as Liked songs" else null,
+                subtitle = if (isFavorites) com.saerling.moody.i18n.dicho("Entra como Canciones que me gustan", "Imports as Liked songs") else null,
                 isLiked = isFavorites,
                 coverUrl = attributes?.get("artwork").obj()?.string("url")?.let(::artworkUrl),
             )
@@ -83,7 +83,7 @@ private class AppleMusicLibrary(private val headers: Map<String, String>) : Acco
                 id = LIBRARY_SONGS_ID,
                 name = "Library songs",
                 trackCount = null,
-                subtitle = "Every song in your library, into Library → Songs",
+                subtitle = com.saerling.moody.i18n.dicho("Todas las canciones de tu biblioteca, a Biblioteca, Canciones", "Every song in your library, into Library → Songs"),
                 isLibrary = true,
             ),
         )

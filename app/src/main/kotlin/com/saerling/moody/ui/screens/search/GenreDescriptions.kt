@@ -105,6 +105,8 @@ private val Descriptions: Map<String, String> = mapOf(
 
 fun genreDescription(title: String): String {
     if (title.isBlank()) return ""
+    // las reseñas largas solo están en inglés: en español, una línea que diga qué hay aquí
+    if (java.util.Locale.getDefault().language == "es") return "Listas, álbumes y artistas de $title."
     val key = title.lowercase()
         .replace("&amp;", "&")
         .replace("-", " ")

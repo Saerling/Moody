@@ -108,8 +108,8 @@ fun ArtistAlbumsScreen(
     ) {
         item(key = "header", contentType = "header") {
             ArtistSubpageHeader(
-                title = if (name.isNotBlank()) "$name albums" else "Albums",
-                subtitle = "${albums.size} in your library",
+                title = if (name.isNotBlank()) com.saerling.moody.i18n.dicho("Álbumes de $name", "$name albums") else com.saerling.moody.i18n.dicho("Álbumes", "Albums"),
+                subtitle = com.saerling.moody.i18n.dicho("${albums.size} en tu biblioteca", "${albums.size} in your library"),
                 isGrid = isGrid,
                 onGridChange = { isGrid = it },
             )
