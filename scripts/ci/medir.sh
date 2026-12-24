@@ -77,9 +77,9 @@ for par in "$@"; do
   rm -f "$OUT"/moody.db*; arregla
   ACT=$(adb shell cmd package resolve-activity --brief $PKG | tail -1 | tr -d '\r')
   adb shell am start -n "$ACT" >/dev/null 2>&1
-  for k in 1 2 3; do sleep 0.6; adb exec-out screencap -p > "$OUT/$TAG-apertura$k.png"; done
+  for k in 1 2 3 4 5 6 7 8 9; do sleep 0.4; adb exec-out screencap -p > "$OUT/$TAG-apertura$k.png"; done
   adb get-state >/dev/null 2>&1 || { echo "::error::el emulador se cayó"; break; }
-  sleep 12; shot "$TAG-portada"
+  sleep 9; shot "$TAG-portada"
   shot "$TAG-inicio"
   adb shell input swipe 540 1700 540 500 500; sleep 3; shot "$TAG-inicio2"
   adb shell input swipe 540 1700 540 500 500; sleep 3; shot "$TAG-inicio3"
@@ -92,6 +92,8 @@ for par in "$@"; do
   adb shell input swipe 540 500 540 1900 300; sleep 2; adb shell input swipe 540 1700 540 900 400; sleep 2; ui
   # una canción de muestra: se toca su fila y luego el reproductor pequeño
   T=1 tap 'Tu biblioteca|Biblioteca|Your Library|Library'; sleep 4; ui
+  # la misma canción desde el inicio en todas las versiones, para medirlas en el mismo estado
+  delante inicio; T=1 tap 'Inicio|Home'; sleep 3; for n in 1 2 3; do ui; T=1 tap 'Volver a pie' && break; adb shell input swipe 540 1500 540 900 400; sleep 2; done; sleep 6; shot "$TAG-toca"
   delante canciones; T=1 tap 'Tu biblioteca|Biblioteca|Your Library|Library'; sleep 3; ui
   tap 'Canciones|Songs' && sleep 5 && shot "$TAG-canciones"
   tap 'Tarde larga|Calle vacía|Volver a pie' && sleep 6 && shot "$TAG-sonando"
