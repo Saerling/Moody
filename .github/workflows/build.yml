@@ -9,6 +9,7 @@ on:
       - 'fastlane/**'
       - 'scripts/ci/**'
       - '.github/workflows/medir.yml'
+      - '.github/workflows/encima.yml'
       - '.github/workflows/diagnostico.yml'
       - 'assets/**'
       - '.github/**/*.md'
