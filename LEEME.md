@@ -4,7 +4,7 @@ Reproductor de música para Android con fuentes en línea y locales, biblioteca,
 
 ## Módulos
 
-Moody incluye módulos para Spotify, Apple Music, JioSaavn y Monochrome. También puedes instalar módulos compatibles desde **Ajustes → Módulos**. La guía breve está en [docs/modules](docs/modules).
+Moody incluye módulos para Spotify, Apple Music, JioSaavn, Monochrome y Navidrome (tu propio servidor). También puedes instalar módulos compatibles desde **Ajustes → Módulos**. La guía breve está en [docs/modules](docs/modules).
 
 ## Descargar
 

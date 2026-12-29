@@ -31,6 +31,10 @@ object LocalArtwork {
         Uri.fromFile(file).toString()
     }.getOrNull()
 
+    /** the cover already kept under [songId], null when there's none */
+    fun saved(context: Context, songId: String): String? =
+        File(File(context.filesDir, FOLDER), "${songId.replace(UnsafeInName, "_")}.jpg").takeIf { it.length() > 0 }?.let { Uri.fromFile(it).toString() }
+
     /** true for a cover file on this phone that is gone, or that sits where it could vanish */
     fun needsRepair(context: Context, thumbnailUrl: String?): Boolean {
         val uri = thumbnailUrl?.toUri() ?: return false
@@ -80,7 +84,8 @@ object LocalArtwork {
     }
 
     private fun readFromFile(context: Context, songId: String, localUri: String?): String? {
-        val uri = localUri?.toUri() ?: return null
+        // a song on the listener's server has no file here to read
+        val uri = localUri?.toUri()?.takeIf { it.scheme != com.saerling.moody.modules.ServerLibrary.Scheme } ?: return null
         val bytes = extractAudioMetadata(context, uri).embeddedArtwork ?: return null
         return save(context, songId, bytes)
     }

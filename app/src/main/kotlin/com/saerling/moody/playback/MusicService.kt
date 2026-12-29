@@ -3994,6 +3994,9 @@ class MusicService :
 
             if (com.saerling.moody.utils.OfflineMode.isOn) throw com.music.innertube.OfflineModeException()
 
+            // an imported or server song that got this far has nothing to open: its id means nothing to youtube
+            if (mediaId.startsWith("LOCAL_")) throw java.io.IOException("No stream for $mediaId")
+
             Timber.tag("MusicService").i("FETCHING STREAM: $mediaId | quality=$audioQuality")
             val playbackData = runBlocking(Dispatchers.IO) {
                 YTPlayerUtils.playerResponseForPlayback(
@@ -5103,7 +5106,7 @@ class MusicService :
             uri?.scheme == "content" || uri?.scheme == "file" -> uri.toString()
             // an imported file queued from somewhere that only had its id - a search result, a
             // pinned tile, a radio - would otherwise be looked up on YouTube by that id
-            mediaId.startsWith("LOCAL_") -> database.song(mediaId).first()?.song?.localUri
+            mediaId.startsWith("LOCAL_") && com.saerling.moody.modules.ServerLibrary.serverIdOf(mediaId) == null -> database.song(mediaId).first()?.song?.localUri
             else -> null
         }
         if (file != null) {
@@ -5137,7 +5140,9 @@ class MusicService :
     private suspend fun routeStream(mediaId: String): com.saerling.moody.playback.custom.CustomStreamResult? {
         // offline: no provider is asked; the song plays if it's cached, and is skipped if not.
         // An imported file is never looked for online, even one whose file has gone missing.
-        if (com.saerling.moody.utils.OfflineMode.isOn || mediaId.startsWith("LOCAL_")) return null
+        if (com.saerling.moody.utils.OfflineMode.isOn) return null
+        com.saerling.moody.modules.ServerLibrary.serverIdOf(mediaId)?.let { return serverStream(mediaId, it) }
+        if (mediaId.startsWith("LOCAL_")) return null
         forcedRoutes[mediaId]?.let { forced ->
             if (forced.providerId == com.saerling.moody.modules.SourceModules.YouTubeId) return youTubeRoute(mediaId)
             forcedModuleStream(mediaId, forced)?.let { return it }
@@ -5171,6 +5176,22 @@ class MusicService :
         }
     }
 
+    /** a song from the listener's own server, asked for by its id there: that file or nothing, never another provider's copy */
+    private suspend fun serverStream(mediaId: String, serverId: String): com.saerling.moody.playback.custom.CustomStreamResult {
+        val id = com.saerling.moody.module.navidrome.NavidromeModule.Id
+        val module = sourceModules.module(id) as? com.saerling.moody.module.navidrome.NavidromeModule
+        if (module == null || !sourceModules.isEnabled(id)) {
+            throw com.saerling.moody.playback.custom.NoProviderException(getString(R.string.module_server_off))
+        }
+        val result = withContext(Dispatchers.IO) { module.open(serverId, sourceModules.playbackPicks(id, module)) }
+        val stream = when (result) {
+            is com.saerling.moody.module.ResolveResult.Found -> result.stream
+            is com.saerling.moody.module.ResolveResult.NotFound -> throw com.saerling.moody.playback.custom.NoProviderException(result.reason)
+            is com.saerling.moody.module.ResolveResult.Unavailable -> throw com.saerling.moody.playback.custom.NoProviderException(result.reason)
+        }
+        return moduleStream(mediaId, module, stream)
+    }
+
     /** null hands the song to YouTube, which is all YouTube needs */
     private fun youTubeRoute(mediaId: String): com.saerling.moody.playback.custom.CustomStreamResult? {
         val youTube = com.saerling.moody.modules.SourceModules.YouTubeId
@@ -5187,7 +5208,8 @@ class MusicService :
     ): com.saerling.moody.playback.custom.CustomStreamResult {
         resolvedSourceIds[mediaId] = module.info.id
         // the youtube path saves the song, a module has to as well or its plays never reach history
-        scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
+        // a song from the listener's server is saved already, and youtube knows nothing of its id
+        if (!mediaId.startsWith("LOCAL_")) scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
         val cacheKey = "$ModuleCacheKeyPrefix${module.info.id}|$mediaId"
         moduleStreamHeaders[cacheKey] = stream.headers
         streamFacts.update { it + (mediaId to StreamFacts(codec = stream.codec, sampleRate = stream.sampleRateHz, fromModule = true)) }
@@ -5207,7 +5229,7 @@ class MusicService :
     private fun notePlayingFrom(mediaId: String, from: PlayingFrom) {
         _playingFrom.update { if (it[mediaId] == from) it else it + (mediaId to from) }
         // a song the listener sent to a provider by hand stays there; the rest get one look upward
-        if (from.providerId == PlayingFrom.Device || from.providerId == PlayingFrom.Downloads || forcedRoutes.containsKey(mediaId)) return
+        if (from.providerId == PlayingFrom.Device || from.providerId == PlayingFrom.Downloads || mediaId.startsWith("LOCAL_") || forcedRoutes.containsKey(mediaId)) return
         scope.launch(Dispatchers.IO) {
             if (!dataStore.get(UpgradeWhilePlayingKey, true)) return@launch
             withContext(Dispatchers.Main) {
@@ -5334,7 +5356,8 @@ class MusicService :
     /** An imported file, a download, or a song the player has cached whole. */
     private fun playsOffline(item: androidx.media3.common.MediaItem): Boolean {
         val scheme = item.localConfiguration?.uri?.scheme
-        return scheme == "content" || scheme == "file" || item.mediaId.startsWith("LOCAL_") ||
+        return scheme == "content" || scheme == "file" ||
+            (item.mediaId.startsWith("LOCAL_") && com.saerling.moody.modules.ServerLibrary.serverIdOf(item.mediaId) == null) ||
             isFullyDownloaded(item.mediaId) || isFullyCached(item.mediaId)
     }
 

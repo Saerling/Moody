@@ -13,6 +13,7 @@ import com.saerling.moody.module.StreamFormat
 import com.saerling.moody.module.TrackQuery
 import com.saerling.moody.module.applemusic.AppleMusicModule
 import com.saerling.moody.module.monochrome.MonochromeModule
+import com.saerling.moody.module.navidrome.NavidromeModule
 import com.saerling.moody.module.spotify.SpotifyModule
 import com.saerling.moody.utils.DataSaver
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -247,7 +248,9 @@ class SourceModules @Inject constructor(
         val missing = installed.filter { it !in current }
         if (missing.isEmpty()) return
         val at = current.indexOf(YouTubeId).let { if (it < 0) current.size else it }
-        save(current.take(at) + missing + current.drop(at))
+        // the listener's own files come before any service's copy
+        val own = missing.filter { it == NavidromeModule.Id }
+        save(own + current.take(at) + (missing - own.toSet()) + current.drop(at))
     }
 
     companion object {

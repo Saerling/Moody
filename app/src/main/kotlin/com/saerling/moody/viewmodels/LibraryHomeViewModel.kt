@@ -65,6 +65,7 @@ constructor(
     private val importService: MusicImportService,
     private val cachedSongs: CachedSongs,
     private val syncUtils: com.saerling.moody.utils.SyncUtils,
+    private val serverLibrary: com.saerling.moody.modules.ServerLibrary,
 ) : ViewModel() {
 
     fun refreshPlaylists() { syncUtils.syncSavedPlaylists() }
@@ -190,6 +191,9 @@ constructor(
             runCatching { importService.repairEarlierImports() }
                 .onFailure { timber.log.Timber.w(it, "Repairing earlier imports failed") }
         }
+
+        // songs put on the listener's own server since the last look
+        viewModelScope.launch { serverLibrary.syncIfDue() }
 
         // a song's album is only stored once opened, so this makes sure every library song's album has a row to show
         viewModelScope.launch(Dispatchers.IO) {

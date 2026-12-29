@@ -153,7 +153,7 @@ internal class PhoneLibraryRoutes(
         }
 
     private fun localFiles(): Map<String, Uri> =
-        database.openHelper.readableDatabase.query("SELECT id, localUri FROM song WHERE localUri IS NOT NULL").use { cursor ->
+        database.openHelper.readableDatabase.query("SELECT id, localUri FROM song WHERE localUri IS NOT NULL AND localUri NOT LIKE 'navidrome:%'").use { cursor ->
             buildMap { while (cursor.moveToNext()) put(cursor.getString(0), Uri.parse(cursor.getString(1))) }
         }
 

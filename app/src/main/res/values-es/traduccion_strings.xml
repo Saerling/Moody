@@ -2879,4 +2879,7 @@
     <string name="tv_pair_sheet_title">Enlazar %1$s</string>
     <string name="tv_pair_sheet_by_address">Enlazar por dirección</string>
     <string name="tv_pair_sheet_address_detail">Escribe la dirección que tu TV muestra bajo su código y luego el código</string>
+    <string name="module_server_syncing">Trayendo las canciones de tu servidor…</string>
+    <string name="module_server_sync_failed">No se pudieron leer las canciones de tu servidor</string>
+    <string name="module_server_off">Activa Navidrome en Ajustes → Módulos para oír las canciones de tu servidor</string>
 </resources>

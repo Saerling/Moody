@@ -1971,6 +1971,10 @@ interface DatabaseDao {
     @Query("SELECT localUri FROM song WHERE localUri IS NOT NULL")
     fun localUris(): List<String>
 
+    /** the songs a source keeps in the library, known by how their ids start */
+    @Query("SELECT * FROM song WHERE substr(id, 1, length(:prefix)) = :prefix")
+    fun songsWithIdPrefix(prefix: String): List<SongEntity>
+
     @Query("DELETE FROM format WHERE id = :songId")
     fun deleteFormat(songId: String)
 

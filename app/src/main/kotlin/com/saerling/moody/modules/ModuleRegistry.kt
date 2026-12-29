@@ -30,6 +30,7 @@ import com.saerling.moody.module.applemusic.AppleMusicModule
 import com.saerling.moody.module.bridge.BridgedModule
 import com.saerling.moody.module.jiosaavn.JioSaavnModule
 import com.saerling.moody.module.monochrome.MonochromeModule
+import com.saerling.moody.module.navidrome.NavidromeModule
 import com.saerling.moody.module.spotify.SpotifyModule
 import com.saerling.moody.modules.code.CodeModules
 import com.saerling.moody.modules.local.LocalModule
@@ -193,8 +194,14 @@ class ModuleRegistry @Inject constructor(
 
     private fun valuesFor(module: MoodyModule): Map<String, String> {
         val fields = runCatching { (module as? ModuleFields)?.fields }.getOrNull() ?: return emptyMap()
-        return fields.associate { field -> field.id to (prefs.getString("field_${module.info.id}_${field.id}", null) ?: field.default) }
+        return fields.associate { field -> field.id to (fieldStore(module, field.id).getString("field_${module.info.id}_${field.id}", null) ?: field.default) }
     }
+
+    // a password goes with the module's own private storage: the file with the switches is copied whole to other devices
+    private fun fieldStore(module: MoodyModule, fieldId: String) =
+        if (fieldId in (module as? com.saerling.moody.module.SecretFields)?.secretFields.orEmpty()) {
+            context.getSharedPreferences("module_${module.info.id}", Context.MODE_PRIVATE)
+        } else prefs
 
     // the module hears every value before its first call, so a song asked for straight after a start already gets them
     private fun handValues(module: MoodyModule) {
@@ -205,7 +212,7 @@ class ModuleRegistry @Inject constructor(
     /** keeps one of a module's settings; a look that's on changes over to what the new value brings on the refresh */
     fun setField(id: String, fieldId: String, value: String) {
         val module = module(id) ?: return
-        prefs.edit { putString("field_${id}_$fieldId", value) }
+        fieldStore(module, fieldId).edit { putString("field_${id}_$fieldId", value) }
         handValues(module)
         refresh()
     }
@@ -561,7 +568,7 @@ class ModuleRegistry @Inject constructor(
     // ---- loading --------------------------------------------------------------------------------
 
     private fun load(): List<Pair<MoodyModule, ModuleOrigin>> {
-        val builtIn = listOf<MoodyModule>(SpotifyModule(), AppleMusicModule(), MonochromeModule(), JioSaavnModule()).map { it to ModuleOrigin.BuiltIn }
+        val builtIn = listOf<MoodyModule>(SpotifyModule(), AppleMusicModule(), MonochromeModule(), JioSaavnModule(), NavidromeModule()).map { it to ModuleOrigin.BuiltIn }
         val apps = discover()
         val savedCode = savedCodeModules()
         CodeModules.tidy(context, savedCode.map { it.optString("folder") }.toSet())

@@ -50,6 +50,11 @@ interface ModuleFields : MoodyModule {
     fun onFields(values: Map<String, String>) {}
 }
 
+/** which of a module's [ModuleFields] hold a password: typed hidden, and kept apart from the settings moody copies to other devices */
+interface SecretFields : ModuleFields {
+    val secretFields: Set<String>
+}
+
 /** What Moody gives a module. */
 interface ModuleHost {
     /** small key-value storage private to this module: tokens, choices */

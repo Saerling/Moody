@@ -23,7 +23,10 @@ import com.saerling.moody.module.ResolveResult
 import com.saerling.moody.module.ServerListModule
 import com.saerling.moody.module.ServerProblem
 import com.saerling.moody.module.StreamDrm
+import com.saerling.moody.R
 import com.saerling.moody.module.TrackQuery
+import com.saerling.moody.module.navidrome.NavidromeModule
+import com.saerling.moody.ui.component.TopToaster
 import com.saerling.moody.modules.CatalogModule
 import com.saerling.moody.modules.ModuleCatalog
 import com.saerling.moody.modules.ModuleRegistry
@@ -49,6 +52,7 @@ class ModulesViewModel @Inject constructor(
     private val modules: SourceModules,
     private val registry: ModuleRegistry,
     private val moduleCatalog: ModuleCatalog,
+    private val serverLibrary: com.saerling.moody.modules.ServerLibrary,
 ) : ViewModel() {
 
     val entries = modules.entries
@@ -124,7 +128,24 @@ class ModulesViewModel @Inject constructor(
         return result
     }
 
-    fun setEnabled(id: String, on: Boolean) = modules.setEnabled(id, on)
+    fun setEnabled(id: String, on: Boolean) {
+        modules.setEnabled(id, on)
+        if (on && id == NavidromeModule.Id && registry.module(id)?.accountState() is AccountState.SignedIn) syncServer()
+    }
+
+    /** brings the server's songs into the library and says how it went */
+    private fun syncServer() {
+        viewModelScope.launch {
+            TopToaster.show(context.getString(R.string.module_server_syncing), iconRes = R.drawable.library_music)
+            val songs = serverLibrary.sync()
+            modules.refresh()
+            TopToaster.show(
+                if (songs == null) context.getString(R.string.module_server_sync_failed)
+                else context.resources.getQuantityString(R.plurals.module_server_synced, songs, songs),
+                iconRes = R.drawable.library_music,
+            )
+        }
+    }
 
     /** puts a look above the others that are on, so what it brings wins where they meet */
     fun raise(id: String) {
@@ -184,9 +205,11 @@ class ModulesViewModel @Inject constructor(
         if (_checking.value) return
         _checking.value = true
         viewModelScope.launch {
-            withContext(Dispatchers.IO) { runCatching { registry.module(id)?.verifyAccount() } }
+            val state = withContext(Dispatchers.IO) { runCatching { registry.module(id)?.verifyAccount() }.getOrNull() }
             modules.refresh()
             _checking.value = false
+            // a server that let us in is what filling its page was for, so it goes on and its songs come in
+            if (id == NavidromeModule.Id && state is AccountState.SignedIn) setEnabled(id, true)
         }
     }
 

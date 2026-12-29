@@ -225,4 +225,9 @@
         <item quantity="many">Copiando %d canciones a esta TV…</item>
         <item quantity="other">Copiando %d canciones a esta TV…</item>
     </plurals>
+    <plurals name="module_server_synced">
+        <item quantity="one">%1$d canción de tu servidor está en la biblioteca</item>
+        <item quantity="many">%1$d canciones de tu servidor están en la biblioteca</item>
+        <item quantity="other">%1$d canciones de tu servidor están en la biblioteca</item>
+    </plurals>
 </resources>

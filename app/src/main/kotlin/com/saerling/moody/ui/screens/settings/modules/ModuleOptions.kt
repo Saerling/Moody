@@ -39,11 +39,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.saerling.moody.R
 import com.saerling.moody.module.FieldKind
 import com.saerling.moody.module.ModuleField
+import com.saerling.moody.module.SecretFields
 import com.saerling.moody.module.StreamOption
 import com.saerling.moody.modules.ModuleEntry
 import com.saerling.moody.ui.component.AppSwitch
@@ -82,7 +86,8 @@ internal fun ModuleOptions(
             }
             FieldKind.Text -> {
                 FieldLabel(field.label)
-                TextField(field, value) { onField(field.id, it) }
+                val secret = field.id in (entry.module as? SecretFields)?.secretFields.orEmpty()
+                TextField(field, value, secret) { onField(field.id, it) }
             }
         }
         if (field.description.isNotBlank() && field.kind != FieldKind.Toggle) {
@@ -148,7 +153,7 @@ private fun ToggleField(field: ModuleField, on: Boolean, onChange: (Boolean) -> 
 /** a line to type in, kept a moment after typing stops and again when it loses focus, so every key isn't a save */
 @OptIn(FlowPreview::class)
 @Composable
-private fun TextField(field: ModuleField, saved: String, onSave: (String) -> Unit) {
+private fun TextField(field: ModuleField, saved: String, secret: Boolean, onSave: (String) -> Unit) {
     var text by remember(field.id) { mutableStateOf(saved) }
     val save by rememberUpdatedState(onSave)
     val current by rememberUpdatedState(saved)
@@ -175,7 +180,12 @@ private fun TextField(field: ModuleField, saved: String, onSave: (String) -> Uni
             singleLine = true,
             textStyle = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White),
             cursorBrush = SolidColor(Color.White),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardOptions = KeyboardOptions(
+                autoCorrectEnabled = !secret,
+                keyboardType = if (secret) KeyboardType.Password else KeyboardType.Text,
+                imeAction = ImeAction.Done,
+            ),
             keyboardActions = KeyboardActions(onDone = {
                 save(text)
                 focus.clearFocus()

@@ -153,7 +153,7 @@ suspend fun groupLocalAlbums(context: Context, database: MusicDatabase) {
 }
 
 // puts a local song on its album, making the album when its first file comes in, the way local players group by album and album artist
-private fun MusicDatabase.linkLocalAlbum(
+internal fun MusicDatabase.linkLocalAlbum(
     songId: String,
     title: String,
     albumArtist: String,
